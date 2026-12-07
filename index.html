@@ -257,6 +257,21 @@ legend{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppe
 .final p{color:#ddd;margin:20px auto 0;max-width:560px}
 .final .ctas{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
 
+.contato{padding:70px 0 60px;background:rgba(22,21,26,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;z-index:2}
+.ccards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cc{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:20px;background:#0c0c0e;border:1px solid rgba(255,255,255,.08);transition:transform .4s var(--ease),border-color .3s,background .3s}
+.cc:hover{transform:translateY(-4px);border-color:rgba(184,212,65,.55);background:#121215}
+.cc .ci{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(184,212,65,.12);transition:background .3s}
+.cc:hover .ci{background:var(--g)}
+.cc .ci svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.cc:hover .ci svg{stroke:var(--bg)}
+.cc .ct{flex:1;min-width:0;display:grid;gap:4px}
+.cc b{font-size:1.05rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.cc small{display:flex;gap:6px;align-items:flex-start;color:var(--mute);font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+.cc small svg{flex:none;width:14px;height:14px;margin-top:2px;fill:none;stroke:var(--g);stroke-width:2}
+.cc .go{color:var(--g);font-size:1.2rem;transition:transform .3s}
+.cc:hover .go{transform:translateX(4px)}
+@media (max-width:980px){.ccards{grid-template-columns:1fr}}
 footer{background:#16151a;padding:40px 0;font-size:.88rem;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 footer img{height:36px;width:auto}
@@ -313,6 +328,7 @@ footer a:hover{color:var(--g)}
   .hero-card{display:none}
   .scrollhint{bottom:14px}
   .wa{right:16px;bottom:16px;width:54px;height:54px}
+  footer{padding-bottom:96px}
   .flybar,.flylabel{display:none}
   .hero-card .row img{width:64px;height:64px}
   .prize .date{position:static;align-self:flex-start;margin-bottom:14px}
@@ -338,7 +354,7 @@ footer a:hover{color:var(--g)}
 <div id="stage" aria-hidden="true">
   <div class="scene on" data-s="0"><video muted playsinline preload="auto" poster="assets/video/hero.jpg" data-src="assets/video/hero.mp4"></video></div>
   <div class="scene" data-s="1"><video muted loop playsinline preload="metadata" poster="assets/video/telhado.jpg"><source src="assets/video/telhado.mp4" type="video/mp4"></video></div>
-  <div class="scene" data-s="2"><video muted loop playsinline preload="metadata" poster="assets/video/por-do-sol.jpg"><source src="assets/video/por-do-sol.mp4" type="video/mp4"></video></div>
+  <div class="scene" data-s="2"><video muted loop playsinline preload="metadata" poster="assets/video/cidade.jpg"><source src="assets/video/cidade.mp4" type="video/mp4"></video></div>
   <div id="sun"></div>
   <div class="shade"></div>
   <div class="grain"></div>
@@ -380,11 +396,11 @@ footer a:hover{color:var(--g)}
     <aside class="hero-card rv r" style="--d:.8s">
       <a class="row" href="#cadastro">
         <img src="assets/ar.webp" alt="Ar-condicionado LG Dual Inverter">
-        <div><small>Cadastrou, concorreu</small><strong>Ar-condicionado LG</strong><span>Sorteio em 30/12 · para todos os cadastrados</span></div>
+        <div><small>Cadastrou, concorreu</small><strong>Ar-condicionado LG</strong><span>Sorteio em 30/01/2027 · para todos os cadastrados</span></div>
       </a>
       <a class="row" href="#indique">
         <img src="assets/moto.webp" alt="Motinha elétrica branca">
-        <div><small>Indicou, concorreu</small><strong>Motinha elétrica</strong><span>Sorteio em 30/12 · para quem indicar um cliente</span></div>
+        <div><small>Indicou, concorreu</small><strong>Motinha elétrica</strong><span>Sorteio em 30/01/2027 · para quem indicar um cliente</span></div>
       </a>
     </aside>
   </div>
@@ -409,7 +425,7 @@ footer a:hover{color:var(--g)}
 
     <div class="prizes">
       <article class="prize lime rv l tilt">
-        <div class="date"><b>30</b><small>dez</small></div>
+        <div class="date"><b>30</b><small>jan</small></div>
         <span class="num"><em>PRÊMIO 1</em>CADASTRO</span>
         <h3>Ar-condicionado LG Dual Inverter</h3>
         <p class="how">Todo mundo que se cadastrar aqui no site já está concorrendo.</p>
@@ -417,13 +433,13 @@ footer a:hover{color:var(--g)}
         <ul>
           <li>Cadastro rápido, em cerca de 1 minuto</li>
           <li>Não precisa comprar nada</li>
-          <li>Sorteio no dia 30 de dezembro</li>
+          <li>Sorteio no dia 30 de janeiro de 2027</li>
         </ul>
         <a href="#cadastro" class="btn">Fazer meu cadastro →</a>
       </article>
 
       <article class="prize rv r tilt" style="--d:.15s">
-        <div class="date"><b>30</b><small>dez</small></div>
+        <div class="date"><b>30</b><small>jan</small></div>
         <span class="num"><em>PRÊMIO 2</em>INDICAÇÃO</span>
         <h3>Motinha elétrica</h3>
         <p class="how">Indique um cliente para a E-co e concorra.</p>
@@ -431,7 +447,7 @@ footer a:hover{color:var(--g)}
         <ul>
           <li>Indique um amigo, parente ou empresa que quer energia solar</li>
           <li>Cada cliente indicado é uma chance de ganhar</li>
-          <li>Sorteio no dia 30 de dezembro</li>
+          <li>Sorteio no dia 30 de janeiro de 2027</li>
         </ul>
         <a href="#indique" class="btn">Indicar um cliente →</a>
       </article>
@@ -455,7 +471,7 @@ footer a:hover{color:var(--g)}
       <ul>
         <li class="rv"><b>1</b>Preencha nome, CPF, nascimento, endereço e e-mail</li>
         <li class="rv" style="--d:.08s"><b>2</b>Envie pelo WhatsApp da E-co</li>
-        <li class="rv" style="--d:.16s"><b>3</b>Pronto: você concorre no sorteio de 30/12</li>
+        <li class="rv" style="--d:.16s"><b>3</b>Pronto: você concorre no sorteio de 30/01/2027</li>
       </ul>
       <span id="indique" style="display:block;position:relative;top:-120px"></span>
     </div>
@@ -471,7 +487,7 @@ footer a:hover{color:var(--g)}
       <div class="fpane on" id="p-cad">
         <form id="fcad" novalidate>
           <h3>Meu cadastro</h3>
-          <p class="hint">Concorra ao ar-condicionado LG · sorteio em 30/12.</p>
+          <p class="hint">Concorra ao ar-condicionado LG · sorteio em 30/01/2027.</p>
           <fieldset><legend>Dados pessoais</legend>
           <div class="grid">
             <div class="f c6"><input id="c-nome" name="nome" autocomplete="name" placeholder=" " required><label for="c-nome">Nome completo</label><p class="msg">Digite seu nome e sobrenome.</p></div>
@@ -511,7 +527,7 @@ footer a:hover{color:var(--g)}
       <div class="fpane" id="p-ind">
         <form id="find" novalidate>
           <h3>Indicar um cliente</h3>
-          <p class="hint">Indique alguém para a E-co e concorra à motinha elétrica · sorteio em 30/12.</p>
+          <p class="hint">Indique alguém para a E-co e concorra à motinha elétrica · sorteio em 30/01/2027.</p>
           <fieldset><legend>Seus dados</legend>
           <div class="grid">
             <div class="f c6"><input id="i-nome" placeholder=" " autocomplete="name" required><label for="i-nome">Seu nome completo</label><p class="msg">Digite seu nome e sobrenome.</p></div>
@@ -554,7 +570,7 @@ footer a:hover{color:var(--g)}
     <div class="clock rv r">
       <h3>Falta pouco para a inauguração</h3>
       <div class="cd"><div><b id="d">--</b><small>dias</small></div><div><b id="h">--</b><small>horas</small></div><div><b id="mi">--</b><small>min</small></div><div><b id="s">--</b><small>seg</small></div></div>
-      <div class="mini"><img src="assets/moto.webp" alt="" loading="lazy"><div><b>Sorteios no dia 30/12</b><br>Ar-condicionado para quem se cadastrou e motinha elétrica para quem indicou um cliente.</div></div>
+      <div class="mini"><img src="assets/moto.webp" alt="" loading="lazy"><div><b>Sorteios no dia 30/01/2027</b><br>Ar-condicionado para quem se cadastrou e motinha elétrica para quem indicou um cliente.</div></div>
     </div>
   </div>
 </section>
@@ -578,7 +594,7 @@ footer a:hover{color:var(--g)}
   <div class="wrap">
     <img class="flogo rv z" src="assets/logo.webp" alt="E-co Broker" loading="lazy">
     <h2 class="h2 split">Faça seu cadastro, indique um cliente e <span class="script">venha pra festa.</span></h2>
-    <p class="split">Cadastro no site concorre ao ar-condicionado. Indicação de cliente concorre à motinha elétrica. Os dois sorteios são no dia 30/12.</p>
+    <p class="split">Cadastro no site concorre ao ar-condicionado. Indicação de cliente concorre à motinha elétrica. Os dois sorteios são no dia 30/01/2027.</p>
     <div class="ctas rv" style="--d:.2s">
       <a class="btn" href="#cadastro">Fazer meu cadastro →</a>
       <a class="btn alt" href="https://www.instagram.com/e.cobroker/" target="_blank" rel="noopener">Seguir @e.cobroker</a>
@@ -586,6 +602,29 @@ footer a:hover{color:var(--g)}
   </div>
 </section>
 </main>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <span class="eyebrow rv">Fale com a E-co</span>
+    <div class="ccards">
+      <a class="cc rv" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Professora+Rachel+Carderelli,+80+-+Anhangaba%C3%BA,+Jundia%C3%AD+-+SP" target="_blank" rel="noopener" aria-label="Abrir Unidade 1 em São Paulo no mapa">
+        <span class="ci"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
+        <span class="ct"><b>Unidade 1 — SP</b><small><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>R. Professora Rachel Carderelli, 80 - Anhangabaú, Jundiaí</small></span>
+        <span class="go">→</span>
+      </a>
+      <a class="cc rv" style="--d:.08s" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Tancredo+Neves,+620+-+Caminho+das+%C3%81rvores,+Salvador+-+BA" target="_blank" rel="noopener" aria-label="Abrir Unidade 2 na Bahia no mapa">
+        <span class="ci"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
+        <span class="ct"><b>Unidade 2 — BA</b><small><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. Tancredo Neves, 620 - Caminho das Árvores, Salvador</small></span>
+        <span class="go">→</span>
+      </a>
+      <a class="cc rv" style="--d:.16s" href="mailto:atendimento@ecobroker.com.br" aria-label="Enviar e-mail para atendimento@ecobroker.com.br">
+        <span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="ct"><b>E-mail</b><small><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>atendimento@ecobroker.com.br</small></span>
+        <span class="go">→</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -604,7 +643,7 @@ const WA='5511936241942';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!/motion/.test(location.search);
 
 /* ---------- conteúdo dinâmico ---------- */
-const items=["AR-CONDICIONADO NO CADASTRO","MOTINHA ELÉTRICA PRA QUEM INDICA","SORTEIOS 30/12","INAUGURAÇÃO 18/12 ÀS 19H","PARA TODOS","NOVA SEDE EM CARINHANHA"];
+const items=["AR-CONDICIONADO NO CADASTRO","MOTINHA ELÉTRICA PRA QUEM INDICA","SORTEIOS 30/01/2027","INAUGURAÇÃO 18/12 ÀS 19H","PARA TODOS","NOVA SEDE EM CARINHANHA"];
 const one=items.map(t=>`<span>${t}</span><span class="star">★</span>`).join('');
 $('#mq').innerHTML=one+one;
 const ic={
