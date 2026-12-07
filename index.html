@@ -144,6 +144,7 @@ section{padding:clamp(80px,12vw,150px) 0;position:relative}
 .prize:hover .pic img{transform:scale(1.06) rotate(-2deg)}
 .prize .pic.vid{display:block;flex:none;aspect-ratio:1/1;max-height:440px;border-radius:24px;overflow:visible;margin:22px 0}
 .prize .pic.vid::before{display:none}
+.prize .pic.vid.tall{aspect-ratio:7/8;max-height:none}
 .prize .pic.vid video{width:100%;height:100%;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);clip-path:inset(12% 12% 12% 12% round 24px);transition:clip-path 1.4s var(--ease)}
 .prize .pic.vid.play video{clip-path:inset(0 0 0 0 round 24px)}
 .prize .pic.vid img.float{position:absolute;right:-18px;bottom:-26px;width:42%;max-height:none;height:auto;filter:drop-shadow(0 20px 26px rgba(0,0,0,.55))}
@@ -443,7 +444,7 @@ footer a:hover{color:var(--g)}
         <span class="num"><em>PRÊMIO 2</em>INDICAÇÃO</span>
         <h3>Motinha elétrica</h3>
         <p class="how">Indique um cliente para a E-co e concorra.</p>
-        <div class="pic vid"><video muted loop playsinline preload="none" poster="assets/video/moto.jpg" aria-label="Vídeo da motinha elétrica"><source src="assets/video/moto.mp4" type="video/mp4"></video></div>
+        <div class="pic vid tall"><video muted loop playsinline preload="none" poster="assets/video/moto.jpg" aria-label="Vídeo da motinha elétrica"><source src="assets/video/moto.mp4" type="video/mp4"></video></div>
         <ul>
           <li>Indique um amigo, parente ou empresa que quer energia solar</li>
           <li>Cada cliente indicado é uma chance de ganhar</li>
