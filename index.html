@@ -335,7 +335,9 @@ footer a:hover{color:var(--g)}
   .prize .date{position:static;align-self:flex-start;margin-bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  *,*::before,*::after{transition-duration:.01ms!important}
+  .tag::before,.scrollhint i::after,#loader .lg{animation:none!important}
+  #loader .lg{opacity:1;transform:none;filter:none}
   .js .rv,.wv .wd{opacity:1!important;transform:none!important;filter:none!important}
 }
 </style>
@@ -647,6 +649,10 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!/motion/.t
 const items=["AR-CONDICIONADO NO CADASTRO","MOTINHA ELÉTRICA PRA QUEM INDICA","SORTEIOS 30/01/2027","INAUGURAÇÃO 18/12 ÀS 19H","PARA TODOS","NOVA SEDE EM CARINHANHA"];
 const one=items.map(t=>`<span>${t}</span><span class="star">★</span>`).join('');
 $('#mq').innerHTML=one+one;
+// faixa verde: velocidade fixa e confortável de ler (px por segundo), em qualquer tela
+const mqT=$('#mq'),MQ_SPEED=45;
+const mqSet=()=>{mqT.style.animationDuration=(mqT.scrollWidth/2/MQ_SPEED)+'s'};
+mqSet();addEventListener('resize',mqSet);document.fonts&&document.fonts.ready.then(mqSet);
 const ic={
  sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
  mer:'<path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/>',
