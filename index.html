@@ -711,7 +711,7 @@ const maxY=()=>document.documentElement.scrollHeight-innerHeight;
 const sLoop=()=>{smooth.y+=(smooth.t-smooth.y)*.085;
   if(Math.abs(smooth.t-smooth.y)<.4){smooth.y=smooth.t;smooth.on=false}
   scrollTo(0,smooth.y);if(smooth.on)requestAnimationFrame(sLoop)};
-if(!reduce){
+{
   addEventListener('wheel',e=>{
     if(e.ctrlKey||e.defaultPrevented)return;
     if(e.target.closest&&e.target.closest('select,textarea'))return;
@@ -737,7 +737,7 @@ addEventListener('touchstart',unlock,{passive:true});
   const d=heroV.duration;
   if(d&&isFinite(d)&&heroV.readyState>=1){
     const target=hero.p*(d-.05);
-    hero.t+=(target-hero.t)*(reduce?1:.09);
+    hero.t+=(target-hero.t)*.09;
     if(Math.abs(heroV.currentTime-hero.t)>.02&&!heroV.seeking)heroV.currentTime=hero.t;
     // leve zoom no fim do voo
     if(cur===0)scenes[0].style.transform=`scale(${1+hero.p*.08})`;
@@ -763,7 +763,7 @@ const onScroll=()=>{
   navA.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));const r=t&&t.getBoundingClientRect();a.classList.toggle('cur',!!r&&r.top<mid&&r.bottom>mid)});
   hero.p=heroProg();
   {const hp=hero.p,k=Math.min(1,hp/.22);
-    heroWrap.style.transform=reduce?'':`translateY(${-k*120}px) scale(${1-k*.06})`;heroWrap.style.opacity=1-k;heroWrap.style.pointerEvents=k>.6?'none':'';
+    heroWrap.style.transform=`translateY(${-k*120}px) scale(${1-k*.06})`;heroWrap.style.opacity=1-k;heroWrap.style.pointerEvents=k>.6?'none':'';
     hint.style.opacity=hp>.9?0:(hp>.05?.5:1);
     flyI.style.transform=`scaleY(${hp})`;
     caps.forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b;c.classList.toggle('on',hp>=a&&hp<b);c.classList.toggle('gone',hp>=b)});}
