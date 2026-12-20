@@ -51,6 +51,7 @@ button,input,select{font:inherit;color:inherit}
 #stage .scene{position:absolute;inset:-4%;opacity:0;transform:scale(1.12);filter:saturate(.7) blur(6px);transition:opacity 1.4s var(--ease),transform 2.4s var(--ease),filter 1.4s var(--ease)}
 #stage .scene.on{opacity:1;transform:scale(1);filter:none}
 #stage video,#stage img{width:100%;height:100%;object-fit:cover}
+#stage canvas{width:100%;height:100%;display:block}
 #stage .shade{position:absolute;inset:0;background:
   radial-gradient(120% 90% at 70% 40%,rgba(var(--tint),.15),rgba(var(--tint),.75) 70%),
   linear-gradient(180deg,rgba(30,29,35,.55),rgba(30,29,35,.15) 35%,rgba(30,29,35,.85));transition:background 1.2s}
@@ -355,7 +356,7 @@ footer a:hover{color:var(--g)}
 
 <!-- Cenário fixo: muda conforme a rolagem -->
 <div id="stage" aria-hidden="true">
-  <div class="scene on" data-s="0"><video muted playsinline preload="auto" poster="assets/video/hero.jpg" data-src="assets/video/hero.mp4"></video></div>
+  <div class="scene on" data-s="0"><canvas id="heroCanvas"></canvas></div>
   <div class="scene" data-s="1"><video muted loop playsinline preload="metadata" poster="assets/video/telhado.jpg"><source src="assets/video/telhado.mp4" type="video/mp4"></video></div>
   <div class="scene" data-s="2"><video muted loop playsinline preload="metadata" poster="assets/video/cidade.jpg"><source src="assets/video/cidade.mp4" type="video/mp4"></video></div>
   <div id="sun"></div>
@@ -672,17 +673,11 @@ $$('.split').forEach(root=>{let i=0;const walk=n=>[...n.childNodes].forEach(c=>{
   else if(c.nodeType===1&&c.tagName!=='BR')walk(c)});walk(root);root.classList.add('wv')});
 
 /* ---------- loader (entrada) ---------- */
-const heroV=$('#stage .scene[data-s="0"] video');
 let pct=0;const lb=$('#lbar');
 const tick=setInterval(()=>{pct=Math.min(90,pct+Math.random()*18);lb.style.width=pct+'%'},180);
 let revealed=false;const reveal=()=>{if(revealed)return;revealed=true;clearInterval(tick);lb.style.width='100%';
   setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.add('ready');$$('.hero .rv').forEach(e=>e.classList.add('in'))},350);
   setTimeout(()=>$('#loader').remove(),1600)};
-heroV.addEventListener('canplay',reveal,{once:true});
-// carrega o vídeo inteiro na memória: assim ele avança/volta em qualquer ponto, em qualquer servidor
-(async()=>{const src=heroV.dataset.src;
-  try{const b=await (await fetch(src)).blob();heroV.src=URL.createObjectURL(b)}catch(_){heroV.src=src}
-  heroV.load();heroV.pause()})();
 addEventListener('load',()=>setTimeout(reveal,300));
 setTimeout(reveal,3500);
 
@@ -701,7 +696,7 @@ let counted=false;const count=()=>{if(counted)return;counted=true;const b=$('#n1
 const scenes=$$('#stage .scene'),secs=$$('[data-scene]'),tints=['30,29,35','24,30,20','40,28,22'];
 let cur=0;
 const setScene=n=>{if(n===cur)return;cur=n;scenes.forEach((s,i)=>{const v=s.querySelector('video');
-  if(i===n){s.classList.add('on');if(i){v.preload='auto';v.play().catch(()=>{})}}else{s.classList.remove('on');setTimeout(()=>{if(!s.classList.contains('on'))v.pause()},1500)}});
+  if(i===n){s.classList.add('on');if(v){v.preload='auto';v.play().catch(()=>{})}}else{s.classList.remove('on');if(v)setTimeout(()=>{if(!s.classList.contains('on'))v.pause()},1500)}});
   document.documentElement.style.setProperty('--tint',tints[n])};
 
 /* ---------- rolagem: progresso, header, parallax, sol ---------- */
@@ -730,18 +725,39 @@ const sLoop=()=>{smooth.y+=(smooth.t-smooth.y)*.085;
 const heroSec=$('#inicio'),heroWrap=$('#heroWrap'),hint=$('#hint'),flyI=$('#flyI'),caps=$$('.fly .cap');
 const heroProg=()=>{const r=heroSec.getBoundingClientRect(),len=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/len))};
 const hero={p:0,t:0};
-// iOS/Safari só deixa avançar o vídeo depois de um play inicial
-const unlock=()=>{heroV.play().then(()=>heroV.pause()).catch(()=>{});removeEventListener('touchstart',unlock)};
-addEventListener('touchstart',unlock,{passive:true});
+/* capa feita de imagens: 121 quadros do voo desenhados num canvas.
+   Entre um quadro e o próximo o canvas mistura os dois, então o movimento fica contínuo. */
+const HN=121,hSet=innerWidth<=760?'m':'d';
+const hSrc=i=>window.HERO_FRAMES?HERO_FRAMES[i]:`assets/hero/${hSet}/f${String(i+1).padStart(3,'0')}.webp`;
+const hImgs=new Array(HN),hReady=new Uint8Array(HN);
+const cv=$('#heroCanvas'),cx=cv.getContext('2d');
+let cw=0,ch=0;hero.drawn=-1;
+const fit=()=>{const dpr=Math.min(devicePixelRatio||1,1.5);cw=cv.width=Math.round(cv.offsetWidth*dpr);ch=cv.height=Math.round(cv.offsetHeight*dpr);hero.drawn=-1};
+const drawImg=(img,a)=>{const iw=img.naturalWidth,ih=img.naturalHeight,k=Math.max(cw/iw,ch/ih),w=iw*k,h=ih*k;cx.globalAlpha=a;cx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h)};
+const findReady=(from,dir)=>{for(let j=from;j>=0&&j<HN;j+=dir)if(hReady[j])return j;return -1};
+const render=t=>{
+  let a=findReady(Math.floor(t),-1),b=findReady(Math.ceil(t),1);
+  if(a<0)a=b;if(b<0)b=a;if(a<0)return;
+  drawImg(hImgs[a],1);
+  if(b>a){const f=(t-a)/(b-a);if(f>.003)drawImg(hImgs[b],f)}
+  cx.globalAlpha=1};
+// ordem de carregamento: primeiro quadros espalhados pelo voo, depois os do meio
+const order=[];const seen=new Uint8Array(HN);
+[30,15,8,4,2,1].forEach(st=>{for(let i=0;i<HN;i+=st)if(!seen[i]){seen[i]=1;order.push(i)}});
+if(!seen[HN-1])order.splice(1,0,HN-1);
+let qi=0;
+const loadNext=()=>{if(qi>=order.length)return;const i=order[qi++],img=new Image();img.decoding='async';
+  img.onload=()=>{(img.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{hImgs[i]=img;hReady[i]=1;hero.drawn=-1;if(i===0)reveal();loadNext()})};
+  img.onerror=loadNext;img.src=hSrc(i)};
+for(let k=0;k<6;k++)loadNext();
+fit();addEventListener('resize',fit);
 (function scrub(){
-  const d=heroV.duration;
-  if(d&&isFinite(d)&&heroV.readyState>=1){
-    const target=hero.p*(d-.05);
-    hero.t+=(target-hero.t)*.09;
-    if(Math.abs(heroV.currentTime-hero.t)>.02&&!heroV.seeking)heroV.currentTime=hero.t;
-    // leve zoom no fim do voo
-    if(cur===0)scenes[0].style.transform=`scale(${1+hero.p*.08})`;
-  }
+  const target=hero.p*(HN-1);
+  hero.t+=(target-hero.t)*.09;
+  if(Math.abs(hero.t-target)<.001)hero.t=target;
+  if(hero.t!==hero.drawn){render(hero.t);hero.drawn=hero.t}
+  // leve zoom no fim do voo
+  if(cur===0)scenes[0].style.transform=`scale(${1+hero.p*.08})`;
   requestAnimationFrame(scrub);
 })();
 const prog=$('#prog'),top=$('#top'),wa=$('#wa'),sun=$('#sun'),par=$$('[data-par]'),navA=$$('#nav a');
