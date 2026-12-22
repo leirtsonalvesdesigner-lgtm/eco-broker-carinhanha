@@ -50,6 +50,7 @@ button,input,select{font:inherit;color:inherit}
 #stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#17171b}
 #stage .scene{position:absolute;inset:-4%;opacity:0;transform:scale(1.12);filter:saturate(.7) blur(6px);transition:opacity 1.4s var(--ease),transform 2.4s var(--ease),filter 1.4s var(--ease)}
 #stage .scene.on{opacity:1;transform:scale(1);filter:none}
+#stage .scene[data-s="3"]{filter:none;transition:opacity .5s ease;transform:none}
 #stage video,#stage img{width:100%;height:100%;object-fit:cover}
 #stage .ken{animation:ken 26s ease-in-out infinite alternate}
 @keyframes ken{to{transform:scale(1.1) translate(-1.5%,-1.5%)}}
@@ -769,11 +770,18 @@ const setScene=n=>{if(n===cur)return;cur=n;scenes.forEach((s,i)=>{const v=s.quer
 
 /* ---------- rolagem: progresso, header, parallax, sol ---------- */
 /* ---------- rolagem suave com inércia (mouse) ---------- */
-const smooth={y:scrollY,t:scrollY,on:false,l:0};
+const smooth={y:scrollY,t:scrollY,on:false,l:0,w:0,brake:false};
+const heroLen=()=>$('#inicio').offsetHeight-innerHeight;
 const maxY=()=>document.documentElement.scrollHeight-innerHeight;
 const ease=(dt,tau)=>1-Math.exp(-dt/tau);
 const sLoop=now=>{if(!smooth.on)return;const dt=Math.min(50,smooth.l?now-smooth.l:16);smooth.l=now;
-  smooth.y+=(smooth.t-smooth.y)*ease(dt,230);
+  // capa: acompanha de perto e, quando a roda para, freia sem ganhar velocidade e pousa num quadro inteiro
+  const capa=smooth.y<heroLen()&&smooth.t<heroLen();
+  if(capa&&!smooth.brake&&now-smooth.w>70){smooth.brake=true;
+    const st=heroLen()/120,d=smooth.t-smooth.y,g=smooth.y+d*40/90;
+    smooth.t=Math.max(0,d>0?Math.max(Math.ceil(smooth.y/st),Math.round(g/st))*st:Math.min(Math.floor(smooth.y/st),Math.round(g/st))*st)}
+  if(steps.docking()){const r=smooth.t-smooth.y;smooth.y+=Math.min(r,Math.max(r*ease(dt,230),Math.sqrt(Math.max(0,r))*.06*dt))}
+  else smooth.y+=(smooth.t-smooth.y)*ease(dt,capa?(smooth.brake?40:90):230);
   if(Math.abs(smooth.t-smooth.y)<.4){smooth.y=smooth.t;smooth.on=false}
   scrollTo(0,smooth.y);if(smooth.on)requestAnimationFrame(sLoop);else steps.landed()};
 {
@@ -783,6 +791,7 @@ const sLoop=now=>{if(!smooth.on)return;const dt=Math.min(50,smooth.l?now-smooth.
     e.preventDefault();
     if(!smooth.on){smooth.y=smooth.t=scrollY}
     const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+    smooth.w=performance.now();smooth.brake=false;
     if(steps.wheel(d))return;
     smooth.t=Math.max(0,Math.min(maxY(),smooth.t+d));
     if(!smooth.on){smooth.on=true;smooth.l=0;requestAnimationFrame(sLoop)}
@@ -800,17 +809,17 @@ const secProg=el=>{const r=el.getBoundingClientRect(),len=r.height-innerHeight;r
    dis: quanto uma cena se sobrepõe à próxima. Nesse trecho uma se dissolve na outra, as duas em movimento.
    Só os quadros próximos ficam decodificados na memória: não trava e não pesa no celular. */
 const imgSet=innerWidth<=760?'m':'d';
-const sequence=({canvas,segs,dis=0,src,first,frame,tau=180,max=99,visible})=>{
+const sequence=({canvas,segs,dis=0,src,first,frame,tau=25,max=999,visible})=>{
   const cx=canvas.getContext('2d'),q={p:0,u:0};
   let U=0,n=0;segs.forEach((g,i)=>{g.a=i?U-dis:0;g.b=g.a+g.len;U=g.b;g.i=n;n+=g.n});q.U=U;q.segs=segs;
   const raw=new Array(n),bmp=new Array(n),busy=new Uint8Array(n),keep=new Set(segs.map(g=>g.i+(g.n>>1)));
-  let cw=0,ch=0,dirty=true,started=false,pend=0,lastP=-1,moved=0,prev=0,dir=1;
+  let cw=0,ch=0,dirty=true,started=false,pend=0,prev=0,dir=1;
   const fit=()=>{const dpr=Math.min(devicePixelRatio||1,1.5);cw=canvas.width=Math.round(canvas.offsetWidth*dpr);ch=canvas.height=Math.round(canvas.offsetHeight*dpr);cx.imageSmoothingQuality='high';dirty=true};
   const draw=(img,a)=>{const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,k=Math.max(cw/iw,ch/ih),w=iw*k,h=ih*k;cx.globalAlpha=a;cx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);cx.globalAlpha=1};
   const pos=(g,u)=>g.i+Math.min(1,Math.max(0,(u-g.a)/g.len))*(g.n-1);
   const act=u=>segs.filter(g=>u>=g.a&&u<=g.b);
   // desenha uma cena; se o quadro exato ainda não chegou, usa o mais próximo dela
-  const scene=(g,u,al)=>{const f=pos(g,u),a=Math.floor(f),b=Math.min(a+1,g.i+g.n-1),m=f-a;
+  const scene=(g,u,al)=>{const f=pos(g,u),a=Math.floor(f),b=Math.min(a+1,g.i+g.n-1),x=Math.min(1,Math.max(0,(f-a-.3)/.4)),m=x*x*(3-2*x); // passagem curta entre quadros: parado fica nítido
     if(bmp[a]&&(bmp[b]||m<.01)){draw(bmp[a],al);if(m>=.01&&b>a)draw(bmp[b],al*m);return true}
     for(let d=0;d<g.n;d++){const l=Math.round(f)-d,r=Math.round(f)+d;
       if(l>=g.i&&bmp[l]){draw(bmp[l],al);return true}
@@ -836,14 +845,9 @@ const sequence=({canvas,segs,dis=0,src,first,frame,tau=180,max=99,visible})=>{
   let qi=0;const next=()=>{if(qi>=order.length)return;const i=order[qi++],url=src(i);
     (url?get(url).then(r=>{raw[i]=r}):Promise.resolve(raw[i]=null)).catch(()=>{raw[i]=null}).then(next)};
   q.start=()=>{if(started)return;started=true;for(let k=0;k<6;k++)next()};
-  // parado: termina a dissolução para o lado mais próximo e pousa num quadro inteiro (nítido)
-  const settle=u=>{let v=act(u);if(v[1]){u=u-v[1].a<dis/2?v[1].a:v[0].b;v=act(u);}
-    const g=v.length>1?(u===v[1].a?v[0]:v[1]):v[0];if(!g||g.n<2)return u;
-    const st=g.len/(g.n-1),r=g.a+Math.round((u-g.a)/st)*st;return Math.min(g.b,Math.max(g.a,r))};
   fit();addEventListener('resize',fit);
   requestAnimationFrame(function loop(now){const dt=Math.min(50,now-prev);prev=now;
-    if(q.p!==lastP){lastP=q.p;moved=now}
-    let target=q.p*U;if(now-moved>160)target=settle(target);
+    const target=q.p*U; // segue só a rolagem: se ela para, a imagem para
     const old=q.u;
     if(visible&&!visible())q.u=target;
     else{const far=Math.abs(target-q.u);let d=(target-q.u)*ease(dt,tau);const m=max*(1+Math.max(0,far-1.5)*1.5)*dt/1000;d=Math.max(-m,Math.min(m,d));q.u+=d;if(Math.abs(target-q.u)<.0008)q.u=target}
@@ -859,7 +863,7 @@ hero.start();
    e então aparece a mensagem para continuar. Só prende na primeira vez; depois o vídeo toca solto. */
 const steps=(()=>{
   const sec=$('#cidade'),v=$('#cityVid'),ui=$('#cityUi'),bar=$('#cityBar'),caps=$$('.city .cap'),root=document.documentElement,touch=matchMedia('(pointer:coarse)').matches;
-  let locked=false,seen=false,pending=false,doneAt=0,lastWheel=0,free=0,raf=0,lastT=0,movedAt=0,prevTop=1e9,loaded=false;
+  let locked=false,seen=false,pending=false,doneAt=0,lastWheel=0,free=0,raf=0,lastT=0,movedAt=0,prevTop=1e9,loaded=false,rolling=false;
   if(touch)$('#cityHint').textContent='Deslize para continuar';
   const top=()=>sec.getBoundingClientRect().top,topY=()=>Math.round(top()+scrollY);
   // baixa o vídeo só quando a pessoa começa a chegar perto
@@ -870,8 +874,8 @@ const steps=(()=>{
   new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load()}},{rootMargin:'250% 0px'}).observe(sec);
   const paint=()=>{const t=v.currentTime;bar.style.transform=`scaleX(${v.duration?Math.min(1,t/v.duration):0})`;
     caps.forEach(c=>{c.classList.toggle('on',t>=+c.dataset.a&&t<+c.dataset.b);c.classList.toggle('gone',t>=+c.dataset.b)})};
-  const release=()=>{if(locked){locked=false;doneAt=performance.now();root.style.overflowY=''}
-    smooth.on=false;smooth.y=smooth.t=scrollY};
+  const release=()=>{if(locked){locked=false;doneAt=performance.now();root.style.overflowY='';
+    smooth.on=false;smooth.y=smooth.t=scrollY}};
   const end=()=>{seen=true;ui.classList.add('fim');release();paint()};
   const watch=()=>{cancelAnimationFrame(raf);movedAt=performance.now();lastT=-1;
     (function f(){const now=performance.now();paint();
@@ -879,14 +883,18 @@ const steps=(()=>{
       // internet parou ou o aparelho bloqueou o vídeo: nunca deixa a pessoa presa
       else if(locked&&now-movedAt>6000){end();return}
       if(!v.ended&&(cur===3||locked))raf=requestAnimationFrame(f)})()};
-  const play=()=>{load();ui.classList.remove('fim');try{v.currentTime=0}catch(_){}
+  const play=()=>{rolling=true;load();ui.classList.remove('fim');try{v.currentTime=0}catch(_){}
     const go=()=>v.play().catch(e=>{if(e&&e.name==='NotAllowedError')end()});
     if(v.readyState>1)go();else v.addEventListener('canplay',go,{once:true});
     watch()};
   v.addEventListener('ended',end);v.addEventListener('error',()=>{if(locked)end()});
   const lock=()=>{if(locked||seen)return;locked=true;pending=false;smooth.on=false;scrollTo(0,topY());
-    if(touch)root.style.overflowY='hidden';play()};
+    if(touch)root.style.overflowY='hidden';
+    movedAt=performance.now();if(!rolling)play()};
   addEventListener('scroll',()=>{const t=top(),was=prevTop;prevTop=t;
+    // o vídeo já começa enquanto a seção sobe
+    if(t>innerHeight*.9)rolling=false;
+    else if(!seen&&!locked&&!rolling&&t>0&&t<innerHeight*.55&&performance.now()>free)play();
     if(locked){if(Math.abs(t)>1)scrollTo(0,topY());return}
     if(!seen&&performance.now()>free&&was>0&&t<=0&&t>-innerHeight)lock()},{passive:true});
   addEventListener('touchmove',e=>{if(locked&&e.cancelable)e.preventDefault()},{passive:false});
@@ -894,23 +902,25 @@ const steps=(()=>{
   addEventListener('mousedown',e=>{if(locked&&e.clientX>=root.clientWidth)end()});
   const skip=()=>{free=performance.now()+1600;pending=false;if(locked)release()};
   $('#citySkip').onclick=()=>{seen=true;goTo('#inauguracao')};
-  return {skip,
+  return {skip,docking:()=>pending,
+    perto:()=>{const t=top();return t>0&&t<innerHeight},
     // a seção virou o cenário: vindo de cima pela primeira vez espera encaixar na tela, senão toca direto
     enter:()=>{const above=top()>0;if(locked||(seen&&!above))return;
       if(above&&!seen){load();return}play()},
     // devolve true quando a roda do mouse não deve rolar a página
     wheel:d=>{const now=performance.now(),gap=now-lastWheel;lastWheel=now;
       if(locked)return true;
+      if(pending&&!smooth.on)pending=false;
       if(pending){if(d>0)return true;pending=false}
       // sobra de embalo do touchpad logo depois que o vídeo acaba
       if(doneAt&&now-doneAt<700&&gap<160)return true;
       doneAt=0;
       const t=top();if(seen||d<=0||t<=0||now<free)return false;
-      if(smooth.t+d<t+scrollY)return false;
+      if(smooth.t+d<t+scrollY-innerHeight*.2)return false; // faltando pouco, encaixa de uma vez
       pending=true;smooth.t=t+scrollY;
       if(!smooth.on){smooth.on=true;smooth.l=0;requestAnimationFrame(sLoop)}
       return true},
-    landed:()=>{if(pending)lock()}}
+    landed:()=>{if(pending){pending=false;lock()}}}
 })();
 const prog=$('#prog'),top=$('#top'),wa=$('#wa'),sun=$('#sun'),par=$$('[data-par]'),navA=$$('#nav a');
 let last=scrollY,ticking=false;
@@ -927,6 +937,7 @@ const onScroll=()=>{
   // cenário: seção no centro da tela
   const mid=vh*.5;let n=0,act=null;
   secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<mid&&r.bottom>mid){n=+s.dataset.scene;act=s}});
+  if(n===5&&steps.perto())n=3; // o vídeo já aparece por baixo do cadastro
   setScene(n);
   navA.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));const r=t&&t.getBoundingClientRect();a.classList.toggle('cur',!!r&&r.top<mid&&r.bottom>mid)});
   hero.p=secProg(heroSec);
