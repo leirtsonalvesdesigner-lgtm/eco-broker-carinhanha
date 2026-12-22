@@ -47,10 +47,12 @@ button,input,select{font:inherit;color:inherit}
 @keyframes cur{0%{transform:scaleY(0);transform-origin:bottom}45%{transform:scaleY(1);transform-origin:bottom}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
 
 /* ---------- CENÁRIO DE FUNDO (muda com a rolagem) ---------- */
-#stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#000}
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#17171b}
 #stage .scene{position:absolute;inset:-4%;opacity:0;transform:scale(1.12);filter:saturate(.7) blur(6px);transition:opacity 1.4s var(--ease),transform 2.4s var(--ease),filter 1.4s var(--ease)}
 #stage .scene.on{opacity:1;transform:scale(1);filter:none}
 #stage video,#stage img{width:100%;height:100%;object-fit:cover}
+#stage .ken{animation:ken 26s ease-in-out infinite alternate}
+@keyframes ken{to{transform:scale(1.1) translate(-1.5%,-1.5%)}}
 #stage canvas{width:100%;height:100%;display:block}
 #stage .shade{position:absolute;inset:0;background:
   radial-gradient(120% 90% at 70% 40%,rgba(var(--tint),.15),rgba(var(--tint),.75) 70%),
@@ -79,6 +81,33 @@ header nav a:hover,header nav a.cur{opacity:1}header nav a:hover::after,header n
 .btn.sm{padding:10px 20px;font-size:.85rem}
 .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
 .burger i{display:block;width:24px;height:2px;background:var(--ink);margin:6px auto;transition:.3s}
+
+/* ---------- CIDADE (rolagem em imagens) ---------- */
+#stage.na-cidade .shade{background:linear-gradient(90deg,rgba(20,20,24,.82),rgba(20,20,24,.45) 38%,rgba(20,20,24,0) 68%),linear-gradient(0deg,rgba(20,20,24,.6),rgba(20,20,24,0) 40%)}
+#stage.na-cidade #sun{opacity:0}
+.city{height:100vh;height:100svh;padding:0;position:relative;overflow:hidden}
+.city-in{position:absolute;inset:0}
+.city .cap{position:absolute;left:max(5vw,calc((100vw - 1240px)/2));bottom:13vh;width:min(620px,46vw);opacity:0;transform:translateY(50px);filter:blur(8px);transition:opacity .5s ease,transform .8s var(--ease),filter .5s ease;pointer-events:none}
+.city .cap.on{opacity:1;transform:none;filter:none}
+.city .cap.gone{opacity:0;transform:translateY(-36px);filter:blur(8px)}
+.city .cap small{display:flex;align-items:center;gap:12px;font-size:.8rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--g);margin-bottom:16px}
+.city .cap small::before{content:"";width:34px;height:2px;background:var(--g)}
+.city .cap b{display:block;font-size:clamp(2.2rem,4.9vw,4.6rem);font-weight:800;line-height:1.02;letter-spacing:-.03em;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.city .cap em{display:block;font-family:"Dancing Script",cursive;font-style:normal;color:var(--g);font-weight:700;letter-spacing:0}
+.city .cap p{margin:16px 0 0;font-size:1.05rem;line-height:1.5;max-width:440px;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+
+.city-ui{position:absolute;left:0;right:0;bottom:34px;display:grid;place-items:center}
+.city-ui>*{grid-area:1/1;transition:opacity .6s ease,transform .8s var(--ease),visibility .6s}
+.city-ui .go{display:flex;align-items:center;gap:12px;padding:13px 24px;border-radius:999px;background:var(--g);color:var(--bg);font-weight:700;font-size:.95rem;opacity:0;visibility:hidden;transform:translateY(24px)}
+.city-ui .go i{width:16px;height:25px;border:2px solid var(--bg);border-radius:10px;position:relative}
+.city-ui .go i::after{content:"";position:absolute;left:50%;top:4px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--bg);animation:desce 1.4s ease-in-out infinite}
+@keyframes desce{50%{transform:translateY(6px)}}
+.city-ui.fim .go{opacity:1;visibility:visible;transform:none}
+.city-ui button{font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);background:rgba(20,20,24,.6);border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
+.city-ui button:hover{background:var(--ink);color:var(--bg)}
+.city-ui.fim button{opacity:0;visibility:hidden}
+.city-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.14)}
+.city-bar i{display:block;height:100%;background:var(--g);transform-origin:left;transform:scaleX(0)}
 
 /* ---------- HERO ---------- */
 .hero{height:520vh;padding:0;position:relative}
@@ -124,6 +153,7 @@ header nav a:hover,header nav a.cur{opacity:1}header nav a:hover::after,header n
 /* ---------- SEÇÕES ---------- */
 section{padding:clamp(80px,12vw,150px) 0;position:relative}
 .panel{background:rgba(30,29,35,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.panel.liso{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--g);margin-bottom:16px;display:block}
 .h2{font-size:clamp(2.1rem,4.8vw,4.1rem);line-height:1.02;font-weight:800;letter-spacing:-.025em}
 .sub{color:var(--mute);font-size:1.08rem;max-width:620px;margin-top:18px}
@@ -145,7 +175,7 @@ section{padding:clamp(80px,12vw,150px) 0;position:relative}
 .prize:hover .pic img{transform:scale(1.06) rotate(-2deg)}
 .prize .pic.vid{display:block;flex:none;aspect-ratio:1/1;max-height:440px;border-radius:24px;overflow:visible;margin:22px 0}
 .prize .pic.vid::before{display:none}
-.prize .pic.vid.tall{aspect-ratio:7/8;max-height:none}
+.prize .pic.vid.tall{aspect-ratio:1/1;max-height:none}
 .prize .pic.vid video{width:100%;height:100%;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);clip-path:inset(12% 12% 12% 12% round 24px);transition:clip-path 1.4s var(--ease)}
 .prize .pic.vid.play video{clip-path:inset(0 0 0 0 round 24px)}
 .prize .pic.vid img.float{position:absolute;right:-18px;bottom:-26px;width:42%;max-height:none;height:auto;filter:drop-shadow(0 20px 26px rgba(0,0,0,.55))}
@@ -226,6 +256,10 @@ legend{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppe
 .sede .h2 .script{color:var(--bg)}
 .sede p{font-size:1.08rem;margin-top:18px;max-width:560px;color:#2e3320}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.local{display:inline-flex;align-items:flex-start;gap:12px;margin-top:24px;color:var(--bg);line-height:1.5}
+.local svg{flex:none;width:26px;height:26px;margin-top:2px;fill:none;stroke:var(--bg);stroke-width:2}
+.local b{display:block;font-size:1.08rem}
+.local u{font-weight:700;text-underline-offset:3px;margin-left:6px}
 .chips span{padding:10px 18px;border-radius:999px;background:var(--bg);color:var(--ink);font-weight:600;font-size:.9rem}
 .chips span:first-child{background:var(--ink);color:var(--bg)}
 .clock{background:var(--bg);color:var(--ink);border-radius:32px;padding:34px;box-shadow:0 40px 80px -30px rgba(30,29,35,.6)}
@@ -260,7 +294,7 @@ legend{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppe
 .final .ctas{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
 
 .contato{padding:70px 0 60px;background:rgba(22,21,26,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;z-index:2}
-.ccards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ccards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .cc{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:20px;background:#0c0c0e;border:1px solid rgba(255,255,255,.08);transition:transform .4s var(--ease),border-color .3s,background .3s}
 .cc:hover{transform:translateY(-4px);border-color:rgba(184,212,65,.55);background:#121215}
 .cc .ci{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(184,212,65,.12);transition:background .3s}
@@ -332,6 +366,13 @@ footer a:hover{color:var(--g)}
   .wa{right:16px;bottom:16px;width:54px;height:54px}
   footer{padding-bottom:96px}
   .flybar,.flylabel{display:none}
+  #stage.na-cidade .shade{background:linear-gradient(0deg,rgba(20,20,24,.94),rgba(20,20,24,.72) 32%,rgba(20,20,24,0) 62%)}
+  .city .cap{left:22px;right:22px;width:auto;bottom:104px}
+  .city .cap b{font-size:clamp(2rem,10vw,2.9rem)}
+  .city-ui{left:22px;right:auto;bottom:24px;place-items:center start}
+  .city-ui .go{padding:12px 18px;font-size:.88rem}
+  .city .cap small{font-size:.7rem;letter-spacing:.18em;margin-bottom:12px}
+  .city .cap p{font-size:.95rem;margin-top:12px}
   .hero-card .row img{width:64px;height:64px}
   .prize .date{position:static;align-self:flex-start;margin-bottom:14px}
 }
@@ -358,7 +399,8 @@ footer a:hover{color:var(--g)}
 <div id="stage" aria-hidden="true">
   <div class="scene on" data-s="0"><canvas id="heroCanvas"></canvas></div>
   <div class="scene" data-s="1"><video muted loop playsinline preload="metadata" poster="assets/video/telhado.jpg"><source src="assets/video/telhado.mp4" type="video/mp4"></video></div>
-  <div class="scene" data-s="2"><video muted loop playsinline preload="metadata" poster="assets/video/cidade.jpg"><source src="assets/video/cidade.mp4" type="video/mp4"></video></div>
+  <div class="scene" data-s="2"><img class="ken" src="assets/solar-telhado.webp" alt="" loading="lazy"></div>
+  <div class="scene" data-s="3"><video id="cityVid" muted playsinline preload="none"></video></div>
   <div id="sun"></div>
   <div class="shade"></div>
   <div class="grain"></div>
@@ -391,7 +433,7 @@ footer a:hover{color:var(--g)}
         <span class="mask"><span>chegou em</span></span>
         <span class="mask"><span><em class="script">Carinhanha</em><span class="g">.</span></span></span>
       </h1>
-      <p class="lead rv" style="--d:.5s">A <b>E-co Broker</b> abriu as portas e o presente é pra cidade inteira. <b>Cadastre-se</b> e concorra a um ar-condicionado. <b>Indique um cliente</b> e concorra a uma motinha elétrica.</p>
+      <p class="lead rv" style="--d:.5s">A <b>E-co Broker</b> está chegando e o presente é pra cidade inteira. <b>Cadastre-se</b> e concorra a um ar-condicionado. <b>Indique um cliente</b> e concorra a uma motinha elétrica.</p>
       <div class="ctas rv" style="--d:.65s">
         <a href="#cadastro" class="btn">Fazer meu cadastro →</a>
         <a href="#indique" class="btn alt">Indicar um cliente</a>
@@ -466,7 +508,7 @@ footer a:hover{color:var(--g)}
 </section>
 
 <!-- CADASTRO / INDICAÇÃO -->
-<section id="cadastro" class="panel" data-scene="1">
+<section id="cadastro" class="panel liso" data-scene="5">
   <div class="wrap forms">
     <div class="side">
       <span class="eyebrow rv">Participe</span>
@@ -561,6 +603,25 @@ footer a:hover{color:var(--g)}
   </div>
 </section>
 
+<!-- CIDADE: um scroll toca o vídeo inteiro com as frases; no fim aparece a mensagem para rolar de novo -->
+<section class="city" id="cidade" data-scene="3" aria-label="Carinhanha, Bahia">
+  <div class="city-in">
+    <div class="city-ui" id="cityUi"><div class="go"><i></i><span id="cityHint">Role para continuar</span></div><button type="button" id="citySkip">Pular vídeo</button></div>
+    <div class="city-bar"><i id="cityBar"></i></div>
+    <div class="cap" data-a="0.15" data-b="1.80"><small>Brasil</small><b>Um país inteiro <em>de sol</em></b><p>E um pedaço dele brilha diferente.</p></div>
+    <div class="cap" data-a="1.95" data-b="3.90"><small>Bahia</small><b>Terra de luz, <em>de fé e de festa</em></b><p>Seguindo o curso do Velho Chico, a gente chega lá.</p></div>
+    <div class="cap" data-a="4.10" data-b="5.75"><small>Carinhanha</small><b>Na beira do <em>São Francisco</em></b><p>Onde a Bahia encontra Minas Gerais.</p></div>
+    <div class="cap" data-a="6.02" data-b="7.60"><small>A praça</small><b>O ponto de encontro <em>da cidade</em></b><p>De um lado, as casas. Do outro, o rio.</p></div>
+    <div class="cap" data-a="7.85" data-b="9.43"><small>O Velho Chico</small><b>A cidade cresceu <em>abraçada ao rio</em></b><p>É ele que desenha a paisagem de Carinhanha.</p></div>
+    <div class="cap" data-a="9.68" data-b="11.30"><small>Os bairros</small><b>Ruas que se abrem <em>como raios de sol</em></b><p>Vista do alto, a cidade já nasceu com energia.</p></div>
+    <div class="cap" data-a="11.55" data-b="13.23"><small>Os telhados</small><b>O sol já trabalha <em>por aqui</em></b><p>Repare nos telhados: a energia solar já chegou.</p></div>
+    <div class="cap" data-a="13.48" data-b="14.97"><small>A orla</small><b>Fim de tarde é <em>na beira do rio</em></b><p>Escadaria, brisa e boa conversa.</p></div>
+    <div class="cap" data-a="15.22" data-b="16.83"><small>A igreja</small><b>Fé que <em>ilumina a cidade</em></b><p>Duas torres que guardam a memória da nossa gente.</p></div>
+    <div class="cap" data-a="17.08" data-b="18.70"><small>A carranca</small><b>Coragem na <em>proa do barco</em></b><p>Símbolo dos barqueiros do São Francisco.</p></div>
+    <div class="cap" data-a="18.95" data-b="99.00"><small>A nossa gente</small><b>Carinhanha, <em>a E-co chegou!</em></b><p>A energia do sol agora tem endereço na cidade.</p></div>
+  </div>
+</section>
+
 <!-- INAUGURAÇÃO -->
 <section class="sede" id="inauguracao" data-scene="2">
   <div class="panel-lime"></div>
@@ -568,8 +629,9 @@ footer a:hover{color:var(--g)}
     <div>
       <span class="eyebrow rv" style="color:var(--bg)">Inauguração</span>
       <h2 class="h2 split">A E-co chegou em <span class="script">Carinhanha!</span></h2>
-      <p class="split">Nossa nova sede abre as portas com festa aberta pra toda a cidade. Vem conhecer a equipe, tirar suas dúvidas sobre energia solar, comer bem e aproveitar pra indicar quem também quer economizar na conta de luz.</p>
-      <div class="chips rv" style="--d:.2s"><span>18 de dezembro</span><span>19h</span><span>Aberto ao público</span><span>Comidas</span></div>
+      <p class="split">No dia 18 de janeiro de 2027, às 19h, a gente inaugura a nova sede em um evento fechado. E no dia 19 as portas se abrem pra toda a cidade: vem conhecer a equipe, tirar suas dúvidas sobre energia solar e aproveitar pra indicar quem também quer economizar na conta de luz.</p>
+      <div class="chips rv" style="--d:.2s"><span>18/01/2027 às 19h · evento fechado</span><span>19/01/2027 · aberto ao público</span></div>
+      <a class="local rv" style="--d:.3s" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Campo+Alegre,+82+-+Sudene,+Carinhanha+-+BA,+46445-000" target="_blank" rel="noopener" aria-label="Abrir a nova sede de Carinhanha no mapa"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Comercial Marcelino</b>Rua Campo Alegre, 82 - Sudene, Carinhanha - BA<br>CEP 46445-000 <u>Ver no mapa</u></span></a>
     </div>
     <div class="clock rv r">
       <h3>Falta pouco para a inauguração</h3>
@@ -580,7 +642,7 @@ footer a:hover{color:var(--g)}
 </section>
 
 <!-- SOBRE -->
-<section id="eco" class="panel" data-scene="2">
+<section id="eco" class="panel liso" data-scene="1">
   <div class="wrap">
     <span class="eyebrow rv">Quem somos</span>
     <h2 class="h2 split">Quem é a <span class="script">E-co Broker</span></h2>
@@ -594,11 +656,11 @@ footer a:hover{color:var(--g)}
 </section>
 
 <!-- FINAL -->
-<section class="final" data-scene="2">
+<section class="final" data-scene="1">
   <div class="wrap">
     <img class="flogo rv z" src="assets/logo.webp" alt="E-co Broker" loading="lazy">
-    <h2 class="h2 split">Faça seu cadastro, indique um cliente e <span class="script">venha pra festa.</span></h2>
-    <p class="split">Cadastro no site concorre ao ar-condicionado. Indicação de cliente concorre à motinha elétrica. Os dois sorteios são no dia 30/01/2027.</p>
+    <h2 class="h2 split">Faça seu cadastro, indique um cliente e <span class="script">venha conhecer a sede.</span></h2>
+    <p class="split">Cadastro no site concorre ao ar-condicionado. Indicação de cliente concorre à motinha elétrica. Os dois sorteios são no dia 30/01/2027. A sede nova abre ao público no dia 19/01/2027.</p>
     <div class="ctas rv" style="--d:.2s">
       <a class="btn" href="#cadastro">Fazer meu cadastro →</a>
       <a class="btn alt" href="https://www.instagram.com/e.cobroker/" target="_blank" rel="noopener">Seguir @e.cobroker</a>
@@ -607,10 +669,15 @@ footer a:hover{color:var(--g)}
 </section>
 </main>
 
-<section class="contato" id="contato">
+<section class="contato" id="contato" data-scene="1">
   <div class="wrap">
     <span class="eyebrow rv">Fale com a E-co</span>
     <div class="ccards">
+      <a class="cc rv" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Campo+Alegre,+82+-+Sudene,+Carinhanha+-+BA,+46445-000" target="_blank" rel="noopener" aria-label="Abrir a nova sede de Carinhanha no mapa">
+        <span class="ci"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
+        <span class="ct"><b>Nova sede — Carinhanha</b><small><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Rua Campo Alegre, 82 - Sudene, Carinhanha - BA<br>Comercial Marcelino · CEP&nbsp;46445&#8209;000</span></small></span>
+        <span class="go">→</span>
+      </a>
       <a class="cc rv" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Professora+Rachel+Carderelli,+80+-+Anhangaba%C3%BA,+Jundia%C3%AD+-+SP" target="_blank" rel="noopener" aria-label="Abrir Unidade 1 em São Paulo no mapa">
         <span class="ci"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
         <span class="ct"><b>Unidade 1 — SP</b><small><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>R. Professora Rachel Carderelli, 80 - Anhangabaú, Jundiaí</small></span>
@@ -647,7 +714,7 @@ const WA='5511936241942';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!/motion/.test(location.search);
 
 /* ---------- conteúdo dinâmico ---------- */
-const items=["AR-CONDICIONADO NO CADASTRO","MOTINHA ELÉTRICA PRA QUEM INDICA","SORTEIOS 30/01/2027","INAUGURAÇÃO 18/12 ÀS 19H","PARA TODOS","NOVA SEDE EM CARINHANHA"];
+const items=["AR-CONDICIONADO NO CADASTRO","MOTINHA ELÉTRICA PRA QUEM INDICA","SORTEIOS 30/01/2027","INAUGURAÇÃO 18/01/2027 ÀS 19H","SEDE ABERTA AO PÚBLICO 19/01/2027","PARA TODOS","NOVA SEDE EM CARINHANHA"];
 const one=items.map(t=>`<span>${t}</span><span class="star">★</span>`).join('');
 $('#mq').innerHTML=one+one;
 // faixa verde: velocidade fixa e confortável de ler (px por segundo), em qualquer tela
@@ -693,19 +760,22 @@ let counted=false;const count=()=>{if(counted)return;counted=true;const b=$('#n1
   const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(12*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 
 /* ---------- troca de cenário conforme a rolagem ---------- */
-const scenes=$$('#stage .scene'),secs=$$('[data-scene]'),tints=['30,29,35','24,30,20','40,28,22'];
+const scenes=$$('#stage .scene'),secs=$$('[data-scene]'),tints=['30,29,35','24,30,20','40,28,22','20,20,24','30,29,35','20,20,24']; // 5 = fundo liso, sem imagem
 let cur=0;
 const setScene=n=>{if(n===cur)return;cur=n;scenes.forEach((s,i)=>{const v=s.querySelector('video');
-  if(i===n){s.classList.add('on');if(v){v.preload='auto';v.play().catch(()=>{})}}else{s.classList.remove('on');if(v)setTimeout(()=>{if(!s.classList.contains('on'))v.pause()},1500)}});
+  if(i===n){s.classList.add('on');if(n===3)steps.enter();else if(v){v.preload='auto';v.play().catch(()=>{})}}else{s.classList.remove('on');if(v)setTimeout(()=>{if(!s.classList.contains('on'))v.pause()},1500)}});
+  $('#stage').classList.toggle('na-cidade',n===3);
   document.documentElement.style.setProperty('--tint',tints[n])};
 
 /* ---------- rolagem: progresso, header, parallax, sol ---------- */
 /* ---------- rolagem suave com inércia (mouse) ---------- */
-const smooth={y:scrollY,t:scrollY,on:false};
+const smooth={y:scrollY,t:scrollY,on:false,l:0};
 const maxY=()=>document.documentElement.scrollHeight-innerHeight;
-const sLoop=()=>{smooth.y+=(smooth.t-smooth.y)*.085;
+const ease=(dt,tau)=>1-Math.exp(-dt/tau);
+const sLoop=now=>{if(!smooth.on)return;const dt=Math.min(50,smooth.l?now-smooth.l:16);smooth.l=now;
+  smooth.y+=(smooth.t-smooth.y)*ease(dt,230);
   if(Math.abs(smooth.t-smooth.y)<.4){smooth.y=smooth.t;smooth.on=false}
-  scrollTo(0,smooth.y);if(smooth.on)requestAnimationFrame(sLoop)};
+  scrollTo(0,smooth.y);if(smooth.on)requestAnimationFrame(sLoop);else steps.landed()};
 {
   addEventListener('wheel',e=>{
     if(e.ctrlKey||e.defaultPrevented)return;
@@ -713,8 +783,9 @@ const sLoop=()=>{smooth.y+=(smooth.t-smooth.y)*.085;
     e.preventDefault();
     if(!smooth.on){smooth.y=smooth.t=scrollY}
     const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+    if(steps.wheel(d))return;
     smooth.t=Math.max(0,Math.min(maxY(),smooth.t+d));
-    if(!smooth.on){smooth.on=true;requestAnimationFrame(sLoop)}
+    if(!smooth.on){smooth.on=true;smooth.l=0;requestAnimationFrame(sLoop)}
   },{passive:false});
   // teclado, barra de rolagem ou links: acompanha sem brigar
   addEventListener('scroll',()=>{if(!smooth.on)smooth.y=smooth.t=scrollY},{passive:true});
@@ -723,42 +794,123 @@ const sLoop=()=>{smooth.y+=(smooth.t-smooth.y)*.085;
 
 /* ---------- drone controlado pela rolagem ---------- */
 const heroSec=$('#inicio'),heroWrap=$('#heroWrap'),hint=$('#hint'),flyI=$('#flyI'),caps=$$('.fly .cap');
-const heroProg=()=>{const r=heroSec.getBoundingClientRect(),len=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/len))};
-const hero={p:0,t:0};
-/* capa feita de imagens: 121 quadros do voo desenhados num canvas.
-   Entre um quadro e o próximo o canvas mistura os dois, então o movimento fica contínuo. */
-const HN=121,hSet=innerWidth<=760?'m':'d';
-const hSrc=i=>window.HERO_FRAMES?HERO_FRAMES[i]:`assets/hero/${hSet}/f${String(i+1).padStart(3,'0')}.webp`;
-const hImgs=new Array(HN),hReady=new Uint8Array(HN);
-const cv=$('#heroCanvas'),cx=cv.getContext('2d');
-let cw=0,ch=0;hero.drawn=-1;
-const fit=()=>{const dpr=Math.min(devicePixelRatio||1,1.5);cw=cv.width=Math.round(cv.offsetWidth*dpr);ch=cv.height=Math.round(cv.offsetHeight*dpr);hero.drawn=-1};
-const drawImg=(img,a)=>{const iw=img.naturalWidth,ih=img.naturalHeight,k=Math.max(cw/iw,ch/ih),w=iw*k,h=ih*k;cx.globalAlpha=a;cx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h)};
-const findReady=(from,dir)=>{for(let j=from;j>=0&&j<HN;j+=dir)if(hReady[j])return j;return -1};
-const render=t=>{
-  let a=findReady(Math.floor(t),-1),b=findReady(Math.ceil(t),1);
-  if(a<0)a=b;if(b<0)b=a;if(a<0)return;
-  drawImg(hImgs[a],1);
-  if(b>a){const f=(t-a)/(b-a);if(f>.003)drawImg(hImgs[b],f)}
-  cx.globalAlpha=1};
-// ordem de carregamento: primeiro quadros espalhados pelo voo, depois os do meio
-const order=[];const seen=new Uint8Array(HN);
-[30,15,8,4,2,1].forEach(st=>{for(let i=0;i<HN;i+=st)if(!seen[i]){seen[i]=1;order.push(i)}});
-if(!seen[HN-1])order.splice(1,0,HN-1);
-let qi=0;
-const loadNext=()=>{if(qi>=order.length)return;const i=order[qi++],img=new Image();img.decoding='async';
-  img.onload=()=>{(img.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{hImgs[i]=img;hReady[i]=1;hero.drawn=-1;if(i===0)reveal();loadNext()})};
-  img.onerror=loadNext;img.src=hSrc(i)};
-for(let k=0;k<6;k++)loadNext();
-fit();addEventListener('resize',fit);
-(function scrub(){
-  const target=hero.p*(HN-1);
-  hero.t+=(target-hero.t)*.09;
-  if(Math.abs(hero.t-target)<.001)hero.t=target;
-  if(hero.t!==hero.drawn){render(hero.t);hero.drawn=hero.t}
-  // leve zoom no fim do voo
-  if(cur===0)scenes[0].style.transform=`scale(${1+hero.p*.08})`;
-  requestAnimationFrame(scrub);
+const secProg=el=>{const r=el.getBoundingClientRect(),len=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/len))};
+/* sequência de imagens desenhada num canvas conforme a rolagem (capa).
+   segs: cenas, cada uma com n quadros e um comprimento de rolagem (len).
+   dis: quanto uma cena se sobrepõe à próxima. Nesse trecho uma se dissolve na outra, as duas em movimento.
+   Só os quadros próximos ficam decodificados na memória: não trava e não pesa no celular. */
+const imgSet=innerWidth<=760?'m':'d';
+const sequence=({canvas,segs,dis=0,src,first,frame,tau=180,max=99,visible})=>{
+  const cx=canvas.getContext('2d'),q={p:0,u:0};
+  let U=0,n=0;segs.forEach((g,i)=>{g.a=i?U-dis:0;g.b=g.a+g.len;U=g.b;g.i=n;n+=g.n});q.U=U;q.segs=segs;
+  const raw=new Array(n),bmp=new Array(n),busy=new Uint8Array(n),keep=new Set(segs.map(g=>g.i+(g.n>>1)));
+  let cw=0,ch=0,dirty=true,started=false,pend=0,lastP=-1,moved=0,prev=0,dir=1;
+  const fit=()=>{const dpr=Math.min(devicePixelRatio||1,1.5);cw=canvas.width=Math.round(canvas.offsetWidth*dpr);ch=canvas.height=Math.round(canvas.offsetHeight*dpr);cx.imageSmoothingQuality='high';dirty=true};
+  const draw=(img,a)=>{const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,k=Math.max(cw/iw,ch/ih),w=iw*k,h=ih*k;cx.globalAlpha=a;cx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);cx.globalAlpha=1};
+  const pos=(g,u)=>g.i+Math.min(1,Math.max(0,(u-g.a)/g.len))*(g.n-1);
+  const act=u=>segs.filter(g=>u>=g.a&&u<=g.b);
+  // desenha uma cena; se o quadro exato ainda não chegou, usa o mais próximo dela
+  const scene=(g,u,al)=>{const f=pos(g,u),a=Math.floor(f),b=Math.min(a+1,g.i+g.n-1),m=f-a;
+    if(bmp[a]&&(bmp[b]||m<.01)){draw(bmp[a],al);if(m>=.01&&b>a)draw(bmp[b],al*m);return true}
+    for(let d=0;d<g.n;d++){const l=Math.round(f)-d,r=Math.round(f)+d;
+      if(l>=g.i&&bmp[l]){draw(bmp[l],al);return true}
+      if(r<g.i+g.n&&bmp[r]){draw(bmp[r],al);return true}}
+    return false};
+  const render=u=>{const v=act(u);if(!v.length)return;const ok=scene(v[0],u,1);
+    if(v[1]){const x=Math.min(1,Math.max(0,(u-v[1].a)/dis)),e=x*x*(3-2*x);if(e>0)scene(v[1],u,ok?e:1)}};
+  // memória: decodifica à frente do movimento e solta o que ficou longe
+  const decode=i=>{busy[i]=1;pend++;const r=raw[i];
+    (window.createImageBitmap?createImageBitmap(r):Promise.resolve(r)).then(b=>{bmp[i]=b;dirty=true;if(i===0&&first){first();first=null}}).catch(()=>{raw[i]=null}).then(()=>{busy[i]=0;pend--})};
+  const manage=u=>{const want=[];
+    segs.forEach(g=>{if(u<g.a-.5||u>g.b+.5)return;const c=Math.round(pos(g,u));
+      for(let d=0;d<=12;d++){const x=c+d*dir,y=c-d*dir;if(x>=g.i&&x<g.i+g.n)want.push([d,x]);if(d&&d<=6&&y>=g.i&&y<g.i+g.n)want.push([d+3,y])}});
+    keep.forEach(i=>want.push([20,i]));want.push([20,0]);
+    want.sort((a,b)=>a[0]-b[0]);const set=new Set(want.map(w=>w[1]));
+    for(const [,i] of want){if(pend>=4)break;if(raw[i]&&!bmp[i]&&!busy[i])decode(i)}
+    for(let i=0;i<n;i++)if(bmp[i]&&!set.has(i)){if(bmp[i].close)bmp[i].close();bmp[i]=undefined}};
+  // download: primeiro um quadro de cada cena, depois espalhados, depois os do meio
+  const order=[0,...keep],seen=new Uint8Array(n);order.forEach(i=>seen[i]=1);
+  [8,4,2,1].forEach(st=>{for(let i=0;i<n;i+=st)if(!seen[i]){seen[i]=1;order.push(i)}});
+  const viaImg=url=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url});
+  const get=url=>fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(()=>viaImg(url));
+  let qi=0;const next=()=>{if(qi>=order.length)return;const i=order[qi++],url=src(i);
+    (url?get(url).then(r=>{raw[i]=r}):Promise.resolve(raw[i]=null)).catch(()=>{raw[i]=null}).then(next)};
+  q.start=()=>{if(started)return;started=true;for(let k=0;k<6;k++)next()};
+  // parado: termina a dissolução para o lado mais próximo e pousa num quadro inteiro (nítido)
+  const settle=u=>{let v=act(u);if(v[1]){u=u-v[1].a<dis/2?v[1].a:v[0].b;v=act(u);}
+    const g=v.length>1?(u===v[1].a?v[0]:v[1]):v[0];if(!g||g.n<2)return u;
+    const st=g.len/(g.n-1),r=g.a+Math.round((u-g.a)/st)*st;return Math.min(g.b,Math.max(g.a,r))};
+  fit();addEventListener('resize',fit);
+  requestAnimationFrame(function loop(now){const dt=Math.min(50,now-prev);prev=now;
+    if(q.p!==lastP){lastP=q.p;moved=now}
+    let target=q.p*U;if(now-moved>160)target=settle(target);
+    const old=q.u;
+    if(visible&&!visible())q.u=target;
+    else{const far=Math.abs(target-q.u);let d=(target-q.u)*ease(dt,tau);const m=max*(1+Math.max(0,far-1.5)*1.5)*dt/1000;d=Math.max(-m,Math.min(m,d));q.u+=d;if(Math.abs(target-q.u)<.0008)q.u=target}
+    if(q.u!==old){dirty=true;dir=q.u>old?1:-1}
+    if(started)manage(q.u);
+    if(dirty){dirty=false;render(q.u);if(frame)frame(q.u)}
+    requestAnimationFrame(loop)});
+  return q};
+const num=i=>String(i+1).padStart(3,'0');
+const hero=sequence({canvas:$('#heroCanvas'),segs:[{n:121,len:1}],first:reveal,src:i=>window.HERO_FRAMES?HERO_FRAMES[i]:`assets/hero/${imgSet}/f${num(i)}.webp`});
+hero.start();
+/* cidade: ao chegar na seção o vídeo toca inteiro, com as frases por cima. A rolagem espera ele acabar
+   e então aparece a mensagem para continuar. Só prende na primeira vez; depois o vídeo toca solto. */
+const steps=(()=>{
+  const sec=$('#cidade'),v=$('#cityVid'),ui=$('#cityUi'),bar=$('#cityBar'),caps=$$('.city .cap'),root=document.documentElement,touch=matchMedia('(pointer:coarse)').matches;
+  let locked=false,seen=false,pending=false,doneAt=0,lastWheel=0,free=0,raf=0,lastT=0,movedAt=0,prevTop=1e9,loaded=false;
+  if(touch)$('#cityHint').textContent='Deslize para continuar';
+  const top=()=>sec.getBoundingClientRect().top,topY=()=>Math.round(top()+scrollY);
+  // baixa o vídeo só quando a pessoa começa a chegar perto
+  const load=()=>{if(loaded)return;loaded=true;
+    if(window.CITY_VIDEO){fetch(CITY_VIDEO).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);v.load()})}
+    else{v.poster=`assets/cidade/${imgSet}.webp`;v.src=`assets/cidade/${imgSet}.mp4`}
+    v.preload='auto'};
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load()}},{rootMargin:'250% 0px'}).observe(sec);
+  const paint=()=>{const t=v.currentTime;bar.style.transform=`scaleX(${v.duration?Math.min(1,t/v.duration):0})`;
+    caps.forEach(c=>{c.classList.toggle('on',t>=+c.dataset.a&&t<+c.dataset.b);c.classList.toggle('gone',t>=+c.dataset.b)})};
+  const release=()=>{if(locked){locked=false;doneAt=performance.now();root.style.overflowY=''}
+    smooth.on=false;smooth.y=smooth.t=scrollY};
+  const end=()=>{seen=true;ui.classList.add('fim');release();paint()};
+  const watch=()=>{cancelAnimationFrame(raf);movedAt=performance.now();lastT=-1;
+    (function f(){const now=performance.now();paint();
+      if(v.currentTime!==lastT){lastT=v.currentTime;movedAt=now}
+      // internet parou ou o aparelho bloqueou o vídeo: nunca deixa a pessoa presa
+      else if(locked&&now-movedAt>6000){end();return}
+      if(!v.ended&&(cur===3||locked))raf=requestAnimationFrame(f)})()};
+  const play=()=>{load();ui.classList.remove('fim');try{v.currentTime=0}catch(_){}
+    const go=()=>v.play().catch(e=>{if(e&&e.name==='NotAllowedError')end()});
+    if(v.readyState>1)go();else v.addEventListener('canplay',go,{once:true});
+    watch()};
+  v.addEventListener('ended',end);v.addEventListener('error',()=>{if(locked)end()});
+  const lock=()=>{if(locked||seen)return;locked=true;pending=false;smooth.on=false;scrollTo(0,topY());
+    if(touch)root.style.overflowY='hidden';play()};
+  addEventListener('scroll',()=>{const t=top(),was=prevTop;prevTop=t;
+    if(locked){if(Math.abs(t)>1)scrollTo(0,topY());return}
+    if(!seen&&performance.now()>free&&was>0&&t<=0&&t>-innerHeight)lock()},{passive:true});
+  addEventListener('touchmove',e=>{if(locked&&e.cancelable)e.preventDefault()},{passive:false});
+  addEventListener('keydown',e=>{if(locked&&['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)&&e.target.tagName!=='BUTTON')e.preventDefault()});
+  addEventListener('mousedown',e=>{if(locked&&e.clientX>=root.clientWidth)end()});
+  const skip=()=>{free=performance.now()+1600;pending=false;if(locked)release()};
+  $('#citySkip').onclick=()=>{seen=true;goTo('#inauguracao')};
+  return {skip,
+    // a seção virou o cenário: vindo de cima pela primeira vez espera encaixar na tela, senão toca direto
+    enter:()=>{const above=top()>0;if(locked||(seen&&!above))return;
+      if(above&&!seen){load();return}play()},
+    // devolve true quando a roda do mouse não deve rolar a página
+    wheel:d=>{const now=performance.now(),gap=now-lastWheel;lastWheel=now;
+      if(locked)return true;
+      if(pending){if(d>0)return true;pending=false}
+      // sobra de embalo do touchpad logo depois que o vídeo acaba
+      if(doneAt&&now-doneAt<700&&gap<160)return true;
+      doneAt=0;
+      const t=top();if(seen||d<=0||t<=0||now<free)return false;
+      if(smooth.t+d<t+scrollY)return false;
+      pending=true;smooth.t=t+scrollY;
+      if(!smooth.on){smooth.on=true;smooth.l=0;requestAnimationFrame(sLoop)}
+      return true},
+    landed:()=>{if(pending)lock()}}
 })();
 const prog=$('#prog'),top=$('#top'),wa=$('#wa'),sun=$('#sun'),par=$$('[data-par]'),navA=$$('#nav a');
 let last=scrollY,ticking=false;
@@ -777,7 +929,8 @@ const onScroll=()=>{
   secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<mid&&r.bottom>mid){n=+s.dataset.scene;act=s}});
   setScene(n);
   navA.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));const r=t&&t.getBoundingClientRect();a.classList.toggle('cur',!!r&&r.top<mid&&r.bottom>mid)});
-  hero.p=heroProg();
+  hero.p=secProg(heroSec);
+  if(cur===0)scenes[0].style.transform=`scale(${1+hero.p*.08})`; // leve zoom no fim do voo
   {const hp=hero.p,k=Math.min(1,hp/.22);
     heroWrap.style.transform=`translateY(${-k*120}px) scale(${1-k*.06})`;heroWrap.style.opacity=1-k;heroWrap.style.pointerEvents=k>.6?'none':'';
     hint.style.opacity=hp>.9?0:(hp>.05?.5:1);
@@ -801,6 +954,7 @@ if(!reduce&&matchMedia('(hover:hover)').matches)$$('.tilt').forEach(c=>{
 /* ---------- navegação com cortina ---------- */
 const curtain=$('#curtain');
 const goTo=(hash,tab)=>{const t=document.querySelector(hash);if(!t)return;
+  steps.skip();smooth.on=false;
   top.classList.remove('open');
   if(reduce){t.scrollIntoView();return}
   curtain.classList.remove('go');void curtain.offsetWidth;curtain.classList.add('go');
@@ -896,7 +1050,7 @@ const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySele
 $$('.pic.vid').forEach(p=>vio.observe(p));
 
 /* ---------- contagem regressiva ---------- */
-const target=new Date('2026-12-18T19:00:00-03:00').getTime();
+const target=new Date('2027-01-18T19:00:00-03:00').getTime();
 const pad=n=>String(n).padStart(2,'0');
 const cd=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));
   $('#d').textContent=pad(Math.floor(s/86400));$('#h').textContent=pad(Math.floor(s%86400/3600));
