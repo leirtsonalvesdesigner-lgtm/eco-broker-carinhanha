@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-co Broker Carinhanha · Sorteio de Inauguração</title>
+<meta name="description" content="A E-co Broker chegou em Carinhanha-BA. Cadastre-se e concorra a um ar-condicionado LG. Indique um cliente e concorra a uma motinha elétrica.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1C1C24">
+<link rel="icon" href="/assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Gilroy;src:url(/novo/assets/gilroy-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Gilroy;src:url(/novo/assets/gilroy-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Gilroy;src:url(/novo/assets/gilroy-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Gilroy;src:url(/novo/assets/gilroy-Heavy.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--g:#B8D440;--g2:#a5c232;--dk:#1C1C24;--dk2:#2B2A31;--of:#F4F4EE;--mute:#b9b8c0;--line:rgba(255,255,255,.16);--err:#ff9a90;--ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.76,0,.24,1);--deg:64px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font-family:Gilroy,Poppins,system-ui,sans-serif;font-weight:500;background:var(--dk);color:#fff;line-height:1.45;font-size:1.08rem}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--g);color:var(--dk)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:4px}
+.lm :focus-visible,.of :focus-visible{outline-color:var(--dk)}
+.wrap{width:min(1200px,90vw);margin:0 auto;position:relative}
+/* fundos: a luz vem sempre do alto à esquerda */
+.dk{background:radial-gradient(90% 80% at 8% 0,#3b4224 0,rgba(59,66,36,0) 62%),var(--dk);color:#fff}
+.lm{background:radial-gradient(100% 90% at 10% 0,#cbe655 0,rgba(203,230,85,0) 60%),linear-gradient(160deg,#B8D440,#a5c232);color:var(--dk)}
+.of{background:radial-gradient(90% 90% at 12% 0,#fff 0,rgba(255,255,255,0) 65%),linear-gradient(160deg,#F4F4EE,#dcdcd2);color:var(--dk)}
+section{position:relative;padding:calc(clamp(80px,9vw,130px) + var(--deg)) 0 calc(clamp(90px,10vw,150px) + var(--deg));margin-top:calc(var(--deg)*-1)}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1.02}
+h1 b,h2 b,h3 b{font-weight:900;letter-spacing:-.03em}
+h2{font-size:clamp(2.6rem,5.6vw,5rem);text-wrap:balance}
+.dk h1 b,.dk h2 b,.dk h3 b{color:var(--g)}
+.sub{font-size:clamp(1.08rem,1.35vw,1.28rem);max-width:33em;margin-top:22px}
+.dk .sub{color:#dcdbe0}
+/* formas da marca (desenhadas pelo script) */
+.fx{position:relative;isolation:isolate}
+.fx>svg.fsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
+.fsvg .bg{fill:var(--fill,none)}
+.fsvg .ol{fill:none;stroke:var(--ol,var(--g));stroke-width:2.5;transform:translate(var(--ox,16px),var(--oy,16px));stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) .15s}
+.in>.fsvg .ol,.fx.in .ol{stroke-dashoffset:0}
+.of .fx,.lm .fx{--ol:var(--dk)}
+.corte{position:relative;overflow:hidden;height:100%;border-radius:28px}
+.corte img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.fx:hover .corte img{transform:scale(1.05)}
+.obj{position:absolute;pointer-events:none;will-change:transform;max-width:none}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:19px 38px 19px 28px;border-radius:12px;background:var(--g);color:var(--dk);font-weight:700;font-size:1.05rem;line-height:1.1;border:0;cursor:pointer;position:relative;isolation:isolate;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;background:#fff;transform:translateX(-101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn:active{translate:0 2px}
+.btn.alt{background:var(--dk2);color:#fff}.btn.alt:hover{color:var(--dk)}
+.lm .btn,.of .btn{background:var(--dk);color:#fff}.lm .btn::before{background:#fff}.of .btn::before{background:var(--g)}.lm .btn:hover,.of .btn:hover{color:var(--dk)}
+.btn.sm{padding:14px 28px 14px 20px;font-size:.95rem}
+/* entrada */
+#loader{position:fixed;inset:0;z-index:100;background:var(--dk);display:grid;place-items:center;transition:clip-path 1s var(--ease-io);clip-path:inset(0)}
+#loader.out{clip-path:inset(0 0 100% 0)}
+#loader .lg{width:min(260px,52vw)}
+#loader .bar{position:absolute;left:0;right:0;bottom:0;height:10px}
+#loader .bar i{display:block;height:100%;width:0;background:var(--g);transition:width .4s var(--ease)}
+#curtain{position:fixed;inset:0;z-index:90;pointer-events:none;display:flex;flex-direction:column}
+#curtain span{flex:1;background:var(--g);transform:scaleX(0);transform-origin:left}
+#curtain span:nth-child(2){background:var(--dk)}
+#curtain.go span{animation:cur 1s var(--ease-io) forwards}
+#curtain.go span:nth-child(2){animation-delay:.07s}#curtain.go span:nth-child(3){animation-delay:.14s}
+@keyframes cur{0%{transform:scaleX(0);transform-origin:left}45%,55%{transform:scaleX(1);transform-origin:left}56%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+#prog{position:fixed;top:0;left:0;right:0;height:5px;background:var(--g);transform-origin:left;transform:scaleX(0);z-index:60}
+/* topo */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,transform .5s var(--ease)}
+header.on{background:var(--dk)}
+header.hide{transform:translateY(-100%)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+header .brand img{height:44px;width:auto}
+header nav{display:flex;gap:32px;font-weight:500;font-size:1.02rem}
+header nav a{padding:6px 0;box-shadow:inset 0 0 0 var(--g);transition:box-shadow .3s}
+header nav a:hover,header nav a.cur{box-shadow:inset 0 -4px 0 var(--g)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger i{display:block;width:26px;height:4px;background:#fff;margin:6px auto;transition:.3s}
+/* capa */
+.hero{height:340vh;height:340svh;padding:0;margin:0}
+.hero-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#jan{position:absolute;inset:0;will-change:clip-path}
+#jan video{width:100%;height:100%;object-fit:cover;transform-origin:0 0;will-change:transform}
+#jan::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(28,28,36,.86),rgba(28,28,36,.2) 55%,rgba(28,28,36,0));opacity:var(--k,0)}
+#janL{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#janL path{fill:none;stroke:var(--g);stroke-width:2.5}
+.hero .txt{position:absolute;left:max(5vw,calc((100vw - 1200px)/2));top:0;bottom:0;width:min(43vw,560px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:70px;z-index:2}
+.tag{font-weight:700;color:var(--g);font-size:1.02rem;margin-bottom:18px}
+h1{font-size:clamp(2.6rem,min(5.5vw,10.4svh),5.6rem);line-height:.98}
+h1 b{display:block}
+.hero .lead{font-size:clamp(1.05rem,1.3vw,1.24rem);margin:24px 0 32px;color:#e4e3e8;max-width:29em}
+.lead b{color:#fff;font-weight:700}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+#plug{right:0;bottom:-3vh;width:min(47vw,74svh);z-index:3;filter:drop-shadow(0 34px 26px rgba(0,0,0,.4))}
+.fly .cap{position:absolute;left:max(5vw,calc((100vw - 1200px)/2));bottom:15vh;width:min(820px,88vw);opacity:0;transform:translateY(60px);transition:opacity .5s,transform .9s var(--ease)}
+.fly .cap.on{opacity:1;transform:none}.fly .cap.gone{opacity:0;transform:translateY(-40px)}
+.fly small{display:block;font-size:1.05rem;font-weight:700;color:var(--g);margin-bottom:12px}
+.fly b{display:block;font-weight:300;font-size:clamp(2.5rem,6.4vw,5.8rem);line-height:1;letter-spacing:-.035em}
+.fly em{font-style:normal;font-weight:900;color:var(--g);display:block}
+.flybar{position:absolute;right:0;top:0;bottom:0;width:8px;opacity:var(--k,0)}
+.flybar i{position:absolute;inset:0;background:var(--g);transform-origin:top;transform:scaleY(0)}
+.scrollhint{position:absolute;left:max(5vw,calc((100vw - 1200px)/2));bottom:26px;font-family:Poppins;font-size:.86rem;display:flex;gap:12px;align-items:center;z-index:4;transition:opacity .4s}
+.scrollhint::before{content:"";width:5px;height:26px;background:var(--g);animation:hint 1.5s var(--ease-io) infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* faixa */
+.faixa{background:var(--g);color:var(--dk);overflow:hidden;position:relative;z-index:1;padding:22px 0 calc(22px + var(--deg))}
+.track{display:flex;align-items:center;width:max-content;animation:mq 60s linear infinite;font-weight:900;font-size:1.35rem;letter-spacing:-.01em;white-space:nowrap}
+.track span{padding:0 26px}.track .star{padding:0;width:34px;height:12px;background:var(--dk);font-size:0;border-radius:3px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sobre */
+.sobre .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.sobre .btn{margin-top:36px}
+.sobre .raio{position:relative;width:100%;max-width:430px;justify-self:center;margin:-30px 0;filter:drop-shadow(-26px 38px 22px rgba(28,28,36,.25))}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:34px;grid-column:1/-1;margin-top:20px}
+.nums>div{--fill:var(--dk);--ox:14px;--oy:14px;color:#fff;padding:38px 44px 40px}
+.nums b{display:block;font-weight:900;font-size:clamp(3rem,6vw,5.4rem);line-height:1;color:var(--g);letter-spacing:-.04em}
+.nums span{font-size:1.15rem}
+/* usinas */
+.usinas .cab{display:flex;justify-content:space-between;gap:40px}
+.usinas .painel{width:min(300px,24vw);right:0;top:-70px;filter:drop-shadow(-20px 30px 24px rgba(0,0,0,.45))}
+.us1{height:min(620px,62vw);margin:60px calc((100vw - min(1200px,90vw))/-2) 0 0}
+.us1 .corte{height:100%}
+.legenda{--fill:var(--dk2);padding:38px 46px 40px;position:relative;z-index:2}
+.legenda small{color:var(--g);font-weight:700;font-size:1rem}
+.legenda h3{font-size:clamp(1.7rem,2.6vw,2.4rem);margin:6px 0 12px;font-weight:900;letter-spacing:-.02em;color:#fff}
+.legenda p{color:#dcdbe0}
+.us1+.legenda{width:min(520px,100%);margin-top:-150px}
+.us2{display:grid;grid-template-columns:1fr 1.25fr;align-items:end;margin-top:70px}
+.us2 .legenda{margin-right:-90px;margin-bottom:44px}
+.us2 .foto{height:min(460px,46vw)}
+/* projetos */
+.ghead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.setas{display:flex;gap:12px;flex:none}
+.setas button{width:74px;height:64px;border:0;background:var(--dk);color:#fff;font-size:1.5rem;cursor:pointer;border-radius:12px;transition:opacity .3s,background .3s,color .3s}
+.setas button:hover:not(:disabled){background:#fff;color:var(--dk)}
+.setas button:disabled{opacity:.25;cursor:default}
+.car{display:flex;gap:34px;margin:46px calc((100vw - min(1200px,90vw))/-2) 0;padding:4px calc((100vw - min(1200px,90vw))/2) 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 calc((100vw - min(1200px,90vw))/2);scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car figure{margin:0;flex:0 0 min(760px,80vw);scroll-snap-align:start}
+.car .fx{aspect-ratio:16/10}
+.car figcaption{font-weight:900;font-size:1.45rem;letter-spacing:-.02em;margin-top:30px}
+.cbar{height:8px;background:rgba(28,28,36,.18);margin-top:14px;overflow:hidden;border-radius:3px}
+.cbar i{display:block;height:100%;background:var(--dk)}
+/* carinhanha */
+.cidade .topo{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}
+.mapa3d{position:relative}
+.mapa3d .m{width:118%;max-width:none}
+.mapa3d .p{position:absolute;left:36%;top:-30%;width:29%;transform-origin:50% 100%;filter:drop-shadow(0 20px 14px rgba(0,0,0,.35));transform:translateY(-160px);opacity:0;transition:transform .9s cubic-bezier(.3,1.5,.5,1) .35s,opacity .3s .35s}
+.mapa3d.in .p{transform:none;opacity:1}
+.tela{margin-top:70px;aspect-ratio:16/9}
+.tela>.fsvg .ol{transform:none;stroke-width:6;stroke-dasharray:.2 .3;stroke-dashoffset:0;stroke-linecap:round;animation:corre 7s linear infinite paused;transition:none}
+.tela.in>.fsvg .ol{animation-play-state:running}
+@keyframes corre{to{stroke-dashoffset:-1}}
+.player{container-type:inline-size;background:#000}
+.player video{width:100%;height:100%;object-fit:cover;display:block}
+.player.tocando video{object-fit:contain}
+.player .pbtn{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-content:center;justify-items:center}
+.pbtn b{display:flex;align-items:center;gap:18px;background:var(--g);color:var(--dk);font-weight:900;font-size:clamp(1.05rem,2.3cqw,1.5rem);padding:24px 48px 24px 32px;transition:background .3s,scale .5s var(--ease)}
+.pbtn i{order:-1;border-left:22px solid var(--dk);border-top:14px solid transparent;border-bottom:14px solid transparent}
+.pbtn:hover b{background:#fff;scale:1.05}
+.tocando .pbtn{visibility:hidden;opacity:0}
+.frases{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:linear-gradient(20deg,rgba(28,28,36,.82),rgba(28,28,36,.2) 50%,transparent 68%)}
+.tocando .frases{opacity:1}
+.frases .cap{position:absolute;left:5cqw;bottom:max(84px,16%);width:62cqw;opacity:0;transform:translateY(30px);transition:opacity .45s,transform .8s var(--ease)}
+.frases .cap.on{opacity:1;transform:none}.frases .cap.gone{opacity:0;transform:translateY(-24px)}
+.frases small{display:block;color:var(--g);font-weight:700;font-size:max(.8rem,1.7cqw);margin-bottom:.8cqw}
+.frases b{display:block;font-weight:300;font-size:max(1.3rem,5.4cqw);line-height:1;letter-spacing:-.035em}
+.frases em{display:block;font-style:normal;font-weight:900;color:var(--g)}
+.frases p{margin-top:1.4cqw;font-size:1.9cqw}
+.player .full{position:absolute;top:16px;right:16px;width:46px;height:46px;border:0;border-radius:8px;background:var(--dk);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden}
+.player .full svg{width:22px}.tocando .full{opacity:1;visibility:visible}
+.player:fullscreen{border-radius:0;clip-path:none!important}
+@container (max-width:600px){.frases p{display:none}.frases .cap{width:78cqw;bottom:78px}}
+/* prêmios */
+.premios{padding-bottom:0}
+.premios .cab{padding-bottom:70px}
+.duo{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.pr{position:relative;padding:70px max(5vw,calc((100vw - 1200px)/2)) calc(110px + var(--deg));display:flex;flex-direction:column}
+.pr.a{padding-right:5vw}.pr.b{padding-left:5vw;background:radial-gradient(90% 60% at 20% 20%,#34343f 0,transparent 70%),#17171e;color:#fff}
+.pr .data{font-weight:900;font-size:1.05rem;display:flex;gap:12px;align-items:center}
+.pr .data::before{content:"";width:34px;height:12px;border-radius:3px;background:currentColor}
+.pr.b .data{color:var(--g)}
+.palco{position:relative;height:clamp(300px,33vw,470px);margin:20px 0 34px}
+.palco .base{position:absolute;left:50%;bottom:0;width:min(100%,540px);transform:translateX(-50%)}
+.palco .obj3{position:absolute;left:50%;bottom:17%;height:88%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 18px 12px rgba(0,0,0,.28))}
+.pr.a .obj3{height:auto;width:min(92%,480px)}
+.pr h3{font-size:clamp(2.1rem,3.6vw,3.3rem);font-weight:900;letter-spacing:-.035em}
+.pr.b h3{color:var(--g)}
+.pr .how{font-size:1.25rem;margin-top:14px;max-width:26em}
+.pr ul{list-style:none;margin:24px 0 34px;display:grid;gap:12px}
+.pr li{padding-left:26px;position:relative}
+.pr li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:2px;background:currentColor}
+.pr.b li::before{background:var(--g)}
+.pr .btn{align-self:flex-start;margin-top:auto}
+/* passos com o cabo */
+.passos{overflow:clip}
+.cabo{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cabo path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;align-items:start;position:relative;z-index:1}
+.trio>div{--fill:var(--dk);--ox:14px;--oy:14px;color:#fff;padding:44px 40px 46px;min-height:300px}
+.trio>div:nth-child(2){margin-top:90px;--fill:#fff;color:var(--dk)}
+.trio>div:nth-child(3){margin-top:20px}
+.trio span{display:grid;place-items:center;width:58px;height:58px;border-radius:8px;background:var(--g);color:var(--dk);font-weight:900;font-size:1.7rem;margin-bottom:26px}
+.trio h3{font-weight:900;font-size:1.75rem;margin-bottom:12px}
+.trio b{font-weight:700}
+/* cadastro */
+.cad .wrap{display:grid;grid-template-columns:.85fr 1fr;gap:70px;align-items:start}
+.cad .side{position:sticky;top:120px}
+.cad h2{font-size:clamp(2.6rem,4.7vw,4.3rem)}
+.cad .side ul{list-style:none;margin-top:34px;display:grid;gap:18px;font-size:1.12rem}
+.cad .side li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+.cad .side li b{width:34px;height:30px;border-radius:6px;background:var(--dk);color:var(--g);display:grid;place-items:center}
+.liga{position:relative;--w:clamp(400px,calc((50vw - 386px)/.87),640px);padding-top:calc(var(--w)*.47)}
+.liga .pl{position:absolute;z-index:0;top:0;width:var(--w);max-width:none;transform:scaleX(-1);left:calc(72% - var(--w)*.13)}
+.card{--fill:var(--dk);--ox:-14px;--oy:16px;color:#fff;padding:84px clamp(22px,3.4vw,48px) 46px;position:relative;z-index:1}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:28px}
+.tabs .pill{display:none}
+.tabs button{border:0;background:var(--dk2);padding:17px 14px;border-radius:10px;font-weight:700;font-size:1.02rem;cursor:pointer;transition:background .3s,color .3s}
+.tabs button.on{background:var(--g);color:var(--dk)}
+.fpane{display:none}.fpane.on{display:block;animation:paneIn .6s var(--ease)}
+@keyframes paneIn{from{opacity:0;transform:translateY(16px)}}
+.card h3{font-size:2rem;font-weight:900;letter-spacing:-.025em}
+.card .hint{color:var(--mute);margin:6px 0 20px}
+fieldset{border:0;margin:0 0 8px}
+legend{font-weight:700;color:var(--g);font-size:1.08rem;margin:18px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}
+.f{position:relative;min-width:0}
+.f input,.f select{width:100%;height:60px;padding:22px 16px 6px;border-radius:10px;border:2px solid transparent;background:var(--dk2);outline:none;transition:border-color .25s;appearance:none;font-size:1.05rem}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8D440' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px;padding-right:42px}
+.f select option{background:var(--dk2)}
+.f input::placeholder{color:transparent}.f input:focus::placeholder{color:#8B8A90}
+.f label{position:absolute;left:18px;right:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;top:18px;color:var(--mute);pointer-events:none;transition:all .25s var(--ease)}
+.f input:focus,.f select:focus{border-color:var(--g)}
+.f input:focus+label,.f input:not(:placeholder-shown)+label,.f select:focus+label,.f select.has+label{top:7px;font-size:.8rem;color:var(--g);font-weight:700}
+.f.bad input,.f.bad select{border-color:var(--err)}
+.f .msg{display:none;font-size:.86rem;color:var(--err);margin:5px 4px 0}.f.bad .msg{display:block}
+.f.ok input{border-color:rgba(184,212,64,.5)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.96rem;color:#dcdbe0;margin-top:18px;cursor:pointer}
+.check input{flex:none;appearance:none;width:26px;height:26px;border-radius:6px;border:2px solid #6b6a74;background:var(--dk2);cursor:pointer}
+.check input:checked{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1C24' stroke-width='4'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/17px no-repeat;border-color:var(--g)}
+.check.bad input{border-color:var(--err)}
+.formerr{display:none;margin-top:16px;color:var(--err);font-weight:700}.formerr.on{display:block;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.card .btn{background:var(--g);color:var(--dk)}.card .btn::before{background:#fff}
+.submit{width:100%;margin-top:24px;padding:23px 40px 23px 24px;font-size:1.15rem}
+.fine{font-family:Poppins;font-size:.8rem;color:var(--mute);margin-top:16px}
+.done{display:none;padding:24px 0}.done.on{display:block;animation:paneIn .7s var(--ease)}
+.done .ok{width:92px;height:80px;border-radius:12px;background:var(--g);display:grid;place-items:center;margin-bottom:22px}
+.done .ok svg{width:46px;stroke:var(--dk);stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done p{color:#dcdbe0;margin:10px 0 24px}
+/* inauguração */
+.sede .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.sede .sub{max-width:31em}
+.chips{display:grid;gap:10px;margin:30px 0 28px;font-size:1.3rem;font-weight:900;letter-spacing:-.015em}
+.chips span::before{content:"";display:inline-block;width:12px;height:22px;border-radius:2px;background:var(--dk);margin-right:14px;vertical-align:-3px}
+.local{display:inline-grid;grid-template-columns:30px 1fr;gap:12px;font-size:1.08rem}
+.local svg{width:30px;fill:none;stroke:var(--dk);stroke-width:2.2}.local b{display:block;font-weight:900;font-size:1.25rem}.local u{font-weight:700;text-underline-offset:4px}
+.loja3d{position:relative;width:118%;margin-right:-18%}
+.loja3d p{position:absolute;left:33.3%;width:33.4%;top:44.5%;height:41%;display:grid;place-content:center;text-align:center;font-weight:500;font-size:clamp(.72rem,1.15vw,1.05rem);line-height:1.15;color:var(--dk)}
+.loja3d b{display:block;font-weight:900;font-size:clamp(1.9rem,3.5vw,3.3rem);letter-spacing:-.04em;line-height:1}
+.clock{grid-column:1/-1;--fill:var(--dk);color:#fff;padding:46px 54px 48px;display:grid;grid-template-columns:auto 1fr;gap:30px 60px;align-items:center}
+.clock h3{font-size:2.1rem;max-width:7em}
+.clock h3 b{color:var(--g)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cd b{display:block;font-weight:900;font-size:clamp(2.6rem,6.4vw,5.8rem);line-height:.95;letter-spacing:-.05em;color:var(--g);font-variant-numeric:tabular-nums}
+.cd small{font-size:1.05rem;color:#dcdbe0}
+.clock .mini{grid-column:1/-1;color:#dcdbe0;border-top:2px solid var(--dk2);padding-top:22px}.clock .mini b{color:#fff;font-weight:700}
+/* soluções */
+.sol .casa{width:min(560px,44vw);right:-70px;top:-60px;filter:drop-shadow(-26px 36px 26px rgba(0,0,0,.45))}
+.sol h2{max-width:8em;min-height:clamp(220px,25vw,370px);display:flow-root}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);column-gap:50px;position:relative;z-index:1}
+.svc .it{border-top:4px solid var(--g);padding:28px 0 44px}
+.svc .ic svg{width:44px;height:44px;stroke:var(--g);margin-bottom:18px}
+.svc h3{font-weight:900;font-size:1.6rem;letter-spacing:-.02em;margin-bottom:10px}
+.svc p{color:#dcdbe0}
+.h3x{font-size:clamp(2rem,3.6vw,3.2rem);margin-top:70px}
+.marcas{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.marcas li{height:126px;padding:20px 24px;border-radius:12px;background:var(--dk2);display:grid;place-items:center;text-align:center;font-weight:900;font-size:1.15rem;line-height:1.15}
+.marcas li.claro{background:var(--of)}
+.marcas img{max-width:100%;max-height:66px;width:auto;height:auto}.marcas .largo img{max-height:92px}
+.marcas li:first-child,.marcas .largo{grid-column:span 2}
+@media(min-width:1100px){.marcas{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) repeat(4,minmax(0,1fr))}.marcas li:first-child,.marcas .largo{grid-column:auto}}
+.reach{display:grid;grid-template-columns:auto 1fr;gap:20px 56px;align-items:center;margin-top:80px}
+.reach>b{font-weight:900;font-size:clamp(8rem,21vw,18rem);line-height:.74;letter-spacing:-.07em;color:var(--g)}
+.reach p{font-size:clamp(1.4rem,2.5vw,2.2rem);font-weight:300;letter-spacing:-.02em;line-height:1.15;max-width:15em}.reach .g{font-weight:900;color:var(--g)}
+.ufs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;font-weight:700}
+.ufs span{padding:7px 13px;background:var(--dk2);border-radius:6px}.ufs .ba{background:var(--g);color:var(--dk)}
+.oficial{--fill:var(--g);--ol:var(--g);color:var(--dk);margin-top:100px;padding:46px 54px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.oficial b{display:block;font-weight:900;font-size:clamp(1.7rem,3vw,2.6rem);letter-spacing:-.03em;line-height:1.05}.oficial p{margin-top:8px}
+.oficial .btn{background:var(--dk);color:#fff;flex:none}.oficial .btn:hover{color:var(--dk)}
+/* final */
+.final{overflow:hidden;min-height:92vh;display:grid;align-items:center}
+.final .txt{max-width:690px;position:relative;z-index:1}
+.final img.flogo{width:190px;margin-bottom:34px}
+.final .ctas{margin-top:36px}
+.final .solzao{width:min(840px,62vw);right:-13vw;bottom:-14vw}
+/* dúvidas */
+.duv .wrap{display:grid;grid-template-columns:.8fr 1fr;gap:80px;align-items:start}
+.duv .conta{position:relative;width:min(400px,82%);margin-top:44px;filter:drop-shadow(-18px 28px 18px rgba(28,28,36,.22))}
+.qs{border-top:4px solid var(--dk);margin-bottom:38px}
+.qs details{border-bottom:2px solid rgba(28,28,36,.2)}
+.qs summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 0;font-weight:900;font-size:1.4rem;letter-spacing:-.02em;line-height:1.15}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"+";flex:none;width:40px;height:36px;border-radius:6px;background:var(--dk);color:var(--g);display:grid;place-items:center;font-size:1.6rem;line-height:1}
+.qs details[open] summary::after{content:"–"}
+.qs p{padding:0 60px 28px 0;max-width:36em}
+/* contato */
+.contato{padding-bottom:70px}
+.ccards{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;margin-top:44px}
+.cc{display:flex;align-items:center;gap:22px;padding:28px 0;border-top:2px solid var(--dk2);transition:border-color .3s}
+.cc:hover{border-color:var(--g)}
+.cc .ci svg{width:40px;height:40px;fill:none;stroke:var(--g);stroke-width:1.9;stroke-linejoin:round;display:block}
+.cc .ct{flex:1;min-width:0}.cc .ct>b{font-weight:900;font-size:1.35rem;letter-spacing:-.015em}
+.cc small{display:block;font-size:1rem;color:#dcdbe0;overflow-wrap:anywhere}.cc small svg{display:none}
+.cc .go{color:var(--g);font-size:1.7rem;transition:translate .4s var(--ease)}.cc:hover .go{translate:8px 0}
+footer{background:var(--dk);padding:34px 0 40px;font-family:Poppins;font-size:.88rem;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 30px;justify-content:space-between;align-items:center}
+footer img{height:40px;width:auto}footer a:hover{color:var(--g)}
+/* fixos */
+.wa{position:fixed;right:22px;bottom:22px;z-index:55;width:64px;height:60px;border-radius:12px;background:#25D366;display:grid;place-items:center;transform:translateY(120px);transition:transform .5s var(--ease)}
+.wa.on{transform:none}.wa svg{width:34px;height:34px;fill:#fff}
+.fixo{position:fixed;left:50%;bottom:22px;z-index:40;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 26px;border-radius:14px;background:var(--dk2);color:#fff;white-space:nowrap;box-shadow:0 16px 40px rgba(0,0,0,.35);transform:translate(-50%,160%);visibility:hidden;transition:transform .6s var(--ease),visibility .6s}
+.fixo.on{transform:translate(-50%,0);visibility:visible}.fixo b{color:var(--g);font-weight:900}
+/* movimento de entrada e saída */
+.js .rv{opacity:0;transform:translateY(70px);transition:opacity .8s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.l{transform:translateX(-90px)}.js .rv.r{transform:translateX(90px)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.up-out{opacity:0;transform:translateY(-50px);transition-delay:0s}
+.wv .wd{display:inline-block;opacity:0;transform:translateY(.6em);transition:opacity .6s,transform .9s var(--ease);transition-delay:calc(var(--i)*.028s)}
+.wv.in .wd{opacity:1;transform:none}.wv.up-out .wd{opacity:0;transform:translateY(-.4em);transition-delay:0s}
+@media(max-width:900px){
+ :root{--deg:40px}
+ header nav{position:fixed;inset:0 0 auto 0;top:0;padding:110px 5vw 50px;background:var(--g);color:var(--dk);flex-direction:column;gap:6px;font-size:2.1rem;font-weight:900;letter-spacing:-.03em;transform:translateY(-105%);transition:transform .6s var(--ease);z-index:-1}
+ header.open nav{transform:none}header nav a:hover,header nav a.cur{box-shadow:none}
+ header .btn{display:none}.burger{display:block}header.open .burger i{background:var(--dk)}header.open .brand img{filter:brightness(0)}
+ header.open .burger i:nth-child(1){transform:translateY(10px) rotate(45deg)}header.open .burger i:nth-child(2){opacity:0}header.open .burger i:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+ header .wrap{height:70px}header .brand img{height:38px}
+ .hero .txt{width:auto;right:5vw;justify-content:flex-start;padding-top:max(84px,11svh)}
+ .tag{font-size:.95rem;margin-bottom:12px}h1{font-size:clamp(2.3rem,min(12.4vw,6.8svh),4.4rem)}
+ .hero .lead{margin:14px 0 18px;font-size:1rem}.hero .btn{padding:16px 26px 16px 18px;font-size:.96rem}
+ #plug{width:min(78vw,44svh);bottom:4svh}.scrollhint{display:none}
+ .sobre .wrap,.cidade .topo,.cad .wrap,.sede .wrap,.duv .wrap{grid-template-columns:1fr;gap:40px}
+ .sobre .raio{width:62%;order:3;margin:0}.nums{order:2;gap:22px;margin:0}.nums>div{padding:26px 22px 28px}.nums span{font-size:1rem;display:block;margin-top:6px}
+ .usinas .painel{width:34vw;top:auto;right:-14vw;bottom:-60px}
+ .us1{height:96vw}.us1+.legenda{margin-top:-90px;width:94%}.legenda{padding:30px 28px 32px}
+ .us2{grid-template-columns:1fr;margin-top:60px}.us2 .foto{order:-1;height:74vw}.us2 .legenda{margin:-60px 0 0 6%}
+ .setas{display:none}.car{gap:24px}.car .fx{aspect-ratio:4/3.4}.car figcaption{font-size:1.25rem}
+ .mapa3d{margin-top:70px}.mapa3d .m{width:100%}.tela{margin-top:44px}
+ .duo{grid-template-columns:1fr}.pr,.pr.a,.pr.b{padding:54px 5vw 70px}.pr.b{padding-bottom:calc(80px + var(--deg))}.palco{height:78vw}
+ .trio{grid-template-columns:1fr;gap:56px}.trio>div,.trio>div:nth-child(n){margin-top:0;min-height:0;width:88%}.trio>div:nth-child(2){margin-left:12%}
+ .cad .side{position:static}.liga{--w:58vw}.liga .pl{left:calc(70% - var(--w)*.13)}.card{padding:66px 20px 36px}
+ .loja3d{width:100%;margin:0}.loja3d p{font-size:2.9vw}.loja3d b{font-size:8.6vw}
+ .clock{grid-template-columns:1fr;padding:36px 26px 38px}.clock h3{max-width:none}.cd{gap:10px}.cd small{font-size:.9rem}
+ .sol .casa{position:relative;right:auto;top:auto;width:78%;margin:0 0 30px auto}.sol h2{min-height:0;margin-bottom:10px}
+ .svc{grid-template-columns:1fr}.svc .it{padding:24px 0 30px}
+ .reach{grid-template-columns:1fr}.oficial{flex-direction:column;align-items:flex-start;padding:36px 28px}
+ .final{min-height:0;padding-bottom:70vw}.final .solzao{width:104vw;right:-30vw;bottom:-40vw}
+ .duv .conta{width:58%;margin-top:26px}.qs summary{font-size:1.2rem}.qs p{padding-right:0}
+ .ccards{grid-template-columns:1fr}
+ .fixo{left:12px;right:88px;bottom:22px;gap:10px;padding:6px 6px 6px 16px;font-size:.92rem;line-height:1.15;white-space:normal;transform:translateY(160%)}.fixo.on{transform:none}.fixo span{flex:1}.fixo .btn{white-space:nowrap;padding:16px 22px 16px 14px}
+}
+@media(max-width:480px){.c2{grid-column:span 3}.c4{grid-column:span 6}.c3{grid-column:span 6}.grid .f[style]{grid-column:span 3!important}}
+@media(prefers-reduced-motion:reduce){html.calmo *,html.calmo *::before{transition:none!important}.calmo .scrollhint::before{animation:none}.calmo .rv,.calmo .wd,.calmo .mapa3d .p{opacity:1!important;transform:none!important}.calmo .ol,.calmo .cabo path{stroke-dashoffset:0!important}}
+.btn:focus-visible,.setas button:focus-visible,.tabs button:focus-visible,.pbtn:focus-visible{outline-color:currentColor!important;outline-offset:-7px}
+.lm .pr.b .btn{background:var(--g);color:var(--dk)}
+.lm .card .btn{background:var(--g);color:var(--dk)}
+.lm .card .btn.alt{background:var(--dk2);color:#fff}.lm .card .btn.alt:hover{color:var(--dk)}
+.dk .oficial .btn{background:var(--dk)}
+.final .btn.insta{background:#d3d3c8;color:var(--dk)}
+.card.fx{--ol:var(--dk)}
+.dk .oficial{--ol:var(--g)}
+section{margin-top:calc(var(--deg)*-1 - 2px)}
+.hero{margin-top:0}
+.fly b,.frases b{text-wrap:balance}
+#jan::after{background:linear-gradient(20deg,rgba(28,28,36,.86),rgba(28,28,36,.2) 55%,rgba(28,28,36,0)),linear-gradient(rgba(28,28,36,.6),rgba(28,28,36,0) 22%)}
+.legenda h3,.trio h3,.svc h3,.card h3,.qs summary,.cc .ct>b,.chips,.car figcaption{letter-spacing:-.012em}
+.pbtn i{order:0;flex:none}
+.mapa3d{width:118%}.mapa3d .m{width:100%}
+.mapa3d .p{width:26%;left:27.5%;top:-11%}
+.f select+label{right:46px}
+.marcas li{min-width:0}
+@media(max-width:900px){
+ .mapa3d{width:100%}
+ .marcas{grid-template-columns:repeat(2,minmax(0,1fr))}.marcas li:first-child,.marcas .largo{grid-column:auto}.marcas li{height:104px;padding:16px;font-size:1.05rem}
+ .fixo b{white-space:nowrap}.fixo .btn{padding:16px 20px 16px 13px;font-size:.9rem}
+ .chips{font-size:1.12rem}.chips span::before{height:18px;width:10px;margin-right:10px}
+ .hero .ctas{gap:9px}
+}
+@media(max-width:480px){
+ .grid .c2,.grid .c3,.grid .c4{grid-column:span 6}
+ .grid .f:has(#c-num),.grid .f[style]{grid-column:span 2!important}.grid .f:has(#c-comp),.grid .f:has(#c-cidade){grid-column:span 4}
+}
+/* faixa verde: texto centralizado, sem sobra embaixo */
+.faixa{padding:26px 0}
+.sobre{margin-top:0;padding-top:clamp(90px,10vw,150px)}
+/* vídeos dos prêmios */
+.fx.vid{width:min(100%,500px);aspect-ratio:1/1;margin:34px 0 58px}
+.fx.vid video{width:100%;height:100%;object-fit:cover}
+.lm .pr.b .fx{--ol:var(--g)}
+
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="loader" aria-hidden="true"><img class="lg" src="/assets/logo.webp" alt=""><div class="bar"><i id="lbar"></i></div></div>
+<div id="curtain" aria-hidden="true"><span></span><span></span><span></span></div>
+<div id="prog"></div>
+
+<header id="top">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="E-co Broker"><img src="/assets/logo.webp" alt="E-co Broker" width="84" height="44"></a>
+    <nav id="nav">
+      <a href="#eco">Sobre a E-co</a>
+      <a href="#premios">Prêmios</a>
+      <a href="#cadastro">Cadastro</a>
+      <a href="#indique">Indique</a>
+      <a href="#inauguracao">Inauguração</a>
+    </nav>
+    <a href="#cadastro" class="btn sm">Quero concorrer</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero dk" id="inicio">
+ <div class="hero-in" id="heroIn">
+  <svg id="janL" aria-hidden="true"><path pathLength="1"/></svg>
+  <div id="jan" aria-hidden="true"><video id="heroV" muted playsinline preload="auto" poster="/assets/video/hero.jpg" data-src="/assets/video/hero-hd.mp4" data-leve="/assets/video/hero.mp4"></video></div>
+  <img class="obj" id="plug" src="/novo/assets/plugue.webp" alt="">
+  <div class="txt" id="heroTxt">
+    <span class="tag rv">Sorteio de inauguração · Carinhanha – BA</span>
+    <h1 class="rv" style="--d:.08s">A energia do sol chegou em <b>Carinhanha.</b></h1>
+    <p class="lead rv" style="--d:.2s">A <b>E-co Broker</b> está chegando e o presente é pra cidade inteira. <b>Cadastre-se</b> e concorra a um ar-condicionado. <b>Indique um cliente</b> e concorra a uma motinha elétrica.</p>
+    <div class="ctas rv" style="--d:.3s">
+      <a href="#cadastro" class="btn">Fazer meu cadastro →</a>
+      <a href="#indique" class="btn alt">Indicar um cliente</a>
+    </div>
+  </div>
+  <div class="fly" aria-hidden="true">
+    <div class="cap" data-a=".30" data-b=".50"><small>Análise</small><b>A gente começa pelo <em>seu consumo</em></b></div>
+    <div class="cap" data-a=".50" data-b=".70"><small>Engenharia</small><b>Projeto, aprovações e <em>instalação</em></b></div>
+    <div class="cap" data-a=".70" data-b="2"><small>Sua usina</small><b>Energia do sol no <em>seu telhado</em></b></div>
+  </div>
+  <div class="flybar"><i id="flyI"></i></div>
+  <div class="scrollhint" id="hint">role para voar</div>
+ </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section class="sobre of" id="eco">
+  <div class="wrap">
+    <div>
+      <h2 class="split">Sobre a <b>E-co</b></h2>
+      <p class="sub split">A E-co Broker investe, constrói e cuida de usinas de energia solar. Atendemos casas, comércios, indústrias, propriedades rurais e investidores.</p>
+      <p class="sub split">O trabalho começa pela análise do seu consumo. Depois a nossa equipe cuida da engenharia, das aprovações, da instalação e do acompanhamento da usina.</p>
+      <a class="btn rv" href="#cadastro">Quero me cadastrar →</a>
+    </div>
+    <img class="raio" data-par=".09" src="/novo/assets/raio.webp" alt="" loading="lazy">
+    <div class="nums">
+      <div class="fx rv" data-f="ficha"><b>+500</b><span>instalações realizadas em todo o Brasil</span></div>
+      <div class="fx rv" data-f="placa" style="--d:.12s"><b>25 anos</b><span>de vida útil média de um sistema solar</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="usinas dk" id="usinas" data-b="-.3">
+  <div class="wrap">
+    <h2 class="split">Nossas usinas <b>fotovoltaicas</b></h2>
+    <p class="sub split">Do terreno à energia na rede: a E-co desenvolve, constrói e opera.</p>
+    <img class="obj painel" data-par=".12" src="/novo/assets/painel.webp" alt="" loading="lazy">
+    <div class="fx us1 rv r" data-f="janela"><div class="corte"><img src="/assets/projetos/usina-grande.webp" alt="Usina solar de solo com várias fileiras de painéis, vista de cima" loading="lazy"></div></div>
+    <div class="fx legenda rv" data-f="ficha"><small>Usina de solo</small><h3>Energia solar em grande escala</h3><p>A energia produzida vai para a rede e vira crédito, que abate a conta de luz de quem participa.</p></div>
+    <div class="us2">
+      <div class="fx legenda rv l" data-f="placa"><small>Maranhão</small><h3>Usina de 112,32 kWp em operação</h3><p>Modelo de usina de investimento operado pela E-co Broker.</p></div>
+      <div class="fx foto rv r" data-f="degrau"><div class="corte"><img src="/assets/projetos/usina-ma.webp" alt="Usina solar de 112,32 kWp no Maranhão, vista de cima" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj lm" id="projetos" data-b=".45">
+  <div class="wrap">
+    <div class="ghead">
+      <div><h2 class="split">Projetos <b>realizados</b></h2><p class="sub split">Usinas de clientes no chão, no telhado de casa e no comércio.</p></div>
+      <div class="setas"><button type="button" id="carA" aria-label="Fotos anteriores">←</button><button type="button" id="carP" aria-label="Próximas fotos">→</button></div>
+    </div>
+    <div class="car" id="car" tabindex="0" role="region" aria-label="Galeria de projetos realizados">
+      <figure><div class="fx" data-f="ficha"><div class="corte"><img src="/assets/projetos/usina-solo.webp" alt="Usina de solo" loading="lazy" draggable="false"></div></div><figcaption>Usina de solo</figcaption></figure>
+      <figure><div class="fx" data-f="placa"><div class="corte"><img src="/assets/projetos/galpao.webp" alt="Usina em telhado de galpão" loading="lazy" draggable="false"></div></div><figcaption>Usina em telhado de galpão</figcaption></figure>
+      <figure><div class="fx" data-f="degrau"><div class="corte"><img src="/assets/projetos/usina-fileiras.webp" alt="Usina de solo em fileiras" loading="lazy" draggable="false"></div></div><figcaption>Usina de solo em fileiras</figcaption></figure>
+      <figure><div class="fx" data-f="ficha"><div class="corte"><img src="/assets/projetos/casa-jardim.webp" alt="Residência com energia solar" loading="lazy" draggable="false"></div></div><figcaption>Residência com energia solar</figcaption></figure>
+      <figure><div class="fx" data-f="placa"><div class="corte"><img src="/assets/projetos/predio.webp" alt="Prédio com painéis no telhado" loading="lazy" draggable="false"></div></div><figcaption>Prédio com painéis no telhado</figcaption></figure>
+      <figure><div class="fx" data-f="degrau"><div class="corte"><img src="/assets/projetos/cobertura.webp" alt="Cobertura metálica com painéis" loading="lazy" draggable="false"></div></div><figcaption>Cobertura metálica com painéis</figcaption></figure>
+      <figure><div class="fx" data-f="ficha"><div class="corte"><img src="/assets/projetos/casa-rua.webp" alt="Casa na cidade com energia solar" loading="lazy" draggable="false"></div></div><figcaption>Casa na cidade com energia solar</figcaption></figure>
+      <figure><div class="fx" data-f="placa"><div class="corte"><img src="/assets/projetos/telhado-coqueiros.webp" alt="Telhado com duas fileiras de painéis" loading="lazy" draggable="false"></div></div><figcaption>Telhado com duas fileiras de painéis</figcaption></figure>
+      <figure><div class="fx" data-f="degrau"><div class="corte"><img src="/assets/projetos/loja.webp" alt="Painéis em cobertura comercial" loading="lazy" draggable="false"></div></div><figcaption>Painéis em cobertura comercial</figcaption></figure>
+    </div>
+    <div class="cbar"><i id="carBar"></i></div>
+  </div>
+</section>
+
+<section class="cidade dk" id="cidade" data-b="-.55">
+  <div class="wrap">
+    <div class="topo">
+      <div>
+        <h2 class="split">Conheça <b>Carinhanha</b></h2>
+        <p class="sub split">A cidade às margens do São Francisco que agora também é a casa da E-co. Aperte o play e assista.</p>
+      </div>
+      <div class="mapa3d" aria-hidden="true"><img class="m" src="/novo/assets/mapa.webp" alt="" loading="lazy"><img class="p" src="/novo/assets/pino.webp" alt="" loading="lazy"></div>
+    </div>
+    <div class="fx tela" data-f="tela">
+<div class="corte player">
+      <video playsinline preload="none" controlslist="nofullscreen" poster="/assets/cidade/capa.webp" data-src="/assets/cidade/d.mp4" data-leve="/assets/cidade/leve.mp4"></video>
+      <div class="frases" aria-hidden="true">
+      <div class="cap" data-a="0.15" data-b="1.80"><small>Brasil</small><b>Um país inteiro <em>de sol</em></b><p>E um pedaço dele brilha diferente.</p></div>
+      <div class="cap" data-a="1.95" data-b="3.90"><small>Bahia</small><b>Terra de luz, <em>de fé e de festa</em></b><p>Seguindo o curso do Velho Chico, a gente chega lá.</p></div>
+      <div class="cap" data-a="4.10" data-b="5.75"><small>Carinhanha</small><b>Na beira do <em>São Francisco</em></b><p>Onde a Bahia encontra Minas Gerais.</p></div>
+      <div class="cap" data-a="6.02" data-b="7.60"><small>A praça</small><b>O ponto de encontro <em>da cidade</em></b><p>De um lado, as casas. Do outro, o rio.</p></div>
+      <div class="cap" data-a="7.85" data-b="9.43"><small>O Velho Chico</small><b>A cidade cresceu <em>abraçada ao rio</em></b><p>É ele que desenha a paisagem de Carinhanha.</p></div>
+      <div class="cap" data-a="9.68" data-b="11.30"><small>Os bairros</small><b>Ruas que se abrem <em>como raios de sol</em></b><p>Vista do alto, a cidade já nasceu com energia.</p></div>
+      <div class="cap" data-a="11.55" data-b="13.23"><small>Os telhados</small><b>O sol já trabalha <em>por aqui</em></b><p>Repare nos telhados: a energia solar já chegou.</p></div>
+      <div class="cap" data-a="13.48" data-b="14.97"><small>A orla</small><b>Fim de tarde é <em>na beira do rio</em></b><p>Escadaria, brisa e boa conversa.</p></div>
+      <div class="cap" data-a="15.22" data-b="16.83"><small>A igreja</small><b>Fé que <em>ilumina a cidade</em></b><p>Duas torres que guardam a memória da nossa gente.</p></div>
+      <div class="cap" data-a="17.08" data-b="18.70"><small>A carranca</small><b>Coragem na <em>proa do barco</em></b><p>Símbolo dos barqueiros do São Francisco.</p></div>
+      <div class="cap" data-a="18.95" data-b="99.00"><small>A nossa gente</small><b>Carinhanha, <em>a E-co chegou!</em></b><p>A energia do sol agora tem endereço na cidade.</p></div>
+      </div>
+      <button class="full" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="pbtn" type="button" aria-label="Assistir ao vídeo de Carinhanha"><b><i></i>Assistir ao vídeo</b></button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="premios lm" id="premios" data-b=".7">
+  <div class="wrap cab">
+    <h2 class="split">São 2 prêmios. <b>Duas chances de ganhar.</b></h2>
+    <p class="sub split">Campanha aberta pra todo mundo de Carinhanha e região, sem precisar comprar nada. Cada prêmio tem um jeito de participar.</p>
+  </div>
+  <div class="duo">
+    <article class="pr a">
+      <span class="data">Prêmio do cadastro · 30 de janeiro</span>
+      <div class="fx vid rv" data-f="placa"><div class="corte"><video muted loop playsinline preload="none" poster="/assets/video/ar.jpg" aria-label="Vídeo do ar-condicionado LG Dual Inverter"><source src="/assets/video/ar.mp4" type="video/mp4"></video></div></div>
+      <h3>Ar-condicionado LG Dual Inverter</h3>
+      <p class="how">Todo mundo que se cadastrar aqui no site já está concorrendo.</p>
+      <ul><li>Cadastro rápido, em cerca de 1 minuto</li><li>Não precisa comprar nada</li><li>Sorteio no dia 30 de janeiro de 2027</li></ul>
+      <a href="#cadastro" class="btn">Fazer meu cadastro →</a>
+    </article>
+    <article class="pr b" data-b="-.5">
+      <span class="data">Prêmio da indicação · 30 de janeiro</span>
+      <div class="fx vid rv" style="--d:.12s" data-f="ficha"><div class="corte"><video muted loop playsinline preload="none" poster="/assets/video/moto.jpg" aria-label="Vídeo da motinha elétrica"><source src="/assets/video/moto.mp4" type="video/mp4"></video></div></div>
+      <h3>Motinha elétrica</h3>
+      <p class="how">Indique um cliente para a E-co e concorra.</p>
+      <ul><li>Indique um amigo, parente ou empresa que quer energia solar</li><li>Cada cliente indicado é uma chance de ganhar</li><li>Sorteio no dia 30 de janeiro de 2027</li></ul>
+      <a href="#indique" class="btn">Indicar um cliente →</a>
+    </article>
+  </div>
+</section>
+
+<section class="passos of" id="passos" data-b="-.4">
+  <svg class="cabo" id="cabo" aria-hidden="true"><path pathLength="1" stroke="#8fa82a" stroke-width="34"/><path pathLength="1" stroke="#B8D440" stroke-width="28"/><path pathLength="1" stroke="#dcf47a" stroke-width="7" transform="translate(-3 -6)"/></svg>
+  <div class="wrap">
+    <div class="trio" id="trio">
+      <div class="fx rv" data-f="ficha"><span>1</span><h3>Faça seu cadastro</h3><p>Preencha seus dados e você já concorre ao ar-condicionado.</p></div>
+      <div class="fx rv" data-f="placa" style="--d:.1s"><span>2</span><h3>Indique um cliente</h3><p>Conhece alguém que quer economizar na conta de luz? Indique e concorra à motinha.</p></div>
+      <div class="fx rv" data-f="ficha2" style="--d:.2s"><span>3</span><h3>Torça no sorteio</h3><p>Siga o <b>@e.cobroker</b> no Instagram e acompanhe os resultados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cad lm" id="cadastro" data-b=".35">
+  <div class="wrap">
+    <div class="side">
+      <h2 class="split">Cadastrou, <b>concorreu</b> ao ar-condicionado.</h2>
+      <p class="sub split">Preencha seus dados e envie pelo WhatsApp da E-co. Seu cadastro é confirmado na conversa.</p>
+      <ul>
+        <li class="rv"><b>✓</b>É de graça e não precisa comprar nada</li>
+        <li class="rv" style="--d:.06s"><b>✓</b>Leva cerca de 1 minuto</li>
+        <li class="rv" style="--d:.12s"><b>✓</b>Você já concorre no sorteio de 30/01/2027</li>
+        <li class="rv" style="--d:.18s"><b>✓</b>A E-co tem mais de 500 instalações no Brasil e sede nova em Carinhanha</li>
+      </ul>
+      <span id="indique"></span>
+    </div>
+    <div class="liga">
+      <img class="pl" src="/novo/assets/plugue-grafite.webp" alt="" loading="lazy">
+<div class="card fx" data-f="tomada">
+      <div class="tabs" id="tabs" role="tablist">
+        <span class="pill"></span>
+        <button type="button" class="on" data-t="cad" role="tab">Meu cadastro</button>
+        <button type="button" data-t="ind" role="tab">Indicar cliente</button>
+      </div>
+
+      <!-- Cadastro -->
+      <div class="fpane on" id="p-cad">
+        <form id="fcad" novalidate>
+          <h3>Meu cadastro</h3>
+          <p class="hint">Concorra ao ar-condicionado LG · sorteio em 30/01/2027.</p>
+          <fieldset><legend>Dados pessoais</legend>
+          <div class="grid">
+            <div class="f c6"><input id="c-nome" name="nome" autocomplete="name" placeholder=" " required><label for="c-nome">Nome completo</label><p class="msg">Digite seu nome e sobrenome.</p></div>
+            <div class="f c3"><input id="c-cpf" name="cpf" inputmode="numeric" placeholder=" " maxlength="14" required><label for="c-cpf">CPF</label><p class="msg">CPF inválido.</p></div>
+            <div class="f c3"><input id="c-nasc" name="nasc" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="bday" required><label for="c-nasc">Data de nascimento</label><p class="msg">Data inválida. Precisa ter 18 anos ou mais.</p></div>
+            <div class="f c3"><input id="c-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="c-email">E-mail</label><p class="msg">E-mail inválido.</p></div>
+            <div class="f c3"><input id="c-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " maxlength="16" required><label for="c-tel">WhatsApp</label><p class="msg">Telefone com DDD.</p></div>
+          </div></fieldset>
+          <fieldset><legend>Endereço</legend>
+          <div class="grid">
+            <div class="f c2"><input id="c-cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder=" " maxlength="9" required><label for="c-cep">CEP</label><p class="msg">CEP inválido.</p></div>
+            <div class="f c4"><input id="c-rua" name="rua" autocomplete="address-line1" placeholder=" " required><label for="c-rua">Rua / Avenida</label><p class="msg">Informe a rua.</p></div>
+            <div class="f c2"><input id="c-num" name="num" placeholder=" " required><label for="c-num">Número</label><p class="msg">Nº ou "S/N".</p></div>
+            <div class="f c4"><input id="c-comp" name="comp" placeholder=" "><label for="c-comp">Complemento (opcional)</label></div>
+            <div class="f c2"><input id="c-bairro" name="bairro" placeholder=" " required><label for="c-bairro">Bairro</label><p class="msg">Informe o bairro.</p></div>
+            <div class="f c3"><input id="c-cidade" name="cidade" autocomplete="address-level2" placeholder=" " value="Carinhanha" required><label for="c-cidade">Cidade</label><p class="msg">Informe a cidade.</p></div>
+            <div class="f c1" style="grid-column:span 1"><input id="c-uf" name="uf" maxlength="2" placeholder=" " value="BA" required><label for="c-uf">UF</label></div>
+          </div></fieldset>
+          <fieldset><legend>Energia solar</legend>
+          <div class="grid">
+            <div class="f c6"><select id="c-solar" name="solar" required><option value="" selected disabled hidden></option><option>Já tenho energia solar</option><option>Ainda não, mas pretendo ter</option><option>Não tenho interesse</option></select><label for="c-solar">Você já tem energia solar em casa?</label><p class="msg">Escolha uma opção.</p></div>
+          </div></fieldset>
+          <label class="check" id="c-lgpd-w"><input type="checkbox" id="c-lgpd"><span>Li e concordo em compartilhar meus dados com a E-co Broker para participar do sorteio e receber contato, conforme a LGPD.</span></label>
+          <p class="formerr" id="c-err">Confira os campos destacados.</p>
+          <button class="btn submit" type="submit">Enviar cadastro no WhatsApp →</button>
+          <p class="fine">Sem necessidade de compra. Imagens meramente ilustrativas.</p>
+        </form>
+        <div class="done" id="c-done">
+          <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></div>
+          <h3>Quase lá!</h3>
+          <p>Abrimos o WhatsApp da E-co com seus dados. É só tocar em <b>enviar</b> na conversa para confirmar o cadastro.</p>
+          <button class="btn alt" type="button" data-goto="ind">Agora indique um cliente →</button>
+        </div>
+      </div>
+
+      <!-- Indicação -->
+      <div class="fpane" id="p-ind">
+        <form id="find" novalidate>
+          <h3>Indicar um cliente</h3>
+          <p class="hint">Indique alguém para a E-co e concorra à motinha elétrica · sorteio em 30/01/2027.</p>
+          <fieldset><legend>Seus dados</legend>
+          <div class="grid">
+            <div class="f c6"><input id="i-nome" placeholder=" " autocomplete="name" required><label for="i-nome">Seu nome completo</label><p class="msg">Digite seu nome e sobrenome.</p></div>
+            <div class="f c3"><input id="i-cpf" inputmode="numeric" placeholder=" " maxlength="14" required><label for="i-cpf">Seu CPF</label><p class="msg">CPF inválido.</p></div>
+            <div class="f c3"><input id="i-tel" type="tel" inputmode="tel" placeholder=" " maxlength="16" autocomplete="tel" required><label for="i-tel">Seu WhatsApp</label><p class="msg">Telefone com DDD.</p></div>
+          </div></fieldset>
+          <fieldset><legend>Quem você indica</legend>
+          <div class="grid">
+            <div class="f c6"><input id="i-inome" placeholder=" " required><label for="i-inome">Nome do indicado</label><p class="msg">Informe o nome.</p></div>
+            <div class="f c3"><input id="i-itel" type="tel" inputmode="tel" placeholder=" " maxlength="16" required><label for="i-itel">WhatsApp do indicado</label><p class="msg">Telefone com DDD.</p></div>
+            <div class="f c3"><input id="i-icid" placeholder=" " value="Carinhanha - BA" required><label for="i-icid">Cidade do indicado</label><p class="msg">Informe a cidade.</p></div>
+            <div class="f c6"><select id="i-tipo" required><option value="" selected disabled hidden></option><option>Residência</option><option>Comércio</option><option>Propriedade rural</option><option>Indústria / empresa</option></select><label for="i-tipo">Energia solar para…</label><p class="msg">Escolha uma opção.</p></div>
+          </div></fieldset>
+          <label class="check" id="i-lgpd-w"><input type="checkbox" id="i-lgpd"><span>Confirmo que o indicado autorizou o contato da E-co Broker e concordo com o uso dos dados para a campanha, conforme a LGPD.</span></label>
+          <p class="formerr" id="i-err">Confira os campos destacados.</p>
+          <button class="btn submit" type="submit">Enviar indicação no WhatsApp →</button>
+          <p class="fine">Quanto mais clientes indicar, mais chances. Regulamento completo com a equipe E-co.</p>
+        </form>
+        <div class="done" id="i-done">
+          <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></div>
+          <h3>Indicação pronta!</h3>
+          <p>Toque em <b>enviar</b> na conversa do WhatsApp para registrar. Quer aumentar suas chances? Indique mais alguém.</p>
+          <button class="btn alt" type="button" id="i-more">Indicar outra pessoa</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sede of" id="inauguracao" data-b="-.6">
+  <div class="wrap">
+    <div>
+      <h2 class="split">A E-co chegou em <b>Carinhanha!</b></h2>
+      <p class="sub split">No dia 18 de janeiro de 2027, às 19h, a gente inaugura a nova sede em um evento fechado. E no dia 19 as portas se abrem pra toda a cidade: vem conhecer a equipe, tirar suas dúvidas sobre energia solar e aproveitar pra indicar quem também quer economizar na conta de luz.</p>
+      <div class="chips rv"><span>18/01/2027 às 19h · evento fechado</span><span>19/01/2027 · aberto ao público</span></div>
+<a class="local rv" href="https://www.google.com/maps/search/?api=1&amp;query=Comercial+Marcelino,+Carinhanha+-+BA,+46445-000" target="_blank" rel="noopener" aria-label="Abrir a nova sede de Carinhanha no mapa"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Comercial Marcelino</b>Rua Campo Alegre, 82 - Sudene, Carinhanha - BA<br>CEP 46445-000 <u>Ver no mapa</u></span></a>
+    </div>
+    <div class="loja3d rv r"><img src="/novo/assets/fachada.webp" alt="Ilustração da nova sede da E-co em Carinhanha" loading="lazy"><p>Aberta ao público<b>19/01</b></p></div>
+    <div class="fx clock rv" data-f="ficha">
+      <h3>Falta pouco para a <b>inauguração</b></h3>
+      <div class="cd"><div><b id="d">--</b><small>dias</small></div><div><b id="h">--</b><small>horas</small></div><div><b id="mi">--</b><small>min</small></div><div><b id="s">--</b><small>seg</small></div></div>
+      <p class="mini"><b>Sorteios no dia 30/01/2027.</b> Ar-condicionado para quem se cadastrou e motinha elétrica para quem indicou um cliente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sol dk" id="solucoes" data-b=".55">
+  <div class="wrap">
+    <img class="obj casa" data-par=".07" src="/novo/assets/casa.webp" alt="" loading="lazy">
+    <h2 class="split">O que a E-co <b>faz por você</b></h2>
+    <div class="svc" id="svc"></div>
+    <h3 class="h3x rv">Nosso grupo e <b>parceiros</b></h3>
+<ul class="marcas rv">
+      <li><img src="/assets/logo.webp" alt="E-co Broker" loading="lazy"></li>
+      <li class="largo"><img src="/assets/marcas/eco-bahia.webp" alt="E-CO Bahia Sustentável" loading="lazy"></li>
+      <li>Eletro Nova</li>
+      <li>Ayra Consultoria</li>
+      <li><img src="/assets/marcas/grid-zero.webp" alt="Grid Zero" loading="lazy"></li>
+      <li class="claro"><img src="/assets/marcas/stax.webp" alt="STAX Construtora" loading="lazy"></li>
+    </ul>
+    <div class="reach rv">
+      <b id="n12">0</b>
+      <div><p>unidades da Federação com presença do grupo. <span class="g">Agora também em Carinhanha.</span></p><div class="ufs" id="ufs"></div></div>
+    </div>
+    <div class="fx oficial rv" data-f="placa">
+      <div><b>Quer saber mais sobre a E-co?</b><p>Veja todas as soluções no nosso site institucional.</p></div>
+      <a class="btn" href="https://ecobroker.com.br/" target="_blank" rel="noopener">Ir para o site oficial →</a>
+    </div>
+  </div>
+</section>
+
+<section class="final of" data-b="-.35">
+  <img class="obj solzao" data-gira src="/novo/assets/sol.webp" alt="" loading="lazy">
+  <div class="wrap"><div class="txt">
+    <img class="flogo rv" src="/novo/assets/logo-escuro.webp" alt="E-co Broker" loading="lazy">
+    <h2 class="split">Faça seu cadastro, indique um cliente e <b>venha conhecer a sede.</b></h2>
+    <p class="sub split">Cadastro no site concorre ao ar-condicionado. Indicação de cliente concorre à motinha elétrica. Os dois sorteios são no dia 30/01/2027. A sede nova abre ao público no dia 19/01/2027.</p>
+    <div class="ctas rv"><a class="btn" href="#cadastro">Fazer meu cadastro →</a><a class="btn insta" href="https://www.instagram.com/e.cobroker/" target="_blank" rel="noopener">Seguir @e.cobroker</a></div>
+  </div></div>
+</section>
+
+<section class="duv lm" id="duvidas" data-b=".6">
+  <div class="wrap">
+    <div><h2 class="split">Ficou alguma <b>dúvida?</b></h2><img class="conta" data-par=".05" src="/novo/assets/conta.webp" alt="" loading="lazy"></div>
+    <div>
+<div class="qs rv">
+      <details open><summary>Preciso comprar alguma coisa?</summary><p>Não. O cadastro é de graça e não precisa ser cliente da E-co.</p></details>
+      <details><summary>Quem pode participar?</summary><p>Todo mundo de Carinhanha e região.</p></details>
+      <details><summary>Posso concorrer aos dois prêmios?</summary><p>Pode. Com o seu cadastro você concorre ao ar-condicionado. Indicando um cliente para a E-co, você concorre à motinha elétrica.</p></details>
+      <details><summary>Para onde vão os meus dados?</summary><p>Eles vão direto para o WhatsApp da E-co Broker, por uma mensagem que você mesmo envia. São usados para a campanha, conforme a LGPD.</p></details>
+      <details><summary>Quando é o sorteio?</summary><p>No dia 30 de janeiro de 2027. Siga o @e.cobroker no Instagram para acompanhar o resultado.</p></details>
+    </div>
+      <a class="btn rv" href="#cadastro">Fazer meu cadastro →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="fixo" id="fixo"><span></span><a class="btn sm" href="#cadastro">Fazer meu cadastro →</a></div>
+
+<section class="contato dk" id="contato" data-b="-.5">
+  <div class="wrap">
+    <h2 class="split">Fale com a <b>E-co</b></h2>
+<div class="ccards">
+      <a class="cc rv" href="https://www.google.com/maps/search/?api=1&amp;query=Comercial+Marcelino,+Carinhanha+-+BA,+46445-000" target="_blank" rel="noopener" aria-label="Abrir a nova sede de Carinhanha no mapa">
+        <span class="ci"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
+        <span class="ct"><b>Nova sede — Carinhanha</b><small><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Rua Campo Alegre, 82 - Sudene, Carinhanha - BA<br>Comercial Marcelino · CEP&nbsp;46445&#8209;000</span></small></span>
+        <span class="go">→</span>
+      </a>
+      <a class="cc rv" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Professora+Rachel+Carderelli,+80+-+Anhangaba%C3%BA,+Jundia%C3%AD+-+SP" target="_blank" rel="noopener" aria-label="Abrir Unidade 1 em São Paulo no mapa">
+        <span class="ci"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
+        <span class="ct"><b>Unidade 1 — SP</b><small><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>R. Professora Rachel Carderelli, 80 - Anhangabaú, Jundiaí</small></span>
+        <span class="go">→</span>
+      </a>
+      <a class="cc rv" style="--d:.08s" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Tancredo+Neves,+620+-+Caminho+das+%C3%81rvores,+Salvador+-+BA" target="_blank" rel="noopener" aria-label="Abrir Unidade 2 na Bahia no mapa">
+        <span class="ci"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
+        <span class="ct"><b>Unidade 2 — BA</b><small><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. Tancredo Neves, 620 - Caminho das Árvores, Salvador</small></span>
+        <span class="go">→</span>
+      </a>
+      <a class="cc rv" style="--d:.16s" href="mailto:atendimento@ecobroker.com.br" aria-label="Enviar e-mail para atendimento@ecobroker.com.br">
+        <span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="ct"><b>E-mail</b><small><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>atendimento@ecobroker.com.br</small></span>
+        <span class="go">→</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><img src="/assets/logo.webp" alt="E-co Broker" loading="lazy"></span>
+    <span>Engenharia &amp; Investimento · Carinhanha – BA</span>
+    <span>WhatsApp <a href="https://wa.me/5511936241942" target="_blank" rel="noopener">(11) 93624-1942</a> · Instagram <a href="https://www.instagram.com/e.cobroker/" target="_blank" rel="noopener">@e.cobroker</a></span>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/5511936241942" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.9 1.5 5.9 1.5h.1c7 0 12.7-5.7 12.7-12.6 0-3.4-1.3-6.6-3.7-9C23 4.3 19.6 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.3 9.8 10.1 5.1 16 5.1c2.8 0 5.5 1.1 7.5 3.1s3.1 4.6 3.1 7.4c0 5.8-4.8 10.5-10.6 10.5zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WA='5511936241942';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!/motion/.test(location.search);
+
+if(reduce)document.documentElement.classList.add('calmo');
+/* ---------- conteúdo dinâmico ---------- */
+const items=["AR-CONDICIONADO NO CADASTRO","MOTINHA ELÉTRICA PRA QUEM INDICA","SORTEIOS 30/01/2027","INAUGURAÇÃO 18/01/2027 ÀS 19H","SEDE ABERTA AO PÚBLICO 19/01/2027","PARA TODOS","NOVA SEDE EM CARINHANHA"];
+const one=items.map(t=>`<span>${t}</span><span class="star">★</span>`).join('');
+$('#mq').innerHTML=one+one;
+// faixa verde: velocidade fixa e confortável de ler (px por segundo), em qualquer tela
+const mqT=$('#mq'),MQ_SPEED=45;
+const mqSet=()=>{mqT.style.animationDuration=(mqT.scrollWidth/2/MQ_SPEED)+'s'};
+mqSet();addEventListener('resize',mqSet);document.fonts&&document.fonts.ready.then(mqSet);
+const ic={
+ sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ mer:'<path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/>',
+ efi:'<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
+ ges:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/>',
+ cam:'<path d="M12 22V12M12 12C12 7 8 4 3 4c0 5 4 8 9 8zM12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/>',
+ car:'<path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M12 2v3"/>'};
+const svc=[["sol","Energia solar","Usinas para casas, comércios e indústrias, dimensionadas pro seu consumo."],["mer","Mercado livre de energia","Empresas do Grupo A negociam preço, volume e prazo da energia que compram."],["efi","Eficiência energética","Diagnóstico do consumo pra cortar desperdício na operação."],["ges","Gestão de usinas","Monitoramento e acompanhamento pra sua usina não parar."],["cam","Energia para o campo","Irrigação e energia solar pra propriedades rurais."],["car","Recarga de veículos elétricos","Infraestrutura de recarga e projetos para investidores."]];
+$('#svc').innerHTML=svc.map(([k,t,d],i)=>`<div class="it rv" style="--d:${(i%3)*.1}s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('#ufs').innerHTML=["BA","CE","DF","ES","MA","MG","MS","PR","RJ","RS","SC","SP"].map(u=>`<span class="${u==='BA'?'ba':''}">${u}</span>`).join('');
+
+/* ---------- divide textos em palavras ---------- */
+$$('.split').forEach(root=>{let i=0;const walk=n=>[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){if(!c.textContent.trim())return;const f=document.createDocumentFragment();
+    c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+      const w=document.createElement('span');w.className='wd';w.style.setProperty('--i',i++);w.textContent=p;f.appendChild(w)});c.replaceWith(f)}
+  else if(c.nodeType===1&&c.tagName!=='BR')walk(c)});walk(root);root.classList.add('wv')});
+
+/* ---------- formas da E-co: cortes de 45 graus com canto curvo ---------- */
+const caminho=(P,dx=0,dy=0)=>{const n=P.length,k=v=>v.toFixed(1);let d='';
+  P.forEach((p,i)=>{const a=P[(i+n-1)%n],b=P[(i+1)%n],x=p[0]+dx,y=p[1]+dy;let ux=a[0]-p[0],uy=a[1]-p[1],vx=b[0]-p[0],vy=b[1]-p[1];
+    const lu=Math.hypot(ux,uy)||1,lv=Math.hypot(vx,vy)||1;ux/=lu;uy/=lu;vx/=lv;vy/=lv;const m=i?'L':'M';
+    if(!p[2]){d+=`${m}${k(x)} ${k(y)}`;return}
+    const t=Math.acos(Math.max(-1,Math.min(1,ux*vx+uy*vy))),q=Math.min(p[2]/Math.tan(t/2),lu/2,lv/2)||0,r=q*Math.tan(t/2),h=4/3*Math.tan((Math.PI-t)/4)*r;
+    const A=[x+ux*q,y+uy*q],B=[x+vx*q,y+vy*q];
+    d+=`${m}${k(A[0])} ${k(A[1])}C${k(A[0]-ux*h)} ${k(A[1]-uy*h)} ${k(B[0]-vx*h)} ${k(B[1]-vy*h)} ${k(B[0])} ${k(B[1])}`});
+  return d+'Z'};
+const FORMAS={
+  placa:(w,h,c,r)=>[[0,0,r],[w-c*1.3,0,r],[w,c*1.3,r],[w,h,r],[c,h,r],[0,h-c,r]],
+  ficha:(w,h,c,r)=>[[0,0,r],[w*.56,0,r*.8],[w*.56+c*.6,c*.6,r*.8],[w,c*.6,r],[w,h-c*1.3,r],[w-c*1.3,h,r],[0,h,r]],
+  ficha2:(w,h,c,r)=>[[0,c*.6,r],[w*.4,c*.6,r*.8],[w*.4+c*.6,0,r*.8],[w,0,r],[w,h,r],[c*1.3,h,r],[0,h-c*1.3,r]],
+  degrau:(w,h,c,r)=>[[0,c,r],[w*.34,c,r],[w*.34+c,0,r],[w,0,r],[w,h-c*1.2,r],[w-c*1.2,h,r],[0,h,r]],
+  janela:(w,h,c,r)=>[[0,0,r],[w*.58,0,r],[w*.58+c,c,r],[w+60,c,0],[w+60,h,0],[c*1.4,h,r],[0,h-c*1.4,r]],
+  tela:(w,h,c,r)=>[[0,0,r],[w-c,0,r],[w,c,r],[w,h,r],[c,h,r],[0,h-c,r]],
+  tomada:(w,h,c,r)=>{const m=w*.72,l=Math.min(62,w*.15),q=44;return[[0,0,r],[m-l-q,0,18],[m-l,q,18],[m+l,q,18],[Math.min(w-20,m+l+q),0,18],[w,0,18],[w,h-c*1.2,r],[w-c*1.2,h,r],[0,h,r]]}
+};
+const NS='http://www.w3.org/2000/svg',mede=(el,f)=>{new ResizeObserver(()=>{const w=el.offsetWidth,h=el.offsetHeight;if(w&&h)f(w,h)}).observe(el)};
+$$('.fx').forEach(el=>{const s=document.createElementNS(NS,'svg');s.setAttribute('class','fsvg');s.setAttribute('aria-hidden','true');s.innerHTML='<path class="ol" pathLength="1"/><path class="bg"/>';el.prepend(s);
+  const [ol,bg]=s.children,cr=el.querySelector('.corte');
+  mede(el,(w,h)=>{const c=Math.max(26,Math.min(96,Math.min(w,h)*.17)),d=caminho(FORMAS[el.dataset.f](w,h,c,Math.min(40,c*.62)));ol.setAttribute('d',d);bg.setAttribute('d',d);if(cr)cr.style.clipPath=`path("${d}")`})});
+// bordas entre as seções: um degrau de 45 graus
+$$('section[data-b],.pr[data-b]').forEach(el=>{const v=+el.dataset.b,x=Math.abs(v);mede(el,(w,h)=>{const g=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--deg')),m=w*x;
+  const topo=v>0?[[0,g,0],[m,g,46],[m+g,0,46],[w,0,0]]:[[0,0,0],[m,0,46],[m+g,g,46],[w,g,0]];el.style.clipPath=`path("${caminho([...topo,[w,h+2,0],[0,h+2,0]])}")`})});
+// peças pequenas: canto de cima à direita cortado
+[['.btn',15],['.setas button',15],['.tabs button',13],['.trio span',12],['.pbtn b',18],['.wa',14],['.done .ok',18],['.marcas li',20]].forEach(([q,c])=>$$(q).forEach(el=>mede(el,(w,h)=>{el.style.clipPath=`path("${caminho([[0,0,9],[w-c,0,7],[w,c,7],[w,h,9],[0,h,9]])}")`})));
+
+/* ---------- cabo que passa por trás dos três passos ---------- */
+const cabo=$('#cabo'),caboP=[...cabo.children],trio=$('#trio'),passos=$('#passos');
+const passa=()=>{const o=cabo.getBoundingClientRect(),c=[...trio.children].map(e=>{let x=0,y=0,n=e;while(n&&n!==passos){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x,y,w:e.offsetWidth,h:e.offsetHeight}}),W=o.width;let d;
+  if(innerWidth>900){const[a,b,e]=c,y1=a.y+a.h+46,y2=b.y-52,y3=e.y+e.h+58;
+    d=`M-60 ${a.y+90}C${a.x-30} ${a.y+90} ${a.x-60} ${y1} ${a.x+a.w*.45} ${y1}S${a.x+a.w-20} ${y2} ${b.x+b.w*.5} ${y2}S${b.x+b.w-10} ${y3} ${e.x+e.w*.45} ${y3}S${e.x+e.w+70} ${e.y+60} ${W+80} ${e.y+40}`}
+  else{const[a,b,e]=c;d=`M-40 ${a.y-34}C${W*.5} ${a.y-60} ${W+20} ${a.y-20} ${W-16} ${a.y+a.h*.6}S${W*.1} ${b.y-60} ${18} ${b.y+b.h*.45}S${W*.9} ${e.y-50} ${W-14} ${e.y+e.h*.5}S${W*.6} ${e.y+e.h+50} ${W+60} ${e.y+e.h+56}`}
+  caboP.forEach(p=>p.setAttribute('d',d))};
+new ResizeObserver(passa).observe(passos);
+/* ---------- loader (entrada) ---------- */
+const heroV=$('#heroV');
+let pct=0;const lb=$('#lbar');
+const tick=setInterval(()=>{pct=Math.min(90,pct+Math.random()*18);lb.style.width=pct+'%'},180);
+let revealed=false;const reveal=()=>{if(revealed)return;revealed=true;clearInterval(tick);lb.style.width='100%';
+  setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.add('ready');$$('.hero .rv').forEach(e=>e.classList.add('in'))},350);
+  setTimeout(()=>$('#loader').remove(),1600)};
+heroV.addEventListener('canplay',reveal,{once:true});
+// carrega o vídeo inteiro na memória: assim ele avança/volta em qualquer ponto, em qualquer servidor
+(async()=>{const src=(innerWidth<=760&&heroV.dataset.leve)||heroV.dataset.src; // celular usa a versão leve
+  try{const b=await (await fetch(src)).blob();heroV.src=URL.createObjectURL(b)}catch(_){heroV.src=src}
+  heroV.load();heroV.pause()})();
+addEventListener('load',()=>setTimeout(reveal,300));
+setTimeout(reveal,3500);
+
+/* ---------- entrada E saída ao rolar ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const t=e.target;
+  if(e.isIntersecting){t.classList.add('in');t.classList.remove('up-out');if(t.classList.contains('reach'))count()}
+  else{ if(e.boundingClientRect.top<0){t.classList.add('up-out');t.classList.remove('in')} else t.classList.remove('in','up-out') }
+}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.wv,.fx,.mapa3d').forEach(x=>{if(!x.closest('.hero'))io.observe(x)});
+
+let counted=false;const count=()=>{if(counted)return;counted=true;const b=$('#n12'),t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(12*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+/* ---------- rolagem suave com inércia (mouse) ---------- */
+const smooth={y:scrollY,t:scrollY,on:false,l:0};
+const heroLen=()=>$('#inicio').offsetHeight-innerHeight;
+const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+const ease=(dt,tau)=>1-Math.exp(-dt/tau);
+const sLoop=now=>{if(!smooth.on)return;const dt=Math.min(50,smooth.l?now-smooth.l:16);smooth.l=now;
+  const capa=smooth.y<heroLen()&&smooth.t<heroLen();
+  smooth.y+=(smooth.t-smooth.y)*ease(dt,capa?78:230);
+  if(Math.abs(smooth.t-smooth.y)<.4){smooth.y=smooth.t;smooth.on=false}
+  scrollTo(0,smooth.y);if(smooth.on)requestAnimationFrame(sLoop)};
+{
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.defaultPrevented)return;
+    if(e.target.closest&&e.target.closest('select,textarea'))return;
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey)return; // gesto para o lado: deixa o carrossel andar
+    e.preventDefault();
+    if(!smooth.on){smooth.y=smooth.t=scrollY}
+    const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+    smooth.t=Math.max(0,Math.min(maxY(),smooth.t+d));
+    if(!smooth.on){smooth.on=true;smooth.l=0;requestAnimationFrame(sLoop)}
+  },{passive:false});
+  // teclado, barra de rolagem ou links: acompanha sem brigar
+  addEventListener('scroll',()=>{if(!smooth.on)smooth.y=smooth.t=scrollY},{passive:true});
+  ['keydown','mousedown','touchstart'].forEach(ev=>addEventListener(ev,()=>{smooth.on=false},{passive:true}));
+}
+
+/* ---------- drone controlado pela rolagem ---------- */
+const heroSec=$('#inicio'),hint=$('#hint'),flyI=$('#flyI'),caps=$$('.fly .cap');
+const secProg=el=>{const r=el.getBoundingClientRect(),len=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/len))};
+const hero={p:0,t:0};
+// iOS/Safari só deixa avançar o vídeo depois de um play inicial
+const unlock=()=>{heroV.play().then(()=>heroV.pause()).catch(()=>{});removeEventListener('touchstart',unlock)};
+addEventListener('touchstart',unlock,{passive:true});
+let scrubL=0;
+(function scrub(now=0){const dt=Math.min(50,now-scrubL);scrubL=now;
+  const d=heroV.duration;
+  if(d&&isFinite(d)&&heroV.readyState>=1){
+    const target=hero.p*(d-.05);
+    hero.t+=(target-hero.t)*ease(dt,73);
+    if(Math.abs(heroV.currentTime-hero.t)>.02&&!heroV.seeking)heroV.currentTime=hero.t;
+  }
+  requestAnimationFrame(scrub);
+})();
+/* ---------- capa: a janela abre até virar a tela toda ---------- */
+const heroIn=$('#heroIn'),jan=$('#jan'),janL=$('#janL path'),plug=$('#plug'),heroTxt=$('#heroTxt'),ctas=$('#heroTxt .ctas');
+let G={};
+const medeCapa=()=>{const W=heroIn.clientWidth,H=heroIn.clientHeight,cel=W<=900;const c=Math.min(110,Math.max(46,W*.07));
+  let x0,y0,y1;if(cel){x0=W*.05;y0=ctas.offsetTop+ctas.offsetHeight+22;y1=Math.max(y0+190,H-34)}else{x0=Math.max(W*.05,(W-1200)/2)+Math.min(W*.43,560)+W*.035;y0=104;y1=H-92}
+  const w=W-x0;G={W,H,x0,y0,y1,w,c,A:[[x0,y0+c*.6],[x0+w*.4,y0+c*.6],[x0+w*.4+c*.6,y0],[W+70,y0],[W+70,y1],[x0+c*1.3,y1],[x0,y1-c*1.3]],B:[[-90,-90],[W*.4,-90],[W*.5,-91],[W+90,-90],[W+90,H+90],[-20,H+90],[-90,H+20]]}};
+const pintaCapa=p=>{const k0=Math.min(1,p/.26),k=k0*k0*(3-2*k0),m=(a,b)=>a+(b-a)*k,{W,H,x0,y0,y1,w}=G;
+  const P=G.A.map((a,i)=>[m(a[0],G.B[i][0]),m(a[1],G.B[i][1]),46]);
+  jan.style.clipPath=k>=1?'none':`path("${caminho(P)}")`;janL.setAttribute('d',caminho(P,-18,18));janL.style.opacity=1-k;
+  const s=Math.max(w/W,(y1-y0)/H),vx=x0+(w-W*s)/2,vy=y0+((y1-y0)-H*s)/2;heroV.style.transform=`translate(${m(vx,0)}px,${m(vy,0)}px) scale(${m(s,1)})`;
+  heroIn.style.setProperty('--k',k);const t=Math.min(1,p/.15);heroTxt.style.opacity=1-t;heroTxt.style.transform=`translateY(${-t*90}px)`;heroTxt.style.visibility=t>=1?'hidden':'';
+  plug.style.transform=`translate(${k*130}%,${k*120}%)`;hint.style.opacity=p>.04?0:1;flyI.style.transform=`scaleY(${p})`;
+  caps.forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b;c.classList.toggle('on',p>=a&&p<b);c.classList.toggle('gone',p>=b)})};
+const reMede=()=>{medeCapa();pintaCapa(hero.p)};
+const prog=$('#prog'),top=$('#top'),wa=$('#wa'),navA=$$('#nav a'),par=$$('[data-par]'),gira=$('[data-gira]');
+let last=scrollY,ticking=false;
+const onScroll=()=>{ticking=false;const y=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh;
+  prog.style.transform=`scaleX(${H>0?y/H:0})`;const fim=heroSec.offsetTop+heroSec.offsetHeight-vh;top.classList.toggle('on',y>fim+vh*.8);
+  if(y<=fim||top.classList.contains('open')){top.classList.remove('hide');last=y}else if(y-last>14){top.classList.add('hide');last=y}else if(last-y>14){top.classList.remove('hide');last=y}
+  wa.classList.toggle('on',y>vh*.6);const mid=vh*.5;
+  navA.forEach(a=>{const t=document.querySelector(a.getAttribute('href')),r=t.getBoundingClientRect();a.classList.toggle('cur',r.height>0&&r.top<mid&&r.bottom>mid)});
+  hero.p=secProg(heroSec);if(y<=fim+vh)pintaCapa(hero.p);
+  {const r=passos.getBoundingClientRect(),k=reduce?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height*.8+vh*.1)));caboP.forEach(c=>c.style.strokeDashoffset=1-k)}
+  if(!reduce){par.forEach(e=>{const r=e.getBoundingClientRect(),t=e._t||0,z=r.top-t+r.height/2-vh/2;if(Math.abs(z)<vh*1.4){e._t=z*+e.dataset.par*(innerWidth>900?1:.4);e.style.translate=`0 ${e._t.toFixed(1)}px`}});
+    gira.style.rotate=`${(y*.03).toFixed(1)}deg`}};
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
+addEventListener('resize',()=>{reMede();onScroll()});document.fonts&&document.fonts.ready.then(reMede);reMede();onScroll();
+/* ---------- players de vídeo: só baixam quando a pessoa clica ---------- */
+$$('.player').forEach(p=>{const v=p.querySelector('video'),b=p.querySelector('.pbtn');
+  b.onclick=async()=>{
+    if(!v.src){const u=innerWidth<=760&&v.dataset.leve||v.dataset.src;
+      v.src=u.startsWith('data:')?URL.createObjectURL(await(await fetch(u)).blob()):u}
+    p.classList.add('tocando');v.controls=true;v.focus({preventScroll:true});v.play().catch(()=>{})};
+  v.addEventListener('ended',()=>{if(document.fullscreenElement)document.exitFullscreen();v.controls=false;v.currentTime=0;p.classList.remove('tocando');v.load()});
+  // saiu da tela: pausa
+  new IntersectionObserver(es=>{if(!es[0].isIntersecting&&!document.fullscreenElement)v.pause()}).observe(p)});
+// frases por cima do vídeo de Carinhanha, no tempo de cada cena
+{const p=$('#cidade .player'),v=p.querySelector('video'),fs=[...p.querySelectorAll('.cap')],full=p.querySelector('.full');
+  const pinta=()=>{const t=v.currentTime;fs.forEach(c=>{c.classList.toggle('on',t>=+c.dataset.a&&t<+c.dataset.b);c.classList.toggle('gone',t>=+c.dataset.b)});if(!v.paused)requestAnimationFrame(pinta)};
+  v.addEventListener('play',pinta);v.addEventListener('seeked',pinta);
+  // tela cheia no quadro todo, para as frases irem junto; no iPhone vira legenda do próprio player
+  full.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(p.requestFullscreen)p.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+  const t=v.addTextTrack('captions','Português','pt-BR');fs.forEach(c=>t.addCue(new VTTCue(+c.dataset.a,+c.dataset.b,c.querySelector('b').textContent)));t.mode='hidden';
+  v.addEventListener('webkitbeginfullscreen',()=>t.mode='showing');v.addEventListener('webkitendfullscreen',()=>t.mode='hidden')}
+/* ---------- botão de cadastro que acompanha a rolagem ---------- */
+{const f=$('#fixo'),d=Math.ceil((new Date('2027-01-30T00:00:00-03:00')-Date.now())/864e5);
+  f.querySelector('span').innerHTML=d>1?`Sorteio em <b>${d} dias</b>`:d===1?'O sorteio é <b>amanhã</b>':'Sorteio em 30/01/2027';
+  const fora=['#inicio','#cadastro','.final','#duvidas','#contato'].map(x=>$(x));
+  const vids=$$('.player video');
+  const ve=()=>f.classList.toggle('on',d>0&&!vids.some(v=>!v.paused)&&!fora.some(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight*.8&&r.bottom>innerHeight*.2}));
+  addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);vids.forEach(v=>['play','pause'].forEach(e=>v.addEventListener(e,ve)));ve()}
+/* ---------- carrossel de projetos ---------- */
+{const c=$('#car'),a=$('#carA'),n=$('#carP'),bar=$('#carBar');
+  const passo=()=>c.children[1].offsetLeft-c.children[0].offsetLeft,fim=()=>c.scrollWidth-c.clientWidth;
+  const pinta=()=>{const f=fim(),x=c.scrollLeft,w=c.clientWidth/c.scrollWidth;bar.style.width=w*100+'%';bar.style.transform=`translateX(${f>0?x/f*(1/w-1)*100:0}%)`;a.disabled=x<4;n.disabled=x>f-4};
+  const anda=d=>c.scrollBy({left:d*passo(),behavior:reduce?'auto':'smooth'});
+  a.onclick=()=>anda(-1);n.onclick=()=>anda(1);
+  c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();anda(e.key==='ArrowRight'?1:-1)}});
+  c.addEventListener('scroll',pinta,{passive:true});addEventListener('resize',pinta);addEventListener('load',pinta);pinta()}
+/* ---------- navegação com cortina ---------- */
+const curtain=$('#curtain');
+const goTo=(hash,tab)=>{const t=document.querySelector(hash);if(!t)return;
+  smooth.on=false;
+  top.classList.remove('open');
+  if(reduce){t.scrollIntoView();return}
+  curtain.classList.remove('go');void curtain.offsetWidth;curtain.classList.add('go');
+  setTimeout(()=>{if(tab)setTab(tab);const yy=t.getBoundingClientRect().top+scrollY-(hash==='#indique'?0:70);scrollTo({top:Math.max(0,yy),behavior:'instant'});onScroll()},480);
+  setTimeout(()=>curtain.classList.remove('go'),1350)};
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();
+  goTo(h==='#indique'?'#cadastro':h,h==='#indique'?'ind':(h==='#cadastro'?'cad':null))}));
+$('#burger').onclick=()=>top.classList.toggle('open');
+
+/* ---------- abas ---------- */
+const tabs=$('#tabs');
+const setTab=t=>{tabs.classList.toggle('r',t==='ind');$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#p-cad').classList.toggle('on',t==='cad');$('#p-ind').classList.toggle('on',t==='ind')};
+$$('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$$('[data-goto]').forEach(b=>b.onclick=()=>setTab(b.dataset.goto));
+if(location.hash==='#indique')setTab('ind');
+
+/* ---------- máscaras ---------- */
+const dig=v=>v.replace(/\D/g,'');
+const mCPF=v=>dig(v).slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+const mTel=v=>{v=dig(v).slice(0,11);if(v.length<=2)return v.length?'('+v:v;if(v.length<=6)return`(${v.slice(0,2)}) ${v.slice(2)}`;
+  if(v.length<=10)return`(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`;return`(${v.slice(0,2)}) ${v.slice(2,3)} ${v.slice(3,7)}-${v.slice(7)}`};
+const mData=v=>dig(v).slice(0,8).replace(/(\d{2})(\d)/,'$1/$2').replace(/(\d{2})(\d)/,'$1/$2');
+const mCEP=v=>dig(v).slice(0,8).replace(/(\d{5})(\d)/,'$1-$2');
+const bind=(sel,fn)=>$$(sel).forEach(i=>i.addEventListener('input',()=>{i.value=fn(i.value)}));
+bind('#c-cpf,#i-cpf',mCPF);bind('#c-tel,#i-tel,#i-itel',mTel);bind('#c-nasc',mData);bind('#c-cep',mCEP);
+$('#c-uf').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,''));
+$$('select').forEach(s=>s.addEventListener('change',()=>s.classList.add('has')));
+
+/* ---------- validações ---------- */
+const vCPF=c=>{c=dig(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;
+  for(let t=9;t<11;t++){let s=0;for(let i=0;i<t;i++)s+=+c[i]*(t+1-i);if(((s*10)%11)%10!==+c[t])return false}return true};
+const vData=v=>{const m=v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(!m)return false;const d=new Date(+m[3],m[2]-1,+m[1]);
+  if(d.getDate()!=+m[1]||d.getMonth()!=m[2]-1)return false;const a=new Date();a.setFullYear(a.getFullYear()-18);return d<=a&&+m[3]>1900};
+const vNome=v=>v.trim().split(/\s+/).filter(p=>p.length>1).length>=2;
+const vTel=v=>dig(v).length>=10;
+const vMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+const req=v=>v.trim().length>0;
+const rules={'c-nome':vNome,'c-cpf':vCPF,'c-nasc':vData,'c-email':vMail,'c-tel':vTel,'c-cep':v=>dig(v).length===8,'c-rua':req,'c-num':req,'c-bairro':req,'c-cidade':req,'c-uf':v=>v.length===2,'c-solar':req,
+  'i-nome':vNome,'i-cpf':vCPF,'i-tel':vTel,'i-inome':req,'i-itel':vTel,'i-icid':req,'i-tipo':req};
+const check=id=>{const el=$('#'+id),ok=rules[id](el.value||''),f=el.closest('.f');f.classList.toggle('bad',!ok);f.classList.toggle('ok',ok);return ok};
+Object.keys(rules).forEach(id=>{const el=$('#'+id);el.addEventListener('blur',()=>{if(el.value)check(id)});
+  el.addEventListener('input',()=>{if(el.closest('.f').classList.contains('bad'))check(id)})});
+
+/* ---------- CEP automático (ViaCEP) ---------- */
+$('#c-cep').addEventListener('input',async e=>{const c=dig(e.target.value);if(c.length!==8)return;
+  try{const r=await fetch(`https://viacep.com.br/ws/${c}/json/`);const j=await r.json();if(j.erro)return;
+    const set=(id,v)=>{if(v){$('#'+id).value=v;check(id)}};
+    set('c-rua',j.logradouro);set('c-bairro',j.bairro);set('c-cidade',j.localidade);set('c-uf',j.uf);
+    if(j.logradouro)$('#c-num').focus()}catch(_){}});
+
+/* ---------- envio via WhatsApp ---------- */
+const submit=(form,prefix,ids,lgpd,build,doneId)=>{
+  $(form).addEventListener('submit',e=>{e.preventDefault();
+    const okAll=ids.map(check).every(Boolean),okL=$(lgpd).checked;
+    $(lgpd+'-w').classList.toggle('bad',!okL);
+    const err=$('#'+prefix+'-err');
+    if(!okAll||!okL){err.textContent=!okAll?'Confira os campos destacados.':'Marque a autorização de uso dos dados para continuar.';
+      err.classList.remove('on');void err.offsetWidth;err.classList.add('on');
+      const first=$(form).querySelector('.f.bad input,.f.bad select');if(first)first.focus();return}
+    err.classList.remove('on');
+    const url=`https://wa.me/${WA}?text=${encodeURIComponent(build())}`;
+    window.open(url,'_blank','noopener');
+    $(form).style.display='none';$(doneId).classList.add('on');
+  })};
+const v=id=>$('#'+id).value.trim();
+submit('#fcad','c',Object.keys(rules).filter(k=>k.startsWith('c-')),'#c-lgpd',()=>
+`*Cadastro – Sorteio Ar-condicionado E-co Carinhanha*
+Nome: ${v('c-nome')}
+CPF: ${v('c-cpf')}
+Nascimento: ${v('c-nasc')}
+E-mail: ${v('c-email')}
+WhatsApp: ${v('c-tel')}
+Endereço: ${v('c-rua')}, ${v('c-num')}${v('c-comp')?' – '+v('c-comp'):''} – ${v('c-bairro')}, ${v('c-cidade')}/${v('c-uf')} – CEP ${v('c-cep')}
+Energia solar: ${v('c-solar')}
+Autorizo o uso dos meus dados para o sorteio (LGPD).`,'#c-done');
+submit('#find','i',Object.keys(rules).filter(k=>k.startsWith('i-')),'#i-lgpd',()=>
+`*Indicação de cliente – Sorteio Motinha Elétrica E-co*
+Quem indica: ${v('i-nome')}
+CPF: ${v('i-cpf')}
+WhatsApp: ${v('i-tel')}
+
+Cliente indicado: ${v('i-inome')}
+WhatsApp: ${v('i-itel')}
+Cidade: ${v('i-icid')}
+Energia solar para: ${v('i-tipo')}`,'#i-done');
+$('#i-more').onclick=()=>{['i-inome','i-itel'].forEach(id=>{$('#'+id).value='';$('#'+id).closest('.f').classList.remove('ok')});
+  $('#i-tipo').selectedIndex=0;$('#i-tipo').classList.remove('has');$('#i-done').classList.remove('on');$('#find').style.display='';$('#i-inome').focus()};
+
+/* ---------- vídeos dos prêmios: tocam quando aparecem ---------- */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');
+  if(e.isIntersecting){e.target.classList.add('play');v.preload='auto';v.play().catch(()=>{})}else{e.target.classList.remove('play');v.pause()}}),{threshold:.3});
+$$('.fx.vid').forEach(p=>vio.observe(p));
+
+/* ---------- contagem regressiva ---------- */
+const target=new Date('2027-01-18T19:00:00-03:00').getTime();
+const pad=n=>String(n).padStart(2,'0');
+const cd=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));
+  $('#d').textContent=pad(Math.floor(s/86400));$('#h').textContent=pad(Math.floor(s%86400/3600));
+  $('#mi').textContent=pad(Math.floor(s%3600/60));$('#s').textContent=pad(s%60)};
+cd();setInterval(cd,1000);
+})();
+
+</script>
+</body>
+</html>
