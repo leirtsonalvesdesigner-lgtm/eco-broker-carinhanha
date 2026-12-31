@@ -1,8 +1,11 @@
 import { Invalido, apagar, atualizar, listar, planilha, receber, resumo, ver } from './_lib/contatos.js';
+import { apagarCartao, apagarLista, comentarCartao, moverCartao, moverLista, quadro, resumoQuadro, salvarCartao, salvarLista, verCartao } from './_lib/quadro.js';
+import { equipe, salvarPerfil } from './_lib/perfis.js';
 import { assinar, autorizar, cookie, entrar, ipDe, metaRecurso, metaServidor, portador, registrar, sessao, trocar } from './_lib/acesso.js';
 import { dentroDoLimite } from './_lib/banco.js';
 import { atender } from './_lib/mcp.js';
 
+const totais = async () => { const [r, q] = await Promise.all([resumo(), resumoQuadro()]); return { ...r, quadro: q }; };
 const json = (res, status, d) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify(d)); };
 
 async function lerCorpo(req) {
@@ -75,12 +78,22 @@ export default async function (req, res) {
       const quem = sessao(req);
       if (!quem) return json(res, 401, { erro: 'Entre para ver o CRM.' });
       switch (d.acao) {
-        case 'abrir': return json(res, 200, { nome: quem.n, resumo: await resumo(), lista: await listar(d) });
+        case 'abrir': return json(res, 200, { nome: quem.n, equipe: await equipe(), resumo: await totais(), lista: await listar(d) });
         case 'listar': return json(res, 200, await listar(d));
-        case 'resumo': return json(res, 200, await resumo());
+        case 'resumo': return json(res, 200, await totais());
         case 'ver': return json(res, 200, await ver(d));
         case 'atualizar': return json(res, 200, await atualizar(d, quem.n));
         case 'apagar': return json(res, 200, await apagar(d));
+        case 'perfil': return json(res, 200, await salvarPerfil(d, quem.n));
+        case 'quadro': return json(res, 200, await quadro());
+        case 'cartao_ver': return json(res, 200, await verCartao(d));
+        case 'cartao_salvar': return json(res, 200, await salvarCartao(d, quem.n));
+        case 'cartao_mover': return json(res, 200, await moverCartao(d, quem.n));
+        case 'cartao_comentar': return json(res, 200, await comentarCartao(d, quem.n));
+        case 'cartao_apagar': return json(res, 200, await apagarCartao(d));
+        case 'lista_salvar': return json(res, 200, await salvarLista(d));
+        case 'lista_mover': return json(res, 200, await moverLista(d));
+        case 'lista_apagar': return json(res, 200, await apagarLista(d));
         case 'planilha': return json(res, 200, { csv: await planilha(d) });
       }
     }

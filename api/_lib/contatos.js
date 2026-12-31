@@ -10,7 +10,7 @@ export class Invalido extends Error {}
 
 /* ---------- validação ---------- */
 const dig = v => String(v ?? '').replace(/\D/g, '');
-const txt = (v, max = 160) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max);
+export const txt = (v, max = 160) => String(v ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max);
 const cpfOk = c => {
   if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
   for (let t = 9; t < 11; t++) {
@@ -28,7 +28,7 @@ const dataOk = v => {
   const limite = new Date(); limite.setUTCFullYear(limite.getUTCFullYear() - 18);
   return d <= limite ? `${m[3]}-${m[2]}-${m[1]}` : null;
 };
-const exige = (ok, campo) => { if (!ok) throw new Invalido(campo); };
+export const exige = (ok, campo) => { if (!ok) throw new Invalido(campo); };
 const nomeOk = n => n.split(/\s+/).filter(p => p.length > 1).length >= 2;
 const telOk = t => t.length === 10 || t.length === 11;
 
@@ -69,13 +69,13 @@ async function gravar(tipo, c, chave, repetido) {
   const [velho] = await sql(`select id from ${TABELA[tipo]} where ${chave.map((k, i) => `${k} = $${i + 1}`).join(' and ')}`, chave.map(k => c[k]));
   if (velho) await anotar(tipo, velho.id, 'Site', repetido);
 }
-const anotar = (tipo, id, quem, texto) => sql('insert into historico (tipo, contato_id, quem, texto) values ($1,$2,$3,$4)', [tipo, id, quem, texto]);
+export const anotar = (tipo, id, quem, texto) => sql('insert into historico (tipo, contato_id, quem, texto) values ($1,$2,$3,$4)', [tipo, id, quem, texto]);
 
 /* ---------- consulta ---------- */
 const fone = t => t.length === 11 ? `(${t.slice(0, 2)}) ${t.slice(2, 7)}-${t.slice(7)}` : `(${t.slice(0, 2)}) ${t.slice(2, 6)}-${t.slice(6)}`;
 const cpfTxt = c => `${c.slice(0, 3)}.${c.slice(3, 6)}.${c.slice(6, 9)}-${c.slice(9)}`;
 const cpfOculto = c => `***.${c.slice(3, 6)}.${c.slice(6, 9)}-**`;
-const QUANDO = col => `to_char(${col} at time zone 'America/Bahia', 'DD/MM/YYYY HH24:MI')`;
+export const QUANDO = col => `to_char(${col} at time zone 'America/Bahia', 'DD/MM/YYYY HH24:MI')`;
 const tabela = tipo => { exige(Object.hasOwn(TABELA, tipo ?? ''), 'tipo'); return TABELA[tipo]; };
 
 function filtro({ tipo, busca, etapa }) {

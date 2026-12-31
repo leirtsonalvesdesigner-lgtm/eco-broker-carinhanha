@@ -61,6 +61,43 @@ test('painel: organiza, busca, atualiza, exporta e apaga', async () => {
   assert.equal((await crm('resumo'))[1].indicacao.total, 1);
 });
 
+test('perfil: foto, cargo e nome reconhecido', async () => {
+  const foto = 'data:image/jpeg;base64,' + 'A'.repeat(400);
+  const [s, r] = await crm('perfil', { cargo: 'Vendas', cor: 'oliva', foto });
+  assert.equal(s, 200); assert.deepEqual(r.equipe.find(p => p.nome === 'Equipe'), { nome: 'Equipe', cargo: 'Vendas', cor: 'oliva', foto });
+  for (const x of [{ foto: 'data:image/svg+xml;base64,AAAA' }, { foto: 'https://x.com/a.jpg' }, { foto: 'data:image/jpeg;base64,' + 'A'.repeat(70000) }, { cor: 'red' }]) assert.equal((await crm('perfil', { cargo: '', cor: 'verde', foto: '', ...x }))[0], 400);
+  assert.equal((await (await post('/api/entrar', { nome: ' EQUIPE ', senha: SENHA })).json()).nome, 'Equipe');
+});
+
+test('quadro: listas, cartões e ordem', async () => {
+  const certo = async (acao, d) => { const [s, j] = await crm(acao, d); assert.equal(s, 200, acao + ' ' + JSON.stringify(j)); return j; };
+  let q = await certo('quadro');
+  assert.deepEqual(q.listas.map(l => l.nome), ['A fazer', 'Fazendo', 'Feito']);
+  const [a, b] = q.listas.map(l => l.id), ids = [];
+  for (const titulo of ['Um', 'Dois', 'Três']) ids.push((await certo('cartao_salvar', { lista_id: a, titulo })).cartao.id);
+  const ordem = (q, l) => q.listas.find(x => x.id === l).cartoes.map(c => c.titulo).join();
+  assert.equal(ordem(await certo('cartao_mover', { id: ids[2], lista_id: a, antes_de: ids[0] }), a), 'Três,Um,Dois');
+  assert.equal(ordem(await certo('cartao_mover', { id: ids[2], lista_id: a }), a), 'Um,Dois,Três');
+  await certo('cartao_mover', { id: ids[0], lista_id: b });
+  q = await certo('cartao_mover', { id: ids[1], lista_id: b, antes_de: ids[0] });
+  assert.equal(ordem(q, b), 'Dois,Um'); assert.equal(ordem(q, a), 'Três');
+  let { cartao: c } = await certo('cartao_salvar', { id: ids[0], descricao: 'linha 1\nlinha 2', prazo: '2020-01-05', responsavel: 'Ana', itens: [{ texto: 'x', ok: true }, { texto: 'y', ok: false }, { texto: ' ' }] });
+  assert.equal(c.descricao, 'linha 1\nlinha 2'); assert.equal(c.titulo, 'Um'); assert.equal(c.itens.length, 2);
+  assert.deepEqual((await certo('resumo')).quadro, { total: 3, atrasados: 1 });
+  c = (await certo('cartao_salvar', { id: ids[0], feito: true, prazo: '' })).cartao;
+  assert.equal(c.prazo, null); assert.equal(c.responsavel, 'Ana'); assert.match(c.historico[0].texto, /feito/);
+  assert.equal((await certo('cartao_comentar', { id: ids[0], comentario: 'Oi' })).cartao.historico[0].quem, 'Equipe');
+  for (const d of [{ titulo: ' ' }, { titulo: 'x', prazo: '2027-02-31' }, { titulo: 'x', lista_id: 999 }]) assert.equal((await crm('cartao_salvar', d))[0], 400, JSON.stringify(d));
+  assert.equal((await crm('lista_apagar', { id: a }))[0], 400);
+  const nova = (await certo('lista_salvar', { nome: 'Ideias' })).listas.at(-1);
+  assert.equal((await certo('lista_mover', { id: nova.id, lado: 'esquerda' })).listas[2].nome, 'Ideias');
+  assert.equal((await certo('lista_apagar', { id: nova.id })).listas.length, 3);
+  const f = q.listas[2].id, estado = (q, i) => q.listas.flatMap(l => l.cartoes).find(c => c.id === i).feito;
+  assert.equal(estado(await certo('cartao_mover', { id: ids[2], lista_id: f }), ids[2]), true);
+  assert.equal(estado(await certo('cartao_mover', { id: ids[2], lista_id: a }), ids[2]), false);
+  await certo('cartao_apagar', { id: ids[1] });
+});
+
 const conectar = async (retorno, volta = retorno) => {
   const verif = crypto.randomBytes(32).toString('base64url');
   const cli = await (await post('/oauth/registrar', { redirect_uris: [retorno], client_name: 'teste' })).json();
@@ -102,16 +139,21 @@ test('ferramentas dos chats', async () => {
   const c = new Client({ name: 't', version: '1' });
   await c.connect(new StreamableHTTPClientTransport(new URL(O + '/mcp'), { requestInit: { headers: { Authorization: 'Bearer ' + ficha } } }));
   const { tools } = await c.listTools();
-  assert.deepEqual(tools.map(t => t.name), ['abrir_crm', 'buscar_contatos', 'ver_resumo', 'ver_contato', 'atualizar_contato']);
+  assert.deepEqual(tools.map(t => t.name), ['abrir_crm', 'buscar_contatos', 'ver_resumo', 'ver_contato', 'atualizar_contato', 'ver_quadro', 'ver_cartao', 'salvar_cartao', 'mover_cartao', 'comentar_cartao']);
   const uri = tools[0]._meta.ui.resourceUri;
   const { contents: [h] } = await c.readResource({ uri });
   assert.equal(h.mimeType, 'text/html;profile=mcp-app'); assert.match(h.text, /<html data-chat/); assert.match(h.text, /url\(data:font\/woff2;base64,/); assert.doesNotMatch(h.text, /["(]\/(novo|assets)\//);
   if (process.env.SALVAR_PAINEL) (await import('node:fs')).writeFileSync(process.env.SALVAR_PAINEL, h.text);
   const a = await c.callTool({ name: 'abrir_crm', arguments: {} });
   assert.equal(a.structuredContent.resumo.cadastro.total, 1);
+  assert.ok(a._meta.equipe.length); assert.ok(!a.content[0].text.includes('data:image'));
   const id = a.structuredContent.lista.contatos[0].id;
   const v = await c.callTool({ name: 'atualizar_contato', arguments: { tipo: 'cadastro', id, etapa: 'Fechado' } });
   assert.equal(v.structuredContent.contato.etapa, 'Fechado'); assert.equal(v.structuredContent.contato.historico[0].quem, 'Equipe');
   assert.ok((await c.callTool({ name: 'ver_contato', arguments: { tipo: 'cadastro', id: 999 } })).isError);
+  const k = await c.callTool({ name: 'salvar_cartao', arguments: { titulo: 'Pelo chat', prazo: '2027-01-10' } });
+  assert.equal(k.structuredContent.cartao.historico[0].quem, 'Equipe');
+  const q = await c.callTool({ name: 'abrir_crm', arguments: { quadro: true } });
+  assert.ok(q.structuredContent.quadro.listas[0].cartoes.some(x => x.titulo === 'Pelo chat'));
   await c.close();
 });

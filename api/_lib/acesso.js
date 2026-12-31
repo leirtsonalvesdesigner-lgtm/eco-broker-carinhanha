@@ -1,6 +1,7 @@
 // Login do painel e autorização (OAuth 2.1 + PKCE) para o ChatGPT e o Claude.
 import crypto from 'node:crypto';
 import { sql, dentroDoLimite } from './banco.js';
+import { reconhecer } from './perfis.js';
 
 let chave;
 export const configurado = () => (process.env.CRM_SENHA || '').length >= 10;
@@ -28,7 +29,7 @@ export async function entrar(req, nome, senha) {
   if (nome.length < 2) return { erro: 'Digite o seu nome.', status: 400 };
   if (!await dentroDoLimite('login:' + ipDe(req), 10, 15)) return { erro: 'Muitas tentativas. Espere 15 minutos.', status: 429 };
   if (!igual(String(senha ?? ''), process.env.CRM_SENHA)) return { erro: 'Senha incorreta.', status: 401 };
-  return { nome };
+  return { nome: await reconhecer(nome) };
 }
 
 const COOKIE = 'eco_crm';

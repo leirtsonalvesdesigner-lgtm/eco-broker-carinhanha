@@ -27,6 +27,17 @@ create table if not exists historico (
   quando timestamptz not null default now(), quem text not null, texto text not null
 );
 create index if not exists historico_contato on historico (tipo, contato_id);
+create table if not exists perfis (chave text primary key, nome text not null, cargo text not null default '', cor text not null default 'verde', foto text not null default '');
+create table if not exists quadro_listas (id bigint generated always as identity primary key, nome text not null, ordem double precision not null);
+insert into quadro_listas (nome, ordem) select v.nome, v.ordem from (values ('A fazer', 1), ('Fazendo', 2), ('Feito', 3)) v(nome, ordem)
+  where not exists (select 1 from quadro_listas);
+create table if not exists quadro_cartoes (
+  id bigint generated always as identity primary key,
+  lista_id bigint not null references quadro_listas (id),
+  titulo text not null, descricao text not null default '', responsavel text not null default '',
+  prazo date, feito boolean not null default false, itens jsonb not null default '[]',
+  ordem double precision not null, criado_em timestamptz not null default now()
+);
 create table if not exists limites (chave text primary key, inicio timestamptz not null default now(), total int not null default 1);
 create table if not exists codigos_usados (id text primary key, quando timestamptz not null default now());
 `;
