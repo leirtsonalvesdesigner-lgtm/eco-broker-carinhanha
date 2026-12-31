@@ -3,3 +3,6 @@ E-co Broker Carinhanha.html
 *.tmp
 SITE/
 gerar-html-unico.py
+node_modules/
+.dados-locais/
+.env*

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1C1C24">
+<title>CRM · E-co Broker</title>
+<link rel="icon" href="/assets/logo.webp">
+<style>
+@font-face{font-family:Gilroy;src:url(/novo/assets/gilroy-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Gilroy;src:url(/novo/assets/gilroy-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Gilroy;src:url(/novo/assets/gilroy-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Gilroy;src:url(/novo/assets/gilroy-Heavy.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--g:#B8D440;--dk:#1C1C24;--dk2:#2B2A31;--dk3:#3a3942;--of:#F4F4EE;--mute:#b9b8c0;--err:#ff9a90;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:500 16px/1.4 Gilroy,system-ui,sans-serif;color:#fff;background:radial-gradient(70% 60vh at 4% 0,#3b4224 0,rgba(59,66,36,0) 70%) no-repeat,var(--dk);min-height:100vh}
+[data-chat] body{min-height:0;border-radius:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.w{width:min(1360px,100% - 48px);margin:0 auto}
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:1}
+h1 b,h2 b{font-weight:900}
+.corte{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.bt{height:46px;padding:0 24px 0 18px;border-radius:9px;background:var(--dk2);font-weight:700;white-space:nowrap;transition:background .2s,color .2s}
+.bt:hover{background:var(--dk3)}
+.bt.v{background:var(--g);color:var(--dk)}.bt.v:hover{background:#fff}
+.bt[disabled]{opacity:.45;cursor:default}
+
+/* topo */
+.topo{display:flex;align-items:center;gap:18px;padding:26px 0 0}
+.topo img{width:104px;height:auto;display:block;margin-right:auto}
+.topo span{color:var(--mute)}
+.sair{font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--g)}
+
+/* cadastros / indicações: dois números grandes que são as abas */
+.alto{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:0 40px;padding-bottom:30px}
+.acha{display:flex;gap:12px}
+.abas{display:flex;gap:44px;padding:46px 0 0}
+.aba{text-align:left;color:var(--mute);padding-bottom:12px;border-bottom:5px solid transparent;transition:color .2s,border-color .2s}
+.aba strong{display:block;font-weight:900;font-size:clamp(3.4rem,7vw,6rem);line-height:.85;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.aba span{display:block;font-size:1.2rem;font-weight:700;margin-top:12px}
+.aba small{font-size:.95rem;font-weight:500}
+.aba:hover{color:#fff}
+.aba[aria-selected=true]{color:#fff;border-color:var(--g)}.aba[aria-selected=true] strong{color:var(--g)}
+
+/* etapas e busca */
+.barra{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.etapas{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
+.etapas button{height:46px;padding:0 20px 0 15px;border-radius:9px;background:var(--dk2);font-weight:700;color:var(--mute);transition:background .2s,color .2s}
+.etapas button:hover{color:#fff}
+.etapas button i{font-style:normal;font-weight:500;margin-left:7px;font-variant-numeric:tabular-nums}
+.etapas button[aria-pressed=true]{background:var(--g);color:var(--dk)}
+.campo{height:46px;border-radius:9px;border:2px solid var(--dk3);background:var(--dk2);padding:0 14px;outline:0;transition:border-color .2s}
+.campo:focus{border-color:var(--g)}.campo::placeholder{color:var(--mute)}
+#busca{width:290px}
+
+/* lista */
+.area{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start;padding-bottom:60px}
+.area.aberta{grid-template-columns:minmax(0,1fr) 440px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:.9rem;padding:10px 14px}
+td{padding:15px 14px;border-top:1px solid rgba(255,255,255,.12);overflow-wrap:break-word}
+td small{display:block;color:var(--mute);font-size:.92rem}
+td.n,td.q{white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:rgba(255,255,255,.05)}
+tbody tr[aria-current=true]{background:var(--dk2);box-shadow:inset 5px 0 var(--g)}
+.nome{font-weight:700;font-size:1.06rem;text-align:left}
+.et{display:inline-block;padding:5px 15px 5px 10px;border-radius:6px;font-weight:700;font-size:.9rem;white-space:nowrap;background:var(--dk3);color:#fff;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.et[data-e="Novo"]{background:var(--g);color:var(--dk)}
+.et[data-e="Em contato"]{background:#56632b}
+.et[data-e="Proposta enviada"]{background:var(--of);color:var(--dk)}
+.et[data-e="Fechado"]{background:var(--g);color:var(--dk)}.et[data-e="Fechado"]::before{content:"✓ "}
+.et[data-e="Sem interesse"]{background:var(--dk2);color:var(--mute)}
+.area.aberta .some{display:none}
+.vazio{padding:56px 14px;color:var(--mute);border-top:1px solid rgba(255,255,255,.12);font-size:1.1rem;max-width:34em}
+.vazio b{display:block;color:#fff;font-size:1.6rem;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
+.pag{display:flex;gap:12px;align-items:center;padding:20px 14px;color:var(--mute)}
+.lendo{opacity:.5;transition:opacity .2s .15s}
+
+/* ficha do contato */
+.ficha{position:sticky;top:20px;color:var(--dk);isolation:isolate;padding:30px 30px 34px}
+.ficha>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.rola{max-height:calc(100vh - 110px);overflow:auto;margin-right:-14px;padding-right:14px;scrollbar-color:#b6b6a8 transparent}
+[data-chat] .rola{max-height:none}
+.ficha :focus-visible{outline-color:var(--dk)}
+.fecha{font-weight:700;margin-bottom:18px;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+.ficha h2{font-weight:900;font-size:2rem;overflow-wrap:anywhere;text-wrap:balance}
+.ficha .rec{color:#55545c;margin:8px 0 18px}
+.ficha h3{font-weight:900;font-size:1.12rem;margin:26px 0 8px}
+.ficha .bt{background:#dddcd0}.ficha .bt:hover{background:#cfcec0}
+.ficha .bt.v{background:var(--dk);color:#fff;display:inline-flex;align-items:center;text-decoration:none}.ficha .bt.v:hover{background:var(--dk3)}
+dl{display:grid;grid-template-columns:118px 1fr;gap:7px 12px}
+dt{color:#55545c}dd{font-weight:700;overflow-wrap:anywhere;user-select:text}
+.ficha .campo{width:100%;background:#fff;border-color:#c9c8bb;color-scheme:light}.ficha .campo:focus{border-color:var(--dk)}
+.ficha .campo::placeholder{color:#6b6a72}
+textarea.campo{height:84px;padding:11px 14px;resize:vertical;display:block;margin-bottom:10px}
+.hist{list-style:none}.hist li{padding:10px 0;border-top:1px solid #d3d2c6;overflow-wrap:anywhere}.hist small{color:#55545c;display:block}
+.apaga{margin-top:24px;color:#55545c;text-decoration:underline;text-underline-offset:4px}
+.conf{margin-top:20px;padding:16px;background:#dddcd0;border-radius:10px}.conf p{margin-bottom:12px}
+
+/* entrada */
+.entra{min-height:100vh;display:grid;align-content:center;justify-content:center;padding:32px 20px}
+.entra form{width:min(420px,100vw - 40px);display:grid;gap:16px}
+.entra img{width:136px;margin-bottom:40px;display:block}
+.entra h1{font-size:3.2rem;margin-bottom:12px}.entra h1 b{color:var(--g)}
+.entra label{display:grid;gap:7px;font-weight:700}.entra .campo{height:54px}.entra .bt{height:58px;font-size:1.08rem;margin-top:6px}
+.aviso{color:var(--err);font-weight:700}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--g);color:var(--dk);font-weight:700;padding:14px 28px 14px 20px;border-radius:9px;transition:.3s var(--ease);z-index:9;max-width:90vw}
+#aviso.on{opacity:1;transform:translate(-50%,0)}#aviso.erro{background:var(--of)}
+
+/* telas estreitas e dentro do chat: a ficha ocupa o lugar da lista */
+@media(max-width:1020px){
+  .area.aberta{grid-template-columns:minmax(0,1fr)}.area.aberta .lista,.area.aberta~*{display:none}.ficha{position:relative;top:0}.rola{max-height:none}
+  .com-ficha .alto,.com-ficha .barra{display:none}.com-ficha .area{padding-top:26px}
+}
+@media(max-width:720px){
+  .w{width:calc(100% - 32px)}.topo{padding-top:18px}.topo img{width:86px}.topo #quem{display:none}
+  .alto{gap:24px;padding-bottom:16px}.acha{width:100%}.abas{gap:28px;padding:32px 0 0}.aba span{font-size:1.05rem}
+  .etapas{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;width:100vw;scrollbar-width:none}.etapas button{flex:none}
+  #busca{width:auto;flex:1;min-width:0}
+  thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:15px 8px;border-top:1px solid rgba(255,255,255,.12)}
+  td{border:0;padding:0}td.q{color:var(--mute);font-size:.92rem;text-align:right}td.x{display:none}
+  .ficha{padding:24px 20px 30px}dl{grid-template-columns:104px 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="entra" id="entra" hidden>
+  <form id="fentra">
+    <img src="/assets/logo.webp" alt="E-co Broker">
+    <h1>CRM da <b>E-co</b></h1>
+    <label>Seu nome<input class="campo" name="nome" autocomplete="name" maxlength="40" required></label>
+    <label>Senha da equipe<input class="campo" name="senha" type="password" autocomplete="current-password" required></label>
+    <p class="aviso" id="eerro" role="alert" hidden></p>
+    <button class="bt v corte">Entrar</button>
+  </form>
+</div>
+
+<div class="w" id="app" hidden>
+  <header class="topo"><img src="/assets/logo.webp" alt="E-co Broker"><span id="quem"></span><button class="sair" id="sair">Sair</button></header>
+  <div class="alto"><div class="abas" role="tablist">
+    <button class="aba" role="tab" data-t="cadastro"><strong>0</strong><span>Cadastros</span><small></small></button>
+    <button class="aba" role="tab" data-t="indicacao"><strong>0</strong><span>Indicações</span><small></small></button>
+  </div>
+  <div class="acha">
+    <input class="campo" id="busca" type="search" placeholder="Nome, telefone, CPF ou cidade" aria-label="Buscar contato" maxlength="80">
+    <button class="bt corte" id="planilha">Baixar planilha</button>
+  </div></div>
+  <div class="barra">
+    <div class="etapas" id="etapas" role="group" aria-label="Filtrar por etapa"></div>
+  </div>
+  <div class="area" id="area">
+    <div class="lista" id="lista"></div>
+    <aside class="ficha" id="ficha" aria-label="Contato" hidden></aside>
+  </div>
+</div>
+<div id="aviso" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),chat=document.documentElement.hasAttribute('data-chat');
+const ETAPAS=['Novo','Em contato','Proposta enviada','Fechado','Sem interesse'];
+const est={tipo:'cadastro',etapa:'',busca:'',pagina:1,resumo:null,lista:null,aberto:null};
+
+// Tudo que vem do site entra como texto, nunca como HTML.
+const el=(tag,props={},...filhos)=>{const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(props)){if(k==='class')e.className=v;else if(k.startsWith('on'))e[k]=v;else if(v!==undefined&&v!==false)e.setAttribute(k,v===true?'':v)}
+  e.append(...filhos.filter(f=>f!==null&&f!==undefined));return e};
+let ta;const avisar=(t,erro)=>{const a=$('#aviso');a.textContent=t;a.className='on'+(erro?' erro':'');clearTimeout(ta);ta=setTimeout(()=>a.className='',3200)};
+
+/* ---------- ligação: página própria (fetch) ou dentro do chat (MCP Apps) ---------- */
+const ponte={n:0,espera:new Map()};
+const manda=m=>parent.postMessage({jsonrpc:'2.0',...m},'*');
+const pede=(method,params)=>new Promise((ok,no)=>{const id=++ponte.n;ponte.espera.set(id,{ok,no});manda({id,method,params});
+  setTimeout(()=>{if(ponte.espera.delete(id))no(Error('O chat não respondeu. Tente de novo.'))},60000)});
+const FERRAMENTA={listar:'buscar_contatos',resumo:'ver_resumo',ver:'ver_contato',atualizar:'atualizar_contato'};
+async function api(acao,d={}){
+  if(chat){const a=Object.fromEntries(Object.entries(d).filter(([,v])=>v!==''&&v!==undefined));
+    const r=await pede('tools/call',{name:FERRAMENTA[acao],arguments:a});
+    if(r.isError)throw Error(r.content?.[0]?.text||'O CRM não respondeu.');
+    return r.structuredContent??JSON.parse(r.content[0].text)}
+  let r,j;try{r=await fetch('/api/crm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao,...d})});j=await r.json()}
+  catch(_){throw Error('Sem conexão com o CRM. Confira a internet.')}
+  if(r.status===401){entrada();throw Error('Entre para ver o CRM.')}
+  if(!r.ok)throw Error(j.erro);return j}
+const tenta=async f=>{try{return await f()}catch(e){avisar(e.message,true)}};
+
+/* ---------- lista ---------- */
+const filtros=()=>({tipo:est.tipo,etapa:est.etapa,busca:est.busca,pagina:est.pagina});
+let vez=0;
+async function carregar(){const n=++vez;$('#lista').classList.add('lendo');
+  await tenta(async()=>{const l=await api('listar',filtros());if(n===vez){est.lista=l;pintar()}});
+  if(n===vez)$('#lista').classList.remove('lendo')}
+const mudou=async()=>{const[r,l]=await Promise.all([api('resumo'),api('listar',filtros())]);est.resumo=r;est.lista=l;pintar()};
+
+function pintar(){
+  const r=est.resumo;
+  if(r){document.querySelectorAll('.aba').forEach(b=>{const x=r[b.dataset.t];b.setAttribute('aria-selected',b.dataset.t===est.tipo);
+      b.children[0].textContent=x.total.toLocaleString('pt-BR');b.children[2].textContent=x.hoje?`${x.hoje} hoje`:'nenhum hoje'.replace('nenhum',b.dataset.t==='cadastro'?'nenhum':'nenhuma')});
+    const x=r[est.tipo];
+    $('#etapas').replaceChildren(...[['','Todos',x.total],...ETAPAS.map(e=>[e,e,x.etapas[e]])].map(([v,t,n])=>
+      el('button',{class:'corte','aria-pressed':String(est.etapa===v),onclick:()=>{est.etapa=v;est.pagina=1;pintar();carregar()}},t,el('i',{},String(n)))))}
+  const l=est.lista;if(!l)return;const cad=l.tipo==='cadastro',area=$('#lista');
+  if(!l.contatos.length){const f=l.busca||l.etapa;
+    area.replaceChildren(el('div',{class:'vazio'},el('b',{},f?'Nada encontrado':cad?'Nenhum cadastro ainda':'Nenhuma indicação ainda'),
+      f?'Tente outro nome, telefone ou etapa.':'Assim que alguém enviar o formulário do site, aparece aqui.'));return}
+  const cab=cad?['Nome','WhatsApp','Cidade','Energia solar','Recebido em','Etapa']:['Indicado','WhatsApp','Cidade','Quem indicou','Recebido em','Etapa'];
+  const some=i=>i===3?'x some':'';
+  area.replaceChildren(el('table',{},el('thead',{},el('tr',{},...cab.map((c,i)=>el('th',{class:some(i),scope:'col'},c)))),
+    el('tbody',{},...l.contatos.map(c=>{const abre=()=>abrir(l.tipo,c.id);
+      return el('tr',{'data-id':c.id,'aria-current':String(est.aberto?.contato.id===c.id&&est.aberto.tipo===l.tipo),onclick:abre},
+        el('td',{},el('button',{class:'nome'},c.nome),el('small',{},cad?'CPF '+c.cpf:c.tipo_imovel)),
+        el('td',{class:'n x'},c.whatsapp),el('td',{class:'x'},cad?`${c.cidade}/${c.uf}`:c.cidade,cad?el('small',{},c.bairro):null),
+        el('td',{class:some(3)},cad?c.energia_solar:c.indicador_nome),
+        el('td',{class:'q'},c.recebido_em),el('td',{},el('span',{class:'et','data-e':c.etapa},c.etapa)))}))),
+    l.paginas>1?el('div',{class:'pag'},el('button',{class:'bt corte',disabled:l.pagina<=1,onclick:()=>{est.pagina--;carregar()}},'Anterior'),
+      `Página ${l.pagina} de ${l.paginas}`,el('button',{class:'bt corte',disabled:l.pagina>=l.paginas,onclick:()=>{est.pagina++;carregar()}},'Próxima')):'')}
+
+/* ---------- ficha, na forma da E-co: canto cortado a 45 graus com curva ---------- */
+const caminho=P=>{const n=P.length;return P.map((p,i)=>{const a=P[(i+n-1)%n],b=P[(i+1)%n],r=16,u=(q)=>{const x=q[0]-p[0],y=q[1]-p[1],l=Math.hypot(x,y)||1,m=Math.min(r,l/2);return[p[0]+x/l*m,p[1]+y/l*m]},A=u(a),B=u(b);
+  return`${i?'L':'M'}${A[0]} ${A[1]}Q${p[0]} ${p[1]} ${B[0]} ${B[1]}`}).join('')+'Z'};
+new ResizeObserver(()=>{const f=$('#ficha'),p=f.querySelector(':scope>svg path');if(!p)return;const w=f.offsetWidth,h=f.offsetHeight,c=46;
+  p.setAttribute('d',caminho([[0,0],[w*.56,0],[w*.56+c*.6,c*.6],[w,c*.6],[w,h-c],[w-c,h],[0,h]]))}).observe($('#ficha'));
+
+async function abrir(tipo,id){await tenta(async()=>{const r=await api('ver',{tipo,id});mostrar(r);pintar();
+  $('#ficha .fecha').focus({preventScroll:true});if(matchMedia('(max-width:1020px)').matches)$('#app').scrollIntoView()})}
+function fechar(){const id=est.aberto?.contato.id;est.aberto=null;$('#ficha').hidden=true;$('#area').classList.remove('aberta');$('#app').classList.remove('com-ficha');pintar();
+  document.querySelector(`tr[data-id="${id}"] .nome`)?.focus()}
+const linhas=(...p)=>el('dl',{},...p.filter(x=>x[1]).flatMap(([a,b])=>[el('dt',{},a),el('dd',{},b)]));
+
+function mostrar(r){est.aberto=r;const c=r.contato,cad=r.tipo==='cadastro',f=$('#ficha');
+  const salvar=(d,msg)=>tenta(async()=>{const n=await api('atualizar',{tipo:r.tipo,id:c.id,...d});mostrar(n);avisar(msg);await mudou()});
+  const sel=el('select',{class:'campo','aria-label':'Etapa',onchange:e=>salvar({etapa:e.target.value},'Etapa atualizada')},...ETAPAS.map(e=>el('option',{selected:e===c.etapa},e)));
+  const obs=el('textarea',{class:'campo',placeholder:'O que foi conversado?','aria-label':'Nova observação',maxlength:1000});
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('fill','#F4F4EE');svg.append(p);
+  const zap=n=>'https://wa.me/55'+n.replace(/\D/g,'');
+  const apaga=el('button',{class:'apaga',onclick:()=>{const caixa=el('div',{class:'conf'},el('p',{},`Apagar ${c.nome} do CRM? Os dados e o histórico somem de vez.`),
+      el('button',{class:'bt v corte',onclick:()=>tenta(async()=>{await api('apagar',{tipo:r.tipo,id:c.id});fechar();avisar('Contato apagado');await mudou()})},'Apagar de vez'),' ',
+      el('button',{class:'bt corte',onclick:()=>caixa.replaceWith(apaga)},'Manter'));apaga.replaceWith(caixa);caixa.querySelector('.bt:last-child').focus()}},'Apagar contato');
+  f.replaceChildren(svg,el('div',{class:'rola'},
+    el('button',{class:'fecha',onclick:fechar},'← Voltar para a lista'),
+    el('h2',{},c.nome),el('p',{class:'rec'},(cad?'Cadastro recebido em ':'Indicação recebida em ')+c.recebido_em),
+    chat?null:el('a',{class:'bt v corte',href:zap(c.whatsapp),target:'_blank',rel:'noopener'},'Chamar no WhatsApp'),
+    el('h3',{},'Etapa'),sel,
+    ...(cad?[el('h3',{},'Dados pessoais'),linhas(['WhatsApp',c.whatsapp],['E-mail',c.email],['CPF',c.cpf],['Nascimento',c.nascimento]),
+      el('h3',{},'Endereço'),linhas(['Rua',`${c.rua}, ${c.numero}`],['Complemento',c.complemento],['Bairro',c.bairro],['Cidade',`${c.cidade}/${c.uf}`],['CEP',c.cep]),
+      el('h3',{},'Energia solar'),linhas(['Situação',c.energia_solar])]
+    :[el('h3',{},'Cliente indicado'),linhas(['WhatsApp',c.whatsapp],['Cidade',c.cidade],['Imóvel',c.tipo_imovel]),
+      el('h3',{},'Quem indicou'),linhas(['Nome',c.indicador_nome],['WhatsApp',c.indicador_whatsapp],['CPF',c.indicador_cpf])]),
+    el('h3',{},'Observações e histórico'),obs,
+    el('button',{class:'bt corte',onclick:()=>obs.value.trim()?salvar({observacao:obs.value},'Observação guardada'):obs.focus()},'Guardar observação'),
+    el('ul',{class:'hist',style:'margin-top:16px'},...c.historico.map(h=>el('li',{},h.texto,el('small',{},`${h.quem} · ${h.quando}`)))),
+    el('p',{class:'rec',style:'margin:14px 0 0'},'Autorizou o uso dos dados em '+c.autorizou_em),
+    chat?null:apaga));
+  f.hidden=false;$('#area').classList.add('aberta');$('#app').classList.add('com-ficha')}
+
+/* ---------- comandos ---------- */
+document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{if(est.tipo===b.dataset.t)return;est.tipo=b.dataset.t;est.etapa='';est.pagina=1;if(est.aberto)fechar();pintar();carregar()});
+let tb;$('#busca').oninput=e=>{clearTimeout(tb);tb=setTimeout(()=>{est.busca=e.target.value.trim();est.pagina=1;carregar()},300)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&est.aberto)fechar()});
+$('#planilha').onclick=()=>tenta(async()=>{const{csv}=await api('planilha',{tipo:est.tipo});
+  const a=el('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:`eco-${est.tipo==='cadastro'?'cadastros':'indicacoes'}-${new Date().toLocaleDateString('sv')}.csv`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+$('#sair').onclick=async()=>{await fetch('/api/sair',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});location.reload()};
+
+/* ---------- início ---------- */
+function entrada(){$('#app').hidden=true;$('#entra').hidden=false;$('#fentra').elements.nome.focus()}
+function comecar(d){est.resumo=d.resumo;est.lista=d.lista;est.tipo=d.lista.tipo;est.etapa=d.lista.etapa;est.busca=d.lista.busca;est.pagina=d.lista.pagina;$('#busca').value=est.busca;
+  if(d.nome)$('#quem').textContent=d.nome;$('#entra').hidden=true;$('#app').hidden=false;pintar()}
+$('#fentra').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),er=$('#eerro');er.hidden=true;b.disabled=true;
+  try{const r=await fetch('/api/entrar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:f.elements.nome.value,senha:f.elements.senha.value})}),j=await r.json();
+    if(!r.ok)throw Error(j.erro);f.elements.senha.value='';comecar(await api('abrir'))}
+  catch(x){er.textContent=x instanceof TypeError||x instanceof SyntaxError?'Sem conexão com o CRM. Tente de novo.':x.message;er.hidden=false}
+  b.disabled=false};
+
+const tamanho=()=>manda({method:'ui/notifications/size-changed',params:{width:document.documentElement.scrollWidth,height:Math.ceil(document.body.getBoundingClientRect().height)}});
+if(chat){
+  $('#sair').hidden=$('#planilha').hidden=true;
+  addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data;if(m?.jsonrpc!=='2.0')return;
+    if(m.id!==undefined&&!m.method){const q=ponte.espera.get(m.id);if(q){ponte.espera.delete(m.id);m.error?q.no(Error(m.error.message)):q.ok(m.result)}return}
+    if(m.method==='ui/notifications/tool-result'){const r=m.params,d=r.structuredContent??(()=>{try{return JSON.parse(r.content[0].text)}catch(_){}})();if(d?.resumo&&d?.lista){comecar(d);tamanho()}else avisar('O CRM não respondeu. Tente de novo.',true)}
+    else if(m.id!==undefined)manda({id:m.id,result:{}})});
+  pede('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'CRM E-co Broker',version:'1.0.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']}}).then(()=>{
+    manda({method:'ui/notifications/initialized',params:{}});
+    new ResizeObserver(tamanho).observe(document.body)}).catch(()=>{});
+}else api('abrir').then(comecar).catch(e=>{if($('#entra').hidden){entrada();$('#eerro').textContent=e.message;$('#eerro').hidden=false}});
+})();
+</script>
+</body>
+</html>

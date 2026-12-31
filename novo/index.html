@@ -253,6 +253,8 @@ legend{font-weight:700;color:var(--g);font-size:1.08rem;margin:18px 0 12px}
 .formerr{display:none;margin-top:16px;color:var(--err);font-weight:700}.formerr.on{display:block;animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .card .btn{background:var(--g);color:var(--dk)}.card .btn::before{background:#fff}
+.mel{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.submit[disabled]{opacity:.65;cursor:wait}
 .submit{width:100%;margin-top:24px;padding:23px 40px 23px 24px;font-size:1.15rem}
 .fine{font-family:Poppins;font-size:.8rem;color:var(--mute);margin-top:16px}
 .done{display:none;padding:24px 0}.done.on{display:block;animation:paneIn .7s var(--ease)}
@@ -578,19 +580,19 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
   </div>
   <div class="duo">
     <article class="pr a">
-      <span class="data">Prêmio do cadastro · 30 de janeiro</span>
+      <span class="data">Prêmio do cadastro · 20 de fevereiro</span>
       <div class="fx vid rv" data-f="placa"><div class="corte"><video muted loop playsinline preload="none" poster="/assets/video/ar.jpg" aria-label="Vídeo do ar-condicionado LG Dual Inverter"><source src="/assets/video/ar.mp4" type="video/mp4"></video></div></div>
       <h3>Ar-condicionado LG Dual Inverter</h3>
       <p class="how">Todo mundo que se cadastrar aqui no site já está concorrendo.</p>
-      <ul><li>Cadastro rápido, em cerca de 1 minuto</li><li>Não precisa comprar nada</li><li>Sorteio no dia 30 de janeiro de 2027</li></ul>
+      <ul><li>Cadastro rápido, em cerca de 1 minuto</li><li>Não precisa comprar nada</li><li>Sorteio no dia 20 de fevereiro de 2027</li></ul>
       <a href="#cadastro" class="btn">Fazer meu cadastro →</a>
     </article>
     <article class="pr b" data-b="-.5">
-      <span class="data">Prêmio da indicação · 30 de janeiro</span>
+      <span class="data">Prêmio da indicação · 20 de fevereiro</span>
       <div class="fx vid rv" style="--d:.12s" data-f="ficha"><div class="corte"><video muted loop playsinline preload="none" poster="/assets/video/moto.jpg" aria-label="Vídeo da motinha elétrica"><source src="/assets/video/moto.mp4" type="video/mp4"></video></div></div>
       <h3>Motinha elétrica</h3>
       <p class="how">Indique um cliente para a E-co e concorra.</p>
-      <ul><li>Indique um amigo, parente ou empresa que quer energia solar</li><li>Cada cliente indicado é uma chance de ganhar</li><li>Sorteio no dia 30 de janeiro de 2027</li></ul>
+      <ul><li>Indique um amigo, parente ou empresa que quer energia solar</li><li>Cada cliente indicado é uma chance de ganhar</li><li>Sorteio no dia 20 de fevereiro de 2027</li></ul>
       <a href="#indique" class="btn">Indicar um cliente →</a>
     </article>
   </div>
@@ -611,11 +613,11 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
   <div class="wrap">
     <div class="side">
       <h2 class="split">Cadastrou, <b>concorreu</b> ao ar-condicionado.</h2>
-      <p class="sub split">Preencha seus dados e envie pelo WhatsApp da E-co. Seu cadastro é confirmado na conversa.</p>
+      <p class="sub split">Preencha seus dados e envie. Seu cadastro é confirmado aqui mesmo, na hora.</p>
       <ul>
         <li class="rv"><b>✓</b>É de graça e não precisa comprar nada</li>
         <li class="rv" style="--d:.06s"><b>✓</b>Leva cerca de 1 minuto</li>
-        <li class="rv" style="--d:.12s"><b>✓</b>Você já concorre no sorteio de 30/01/2027</li>
+        <li class="rv" style="--d:.12s"><b>✓</b>Você já concorre no sorteio de 20/02/2027</li>
         <li class="rv" style="--d:.18s"><b>✓</b>A E-co tem mais de 500 instalações no Brasil e sede nova em Carinhanha</li>
       </ul>
       <span id="indique"></span>
@@ -632,8 +634,9 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
       <!-- Cadastro -->
       <div class="fpane on" id="p-cad">
         <form id="fcad" novalidate>
+          <input class="mel" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
           <h3>Meu cadastro</h3>
-          <p class="hint">Concorra ao ar-condicionado LG · sorteio em 30/01/2027.</p>
+          <p class="hint">Concorra ao ar-condicionado LG · sorteio em 20/02/2027.</p>
           <fieldset><legend>Dados pessoais</legend>
           <div class="grid">
             <div class="f c6"><input id="c-nome" name="nome" autocomplete="name" placeholder=" " required><label for="c-nome">Nome completo</label><p class="msg">Digite seu nome e sobrenome.</p></div>
@@ -657,14 +660,14 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
             <div class="f c6"><select id="c-solar" name="solar" required><option value="" selected disabled hidden></option><option>Já tenho energia solar</option><option>Ainda não, mas pretendo ter</option><option>Não tenho interesse</option></select><label for="c-solar">Você já tem energia solar em casa?</label><p class="msg">Escolha uma opção.</p></div>
           </div></fieldset>
           <label class="check" id="c-lgpd-w"><input type="checkbox" id="c-lgpd"><span>Li e concordo em compartilhar meus dados com a E-co Broker para participar do sorteio e receber contato, conforme a LGPD.</span></label>
-          <p class="formerr" id="c-err">Confira os campos destacados.</p>
-          <button class="btn submit" type="submit">Enviar cadastro no WhatsApp →</button>
+          <p class="formerr" id="c-err" role="alert">Confira os campos destacados.</p>
+          <button class="btn submit" type="submit">Enviar meu cadastro →</button>
           <p class="fine">Sem necessidade de compra. Imagens meramente ilustrativas.</p>
         </form>
         <div class="done" id="c-done">
           <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></div>
-          <h3>Quase lá!</h3>
-          <p>Abrimos o WhatsApp da E-co com seus dados. É só tocar em <b>enviar</b> na conversa para confirmar o cadastro.</p>
+          <h3 tabindex="-1">Cadastro recebido!</h3>
+          <p>Você já concorre ao ar-condicionado no sorteio de 20/02/2027. Se precisar, a E-co chama você no WhatsApp que informou.</p>
           <button class="btn alt" type="button" data-goto="ind">Agora indique um cliente →</button>
         </div>
       </div>
@@ -672,8 +675,9 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
       <!-- Indicação -->
       <div class="fpane" id="p-ind">
         <form id="find" novalidate>
+          <input class="mel" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
           <h3>Indicar um cliente</h3>
-          <p class="hint">Indique alguém para a E-co e concorra à motinha elétrica · sorteio em 30/01/2027.</p>
+          <p class="hint">Indique alguém para a E-co e concorra à motinha elétrica · sorteio em 20/02/2027.</p>
           <fieldset><legend>Seus dados</legend>
           <div class="grid">
             <div class="f c6"><input id="i-nome" placeholder=" " autocomplete="name" required><label for="i-nome">Seu nome completo</label><p class="msg">Digite seu nome e sobrenome.</p></div>
@@ -688,14 +692,14 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
             <div class="f c6"><select id="i-tipo" required><option value="" selected disabled hidden></option><option>Residência</option><option>Comércio</option><option>Propriedade rural</option><option>Indústria / empresa</option></select><label for="i-tipo">Energia solar para…</label><p class="msg">Escolha uma opção.</p></div>
           </div></fieldset>
           <label class="check" id="i-lgpd-w"><input type="checkbox" id="i-lgpd"><span>Confirmo que o indicado autorizou o contato da E-co Broker e concordo com o uso dos dados para a campanha, conforme a LGPD.</span></label>
-          <p class="formerr" id="i-err">Confira os campos destacados.</p>
-          <button class="btn submit" type="submit">Enviar indicação no WhatsApp →</button>
+          <p class="formerr" id="i-err" role="alert">Confira os campos destacados.</p>
+          <button class="btn submit" type="submit">Enviar indicação →</button>
           <p class="fine">Quanto mais clientes indicar, mais chances. Regulamento completo com a equipe E-co.</p>
         </form>
         <div class="done" id="i-done">
           <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></div>
-          <h3>Indicação pronta!</h3>
-          <p>Toque em <b>enviar</b> na conversa do WhatsApp para registrar. Quer aumentar suas chances? Indique mais alguém.</p>
+          <h3 tabindex="-1">Indicação recebida!</h3>
+          <p>Você já concorre à motinha elétrica no sorteio de 20/02/2027. Quer aumentar suas chances? Indique mais alguém.</p>
           <button class="btn alt" type="button" id="i-more">Indicar outra pessoa</button>
         </div>
       </div>
@@ -716,7 +720,7 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
     <div class="fx clock rv" data-f="ficha">
       <h3>Falta pouco para a <b>inauguração</b></h3>
       <div class="cd"><div><b id="d">--</b><small>dias</small></div><div><b id="h">--</b><small>horas</small></div><div><b id="mi">--</b><small>min</small></div><div><b id="s">--</b><small>seg</small></div></div>
-      <p class="mini"><b>Sorteios no dia 30/01/2027.</b> Ar-condicionado para quem se cadastrou e motinha elétrica para quem indicou um cliente.</p>
+      <p class="mini"><b>Sorteios no dia 20/02/2027.</b> Ar-condicionado para quem se cadastrou e motinha elétrica para quem indicou um cliente.</p>
     </div>
   </div>
 </section>
@@ -751,7 +755,7 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
   <div class="wrap"><div class="txt">
     <img class="flogo rv" src="/novo/assets/logo-escuro.webp" alt="E-co Broker" loading="lazy">
     <h2 class="split">Faça seu cadastro, indique um cliente e <b>venha conhecer a sede.</b></h2>
-    <p class="sub split">Cadastro no site concorre ao ar-condicionado. Indicação de cliente concorre à motinha elétrica. Os dois sorteios são no dia 30/01/2027. A sede nova abre ao público no dia 19/01/2027.</p>
+    <p class="sub split">Cadastro no site concorre ao ar-condicionado. Indicação de cliente concorre à motinha elétrica. Os dois sorteios são no dia 20/02/2027. A sede nova abre ao público no dia 19/01/2027.</p>
     <div class="ctas rv"><a class="btn" href="#cadastro">Fazer meu cadastro →</a><a class="btn insta" href="https://www.instagram.com/e.cobroker/" target="_blank" rel="noopener">Seguir @e.cobroker</a></div>
   </div></div>
 </section>
@@ -764,8 +768,8 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
       <details open><summary>Preciso comprar alguma coisa?</summary><p>Não. O cadastro é de graça e não precisa ser cliente da E-co.</p></details>
       <details><summary>Quem pode participar?</summary><p>Todo mundo de Carinhanha e região.</p></details>
       <details><summary>Posso concorrer aos dois prêmios?</summary><p>Pode. Com o seu cadastro você concorre ao ar-condicionado. Indicando um cliente para a E-co, você concorre à motinha elétrica.</p></details>
-      <details><summary>Para onde vão os meus dados?</summary><p>Eles vão direto para o WhatsApp da E-co Broker, por uma mensagem que você mesmo envia. São usados para a campanha, conforme a LGPD.</p></details>
-      <details><summary>Quando é o sorteio?</summary><p>No dia 30 de janeiro de 2027. Siga o @e.cobroker no Instagram para acompanhar o resultado.</p></details>
+      <details><summary>Para onde vão os meus dados?</summary><p>Eles ficam guardados no sistema da E-co Broker, com acesso só da equipe. São usados para o sorteio e para o contato da E-co com você, conforme a LGPD.</p></details>
+      <details><summary>Quando é o sorteio?</summary><p>No dia 20 de fevereiro de 2027. Siga o @e.cobroker no Instagram para acompanhar o resultado.</p></details>
     </div>
       <a class="btn rv" href="#cadastro">Fazer meu cadastro →</a>
     </div>
@@ -816,12 +820,11 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const WA='5511936241942';
 const reduce=false;
 
 if(reduce)document.documentElement.classList.add('calmo');
 /* ---------- conteúdo dinâmico ---------- */
-const items=["AR-CONDICIONADO NO CADASTRO","MOTINHA ELÉTRICA PRA QUEM INDICA","SORTEIOS 30/01/2027","INAUGURAÇÃO 18/01/2027 ÀS 19H","SEDE ABERTA AO PÚBLICO 19/01/2027","PARA TODOS","NOVA SEDE EM CARINHANHA"];
+const items=["AR-CONDICIONADO NO CADASTRO","MOTINHA ELÉTRICA PRA QUEM INDICA","SORTEIOS 20/02/2027","INAUGURAÇÃO 18/01/2027 ÀS 19H","SEDE ABERTA AO PÚBLICO 19/01/2027","PARA TODOS","NOVA SEDE EM CARINHANHA"];
 const one=items.map(t=>`<span>${t}</span><span class="star">★</span>`).join('');
 $('#mq').innerHTML=one+one;
 // faixa verde: velocidade fixa e confortável de ler (px por segundo), em qualquer tela
@@ -1007,8 +1010,8 @@ $$('.player').forEach(p=>{const v=p.querySelector('video'),b=p.querySelector('.p
   const t=v.addTextTrack('captions','Português','pt-BR');fs.forEach(c=>t.addCue(new VTTCue(+c.dataset.a,+c.dataset.b,c.querySelector('b').textContent)));t.mode='hidden';
   v.addEventListener('webkitbeginfullscreen',()=>t.mode='showing');v.addEventListener('webkitendfullscreen',()=>t.mode='hidden')}
 /* ---------- botão de cadastro que acompanha a rolagem ---------- */
-{const f=$('#fixo'),d=Math.ceil((new Date('2027-01-30T00:00:00-03:00')-Date.now())/864e5);
-  f.querySelector('span').innerHTML=d>1?`Sorteio em <b>${d} dias</b>`:d===1?'O sorteio é <b>amanhã</b>':'Sorteio em 30/01/2027';
+{const f=$('#fixo'),d=Math.ceil((new Date('2027-02-20T00:00:00-03:00')-Date.now())/864e5);
+  f.querySelector('span').innerHTML=d>1?`Sorteio em <b>${d} dias</b>`:d===1?'O sorteio é <b>amanhã</b>':'Sorteio em 20/02/2027';
   const fora=['#inicio','#cadastro','.final','#duvidas','#contato'].map(x=>$(x));
   const vids=$$('.player video');
   const ve=()=>f.classList.toggle('on',d>0&&!vids.some(v=>!v.paused)&&!fora.some(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight*.8&&r.bottom>innerHeight*.2}));
@@ -1076,41 +1079,33 @@ $('#c-cep').addEventListener('input',async e=>{const c=dig(e.target.value);if(c.
     set('c-rua',j.logradouro);set('c-bairro',j.bairro);set('c-cidade',j.localidade);set('c-uf',j.uf);
     if(j.logradouro)$('#c-num').focus()}catch(_){}});
 
-/* ---------- envio via WhatsApp ---------- */
-const submit=(form,prefix,ids,lgpd,build,doneId)=>{
-  $(form).addEventListener('submit',e=>{e.preventDefault();
+/* ---------- envio para o CRM da E-co ---------- */
+const submit=(form,prefix,ids,lgpd,dados,doneId)=>{
+  const F=$(form),bt=F.querySelector('.submit'),rotulo=bt.textContent,err=$('#'+prefix+'-err');
+  const falha=t=>{err.textContent=t;err.classList.remove('on');void err.offsetWidth;err.classList.add('on')};
+  F.addEventListener('submit',async e=>{e.preventDefault();if(bt.disabled)return;
     const okAll=ids.map(check).every(Boolean),okL=$(lgpd).checked;
     $(lgpd+'-w').classList.toggle('bad',!okL);
-    const err=$('#'+prefix+'-err');
-    if(!okAll||!okL){err.textContent=!okAll?'Confira os campos destacados.':'Marque a autorização de uso dos dados para continuar.';
-      err.classList.remove('on');void err.offsetWidth;err.classList.add('on');
-      const first=$(form).querySelector('.f.bad input,.f.bad select');if(first)first.focus();return}
-    err.classList.remove('on');
-    const url=`https://wa.me/${WA}?text=${encodeURIComponent(build())}`;
-    window.open(url,'_blank','noopener');
-    $(form).style.display='none';$(doneId).classList.add('on');
+    if(!okAll||!okL){falha(!okAll?'Confira os campos destacados.':'Marque a autorização de uso dos dados para continuar.');
+      const first=F.querySelector('.f.bad input,.f.bad select');if(first)first.focus();return}
+    err.classList.remove('on');bt.disabled=true;bt.textContent='Enviando…';
+    let erro='Não conseguimos enviar agora. Seus dados continuam aqui: confira a internet e toque em enviar de novo.';
+    try{
+      const r=await fetch('/api/enviar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...dados(),lgpd:true,site:F.elements.site.value}),signal:AbortSignal.timeout(20000)});
+      const j=await r.json();
+      if(r.ok&&j.ok)erro='';else if(r.status===400||r.status===429)erro=j.erro;
+    }catch(_){}
+    bt.disabled=false;bt.textContent=rotulo;
+    if(erro)return falha(erro);
+    F.style.display='none';$(doneId).classList.add('on');$(doneId+' h3').focus({preventScroll:true});
+    $(doneId).closest('.card').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   })};
 const v=id=>$('#'+id).value.trim();
-submit('#fcad','c',Object.keys(rules).filter(k=>k.startsWith('c-')),'#c-lgpd',()=>
-`*Cadastro – Sorteio Ar-condicionado E-co Carinhanha*
-Nome: ${v('c-nome')}
-CPF: ${v('c-cpf')}
-Nascimento: ${v('c-nasc')}
-E-mail: ${v('c-email')}
-WhatsApp: ${v('c-tel')}
-Endereço: ${v('c-rua')}, ${v('c-num')}${v('c-comp')?' – '+v('c-comp'):''} – ${v('c-bairro')}, ${v('c-cidade')}/${v('c-uf')} – CEP ${v('c-cep')}
-Energia solar: ${v('c-solar')}
-Autorizo o uso dos meus dados para o sorteio (LGPD).`,'#c-done');
-submit('#find','i',Object.keys(rules).filter(k=>k.startsWith('i-')),'#i-lgpd',()=>
-`*Indicação de cliente – Sorteio Motinha Elétrica E-co*
-Quem indica: ${v('i-nome')}
-CPF: ${v('i-cpf')}
-WhatsApp: ${v('i-tel')}
-
-Cliente indicado: ${v('i-inome')}
-WhatsApp: ${v('i-itel')}
-Cidade: ${v('i-icid')}
-Energia solar para: ${v('i-tipo')}`,'#i-done');
+submit('#fcad','c',Object.keys(rules).filter(k=>k.startsWith('c-')),'#c-lgpd',()=>({tipo:'cadastro',
+  nome:v('c-nome'),cpf:v('c-cpf'),nascimento:v('c-nasc'),email:v('c-email'),whatsapp:v('c-tel'),cep:v('c-cep'),rua:v('c-rua'),numero:v('c-num'),
+  complemento:v('c-comp'),bairro:v('c-bairro'),cidade:v('c-cidade'),uf:v('c-uf'),energia_solar:v('c-solar')}),'#c-done');
+submit('#find','i',Object.keys(rules).filter(k=>k.startsWith('i-')),'#i-lgpd',()=>({tipo:'indicacao',
+  indicador_nome:v('i-nome'),indicador_cpf:v('i-cpf'),indicador_whatsapp:v('i-tel'),nome:v('i-inome'),whatsapp:v('i-itel'),cidade:v('i-icid'),tipo_imovel:v('i-tipo')}),'#i-done');
 $('#i-more').onclick=()=>{['i-inome','i-itel'].forEach(id=>{$('#'+id).value='';$('#'+id).closest('.f').classList.remove('ok')});
   $('#i-tipo').selectedIndex=0;$('#i-tipo').classList.remove('has');$('#i-done').classList.remove('on');$('#find').style.display='';$('#i-inome').focus()};
 

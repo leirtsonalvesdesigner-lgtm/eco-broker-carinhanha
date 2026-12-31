@@ -1,0 +1,13 @@
+{
+  "name": "eco-broker-carinhanha",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "local": "node servidor-local.mjs", "teste": "node --test testes/crm.test.mjs" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": { "@electric-sql/pglite": "^0.6.4" }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "gru1"
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{crm/index.html,assets/logo.webp,novo/assets/gilroy-*.woff2}",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:rota",
+      "destination": "/api/index?__rota=/api/:rota"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/index?__rota=/mcp"
+    },
+    {
+      "source": "/oauth/:rota",
+      "destination": "/api/index?__rota=/oauth/:rota"
+    },
+    {
+      "source": "/.well-known/oauth-protected-resource/mcp",
+      "destination": "/api/index?__rota=/.well-known/oauth-protected-resource"
+    },
+    {
+      "source": "/.well-known/:doc(oauth-protected-resource|oauth-authorization-server)",
+      "destination": "/api/index?__rota=/.well-known/:doc"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/crm",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}
