@@ -53,5 +53,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/novo",
+      "permanent": false
+    }
   ]
 }
