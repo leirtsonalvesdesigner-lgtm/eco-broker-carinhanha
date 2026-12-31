@@ -8,6 +8,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1C1C24">
 <link rel="icon" href="/assets/logo.webp">
+<link rel="preload" as="image" href="/novo/assets/plugue.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/novo/assets/gilroy-Heavy.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/novo/assets/gilroy-Light.woff2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
@@ -406,6 +409,34 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
 .fx.vid{width:min(100%,500px);aspect-ratio:1/1;margin:34px 0 58px}
 .fx.vid video{width:100%;height:100%;object-fit:cover}
 .lm .pr.b .fx{--ol:var(--g)}
+/* textos: entrada e saída */
+.wv .wd{opacity:0;transform:translateY(1em) rotate(5deg);transform-origin:0 100%;transition:opacity .55s ease-out,transform .95s var(--ease);transition-delay:calc(var(--i)*.02s)}
+.wv.in .wd{opacity:1;transform:none}
+.wv.up-out .wd{opacity:0;transform:translateY(-.9em) rotate(-4deg);transition-duration:.4s,.6s;transition-delay:calc(var(--i)*.008s)}
+.wv.lts .wd{opacity:1;transform:none;white-space:nowrap;transition:none}
+.lt{display:inline-block;opacity:0;transform:translateY(.85em) rotate(14deg);transform-origin:0 100%;transition:opacity .45s ease-out,transform 1s var(--ease);transition-delay:calc(var(--i)*.024s)}
+.lts.in .lt{opacity:1;transform:none}
+.lts.up-out .lt{opacity:0;transform:translateY(-.8em) rotate(-10deg);transition-duration:.4s,.65s;transition-delay:calc(var(--i)*.012s)}
+.fly .cap .wd{transition-delay:calc(var(--i)*.06s)}
+.fly .cap.on .wd{opacity:1;transform:none}
+.fly .cap.gone .wd{opacity:0;transform:translateY(-.9em) rotate(-4deg);transition-delay:calc(var(--i)*.02s)}
+/* brilho que roda em volta do vídeo de Carinhanha */
+.tela>.fsvg .ol{display:none}
+.fsvg .fio{fill:none;stroke:rgba(184,212,64,.28);stroke-width:5}
+.fsvg .luz{fill:none;stroke:var(--g);stroke-linecap:round;stroke-dasharray:.24 .26;animation:corre 6s linear infinite}
+.fsvg .z1{stroke-width:58;opacity:.05}
+.fsvg .z2{stroke-width:40;opacity:.09}
+.fsvg .z3{stroke-width:25;opacity:.16}
+.fsvg .z4{stroke-width:13;opacity:.42}
+.fsvg .z5{stroke-width:7;stroke:#ecff9a}
+.wd{display:inline-block}
+.pr .data{display:block}
+.pr .data::before{display:inline-block;margin-right:12px}
+@media(max-width:600px){
+ .hero .ctas{display:grid;grid-template-columns:1.22fr 1fr;gap:8px;width:100%}
+ .hero .ctas .btn{padding:17px 8px;font-size:clamp(.78rem,3.75vw,.95rem);gap:.4em;white-space:nowrap}
+}
+#plug{height:auto}
 
 </style>
 </head>
@@ -435,11 +466,11 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
  <div class="hero-in" id="heroIn">
   <svg id="janL" aria-hidden="true"><path pathLength="1"/></svg>
   <div id="jan" aria-hidden="true"><video id="heroV" muted playsinline preload="auto" poster="/assets/video/hero.jpg" data-src="/assets/video/hero-hd.mp4" data-leve="/assets/video/hero.mp4"></video></div>
-  <img class="obj" id="plug" src="/novo/assets/plugue.webp" alt="">
+  <img class="obj" id="plug" src="/novo/assets/plugue.webp" alt="" width="814" height="663" fetchpriority="high">
   <div class="txt" id="heroTxt">
     <span class="tag rv">Sorteio de inauguração · Carinhanha – BA</span>
-    <h1 class="rv" style="--d:.08s">A energia do sol chegou em <b>Carinhanha.</b></h1>
-    <p class="lead rv" style="--d:.2s">A <b>E-co Broker</b> está chegando e o presente é pra cidade inteira. <b>Cadastre-se</b> e concorra a um ar-condicionado. <b>Indique um cliente</b> e concorra a uma motinha elétrica.</p>
+    <h1>A energia do sol chegou em <b>Carinhanha.</b></h1>
+    <p class="lead">A <b>E-co Broker</b> está chegando e o presente é pra cidade inteira. <b>Cadastre-se</b> e concorra a um ar-condicionado. <b>Indique um cliente</b> e concorra a uma motinha elétrica.</p>
     <div class="ctas rv" style="--d:.3s">
       <a href="#cadastro" class="btn">Fazer meu cadastro →</a>
       <a href="#indique" class="btn alt">Indicar um cliente</a>
@@ -786,7 +817,7 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const WA='5511936241942';
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!/motion/.test(location.search);
+const reduce=false;
 
 if(reduce)document.documentElement.classList.add('calmo');
 /* ---------- conteúdo dinâmico ---------- */
@@ -809,12 +840,20 @@ $('#svc').innerHTML=svc.map(([k,t,d],i)=>`<div class="it rv" style="--d:${(i%3)*
 $('#ufs').innerHTML=["BA","CE","DF","ES","MA","MG","MS","PR","RJ","RS","SC","SP"].map(u=>`<span class="${u==='BA'?'ba':''}">${u}</span>`).join('');
 
 /* ---------- divide textos em palavras ---------- */
-$$('.split').forEach(root=>{let i=0;const walk=n=>[...n.childNodes].forEach(c=>{
+$$('#heroTxt h1,#heroTxt .lead,.fly small,.fly b,.nums span,.legenda small,.legenda h3,.legenda p,.pr .data,.pr h3,.pr .how,.pr li,.trio h3,.trio p,.svc h3,.svc p,.h3x,.reach p,.chips span,.clock h3,.clock .mini,.oficial p').forEach(e=>e.classList.add('split'));$$('.split').forEach(root=>{let i=0;const walk=n=>[...n.childNodes].forEach(c=>{
   if(c.nodeType===3){if(!c.textContent.trim())return;const f=document.createDocumentFragment();
     c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
-      const w=document.createElement('span');w.className='wd';w.style.setProperty('--i',i++);w.textContent=p;f.appendChild(w)});c.replaceWith(f)}
+      const w=document.createElement('w-d');w.className='wd';w.style.setProperty('--i',i++);w.textContent=p;f.appendChild(w)});c.replaceWith(f)}
   else if(c.nodeType===1&&c.tagName!=='BR')walk(c)});walk(root);root.classList.add('wv')});
 
+/* ---------- títulos: letra por letra; frases: palavra por palavra ---------- */
+$$('h1.wv,h2.wv,.h3x.wv').forEach(h=>{h.setAttribute('aria-label',h.textContent.trim());let i=0;h.classList.add('lts');
+  h.querySelectorAll('.wd').forEach(w=>{const s=w.textContent;w.textContent='';for(const c of s){const l=document.createElement('l-t');l.className='lt';l.setAttribute('aria-hidden','true');l.style.setProperty('--i',i++);l.textContent=c;w.appendChild(l)}})});
+$$('.h3x').forEach(h=>h.classList.remove('rv'));
+// entra quando chega na tela e sai enquanto ainda dá para ver, para cima ou para baixo
+{const ot=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;
+    if(e.isIntersecting){c.add('in');c.remove('up-out')}else{c.remove('in');c.toggle('up-out',e.boundingClientRect.top<innerHeight*.4)}}),{threshold:.3,rootMargin:'-11% 0px -9% 0px'});
+  $$('.wv').forEach(x=>{if(!x.closest('.hero'))ot.observe(x)})}
 /* ---------- formas da E-co: cortes de 45 graus com canto curvo ---------- */
 const caminho=(P,dx=0,dy=0)=>{const n=P.length,k=v=>v.toFixed(1);let d='';
   P.forEach((p,i)=>{const a=P[(i+n-1)%n],b=P[(i+1)%n],x=p[0]+dx,y=p[1]+dy;let ux=a[0]-p[0],uy=a[1]-p[1],vx=b[0]-p[0],vy=b[1]-p[1];
@@ -834,9 +873,9 @@ const FORMAS={
   tomada:(w,h,c,r)=>{const m=w*.72,l=Math.min(62,w*.15),q=44;return[[0,0,r],[m-l-q,0,18],[m-l,q,18],[m+l,q,18],[Math.min(w-20,m+l+q),0,18],[w,0,18],[w,h-c*1.2,r],[w-c*1.2,h,r],[0,h,r]]}
 };
 const NS='http://www.w3.org/2000/svg',mede=(el,f)=>{new ResizeObserver(()=>{const w=el.offsetWidth,h=el.offsetHeight;if(w&&h)f(w,h)}).observe(el)};
-$$('.fx').forEach(el=>{const s=document.createElementNS(NS,'svg');s.setAttribute('class','fsvg');s.setAttribute('aria-hidden','true');s.innerHTML='<path class="ol" pathLength="1"/><path class="bg"/>';el.prepend(s);
+$$('.fx').forEach(el=>{const s=document.createElementNS(NS,'svg');s.setAttribute('class','fsvg');s.setAttribute('aria-hidden','true');const luz=el.classList.contains('tela');s.innerHTML='<path class="ol" pathLength="1"/><path class="bg"/>'+(luz?'<path class="fio"/>'+[1,2,3,4,5].map(n=>`<path class="luz z${n}" pathLength="1"/>`).join(''):'');el.prepend(s);
   const [ol,bg]=s.children,cr=el.querySelector('.corte');
-  mede(el,(w,h)=>{const c=Math.max(26,Math.min(96,Math.min(w,h)*.17)),d=caminho(FORMAS[el.dataset.f](w,h,c,Math.min(40,c*.62)));ol.setAttribute('d',d);bg.setAttribute('d',d);if(cr)cr.style.clipPath=`path("${d}")`})});
+  mede(el,(w,h)=>{const c=Math.max(26,Math.min(96,Math.min(w,h)*.17)),d=caminho(FORMAS[el.dataset.f](w,h,c,Math.min(40,c*.62)));[...s.children].forEach(p=>p.setAttribute('d',d));if(cr)cr.style.clipPath=`path("${d}")`})});
 // bordas entre as seções: um degrau de 45 graus
 $$('section[data-b],.pr[data-b]').forEach(el=>{const v=+el.dataset.b,x=Math.abs(v);mede(el,(w,h)=>{const g=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--deg')),m=w*x;
   const topo=v>0?[[0,g,0],[m,g,46],[m+g,0,46],[w,0,0]]:[[0,0,0],[m,0,46],[m+g,g,46],[w,g,0]];el.style.clipPath=`path("${caminho([...topo,[w,h+2,0],[0,h+2,0]])}")`})});
@@ -856,7 +895,7 @@ const heroV=$('#heroV');
 let pct=0;const lb=$('#lbar');
 const tick=setInterval(()=>{pct=Math.min(90,pct+Math.random()*18);lb.style.width=pct+'%'},180);
 let revealed=false;const reveal=()=>{if(revealed)return;revealed=true;clearInterval(tick);lb.style.width='100%';
-  setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.add('ready');$$('.hero .rv').forEach(e=>e.classList.add('in'))},350);
+  setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.add('ready');$$('#heroTxt .rv,#heroTxt .wv').forEach(e=>e.classList.add('in'))},350);
   setTimeout(()=>$('#loader').remove(),1600)};
 heroV.addEventListener('canplay',reveal,{once:true});
 // carrega o vídeo inteiro na memória: assim ele avança/volta em qualquer ponto, em qualquer servidor
@@ -872,7 +911,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){t.classList.add('in');t.classList.remove('up-out');if(t.classList.contains('reach'))count()}
   else{ if(e.boundingClientRect.top<0){t.classList.add('up-out');t.classList.remove('in')} else t.classList.remove('in','up-out') }
 }),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
-$$('.rv,.wv,.fx,.mapa3d').forEach(x=>{if(!x.closest('.hero'))io.observe(x)});
+$$('.rv,.fx,.mapa3d').forEach(x=>{if(!x.closest('.hero'))io.observe(x)});
 
 let counted=false;const count=()=>{if(counted)return;counted=true;const b=$('#n12'),t0=performance.now();
   const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(12*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
@@ -883,8 +922,8 @@ const heroLen=()=>$('#inicio').offsetHeight-innerHeight;
 const maxY=()=>document.documentElement.scrollHeight-innerHeight;
 const ease=(dt,tau)=>1-Math.exp(-dt/tau);
 const sLoop=now=>{if(!smooth.on)return;const dt=Math.min(50,smooth.l?now-smooth.l:16);smooth.l=now;
-  const capa=smooth.y<heroLen()&&smooth.t<heroLen();
-  smooth.y+=(smooth.t-smooth.y)*ease(dt,capa?78:230);
+  const capa=smooth.y<heroLen();
+  smooth.y+=(smooth.t-smooth.y)*ease(dt,capa?190:340);
   if(Math.abs(smooth.t-smooth.y)<.4){smooth.y=smooth.t;smooth.on=false}
   scrollTo(0,smooth.y);if(smooth.on)requestAnimationFrame(sLoop)};
 {
@@ -915,38 +954,41 @@ let scrubL=0;
   const d=heroV.duration;
   if(d&&isFinite(d)&&heroV.readyState>=1){
     const target=hero.p*(d-.05);
-    hero.t+=(target-hero.t)*ease(dt,73);
+    hero.t+=(target-hero.t)*ease(dt,110);
     if(Math.abs(heroV.currentTime-hero.t)>.02&&!heroV.seeking)heroV.currentTime=hero.t;
   }
   requestAnimationFrame(scrub);
 })();
 /* ---------- capa: a janela abre até virar a tela toda ---------- */
 const heroIn=$('#heroIn'),jan=$('#jan'),janL=$('#janL path'),plug=$('#plug'),heroTxt=$('#heroTxt'),ctas=$('#heroTxt .ctas');
-let G={};
+let G={};const capaT=$$('#heroTxt .wv');
 const medeCapa=()=>{const W=heroIn.clientWidth,H=heroIn.clientHeight,cel=W<=900;const c=Math.min(110,Math.max(46,W*.07));
-  let x0,y0,y1;if(cel){x0=W*.05;y0=ctas.offsetTop+ctas.offsetHeight+22;y1=Math.max(y0+190,H-34)}else{x0=Math.max(W*.05,(W-1200)/2)+Math.min(W*.43,560)+W*.035;y0=104;y1=H-92}
+  let x0,y0,y1;if(cel){x0=W*.05;y0=ctas.offsetTop+ctas.offsetHeight+18;y1=Math.max(y0+130,H-26);const pw=Math.min(W*.8,(H-y0+14)/.8145);plug.style.width=pw+'px';plug.style.top=y0+4+'px';plug.style.bottom='auto'}else{x0=Math.max(W*.05,(W-1200)/2)+Math.min(W*.43,560)+W*.035;y0=104;y1=H-92;plug.style.width=plug.style.top=plug.style.bottom=''}
   const w=W-x0;G={W,H,x0,y0,y1,w,c,A:[[x0,y0+c*.6],[x0+w*.4,y0+c*.6],[x0+w*.4+c*.6,y0],[W+70,y0],[W+70,y1],[x0+c*1.3,y1],[x0,y1-c*1.3]],B:[[-90,-90],[W*.4,-90],[W*.5,-91],[W+90,-90],[W+90,H+90],[-20,H+90],[-90,H+20]]}};
-const pintaCapa=p=>{const k0=Math.min(1,p/.26),k=k0*k0*(3-2*k0),m=(a,b)=>a+(b-a)*k,{W,H,x0,y0,y1,w}=G;
+let pAnt=-1;const pintaCapa=p=>{if(p===pAnt)return;pAnt=p;const k0=Math.min(1,p/.26),k=k0*k0*(3-2*k0),m=(a,b)=>a+(b-a)*k,{W,H,x0,y0,y1,w}=G;
   const P=G.A.map((a,i)=>[m(a[0],G.B[i][0]),m(a[1],G.B[i][1]),46]);
   jan.style.clipPath=k>=1?'none':`path("${caminho(P)}")`;janL.setAttribute('d',caminho(P,-18,18));janL.style.opacity=1-k;
   const s=Math.max(w/W,(y1-y0)/H),vx=x0+(w-W*s)/2,vy=y0+((y1-y0)-H*s)/2;heroV.style.transform=`translate(${m(vx,0)}px,${m(vy,0)}px) scale(${m(s,1)})`;
-  heroIn.style.setProperty('--k',k);const t=Math.min(1,p/.15);heroTxt.style.opacity=1-t;heroTxt.style.transform=`translateY(${-t*90}px)`;heroTxt.style.visibility=t>=1?'hidden':'';
+  heroIn.style.setProperty('--k',k);const t=Math.min(1,p/.2);heroTxt.style.opacity=1-t*t;capaT.forEach(e=>e.classList.toggle('up-out',p>.045));heroTxt.style.transform=`translateY(${-t*90}px)`;heroTxt.style.visibility=t>=1?'hidden':'';
   plug.style.transform=`translate(${k*130}%,${k*120}%)`;hint.style.opacity=p>.04?0:1;flyI.style.transform=`scaleY(${p})`;
   caps.forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b;c.classList.toggle('on',p>=a&&p<b);c.classList.toggle('gone',p>=b)})};
-const reMede=()=>{medeCapa();pintaCapa(hero.p)};
+const reMede=()=>{medeCapa();pAnt=-1;pintaCapa(hero.p)};
 const prog=$('#prog'),top=$('#top'),wa=$('#wa'),navA=$$('#nav a'),par=$$('[data-par]'),gira=$('[data-gira]');
 let last=scrollY,ticking=false;
-const onScroll=()=>{ticking=false;const y=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh;
-  prog.style.transform=`scaleX(${H>0?y/H:0})`;const fim=heroSec.offsetTop+heroSec.offsetHeight-vh;top.classList.toggle('on',y>fim+vh*.8);
+const onScroll=()=>{ticking=false;const y=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh,fim=heroSec.offsetTop+heroSec.offsetHeight-vh,rp=passos.getBoundingClientRect(),rn=navA.map(a=>document.querySelector(a.getAttribute('href')).getBoundingClientRect()),rq=par.map(e=>e.getBoundingClientRect());hero.p=secProg(heroSec);
+  prog.style.transform=`scaleX(${H>0?y/H:0})`;top.classList.toggle('on',y>fim+vh*.8);
   if(y<=fim||top.classList.contains('open')){top.classList.remove('hide');last=y}else if(y-last>14){top.classList.add('hide');last=y}else if(last-y>14){top.classList.remove('hide');last=y}
   wa.classList.toggle('on',y>vh*.6);const mid=vh*.5;
-  navA.forEach(a=>{const t=document.querySelector(a.getAttribute('href')),r=t.getBoundingClientRect();a.classList.toggle('cur',r.height>0&&r.top<mid&&r.bottom>mid)});
-  hero.p=secProg(heroSec);if(y<=fim+vh)pintaCapa(hero.p);
-  {const r=passos.getBoundingClientRect(),k=reduce?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height*.8+vh*.1)));caboP.forEach(c=>c.style.strokeDashoffset=1-k)}
-  if(!reduce){par.forEach(e=>{const r=e.getBoundingClientRect(),t=e._t||0,z=r.top-t+r.height/2-vh/2;if(Math.abs(z)<vh*1.4){e._t=z*+e.dataset.par*(innerWidth>900?1:.4);e.style.translate=`0 ${e._t.toFixed(1)}px`}});
+  navA.forEach((a,i)=>{const r=rn[i];a.classList.toggle('cur',r.height>0&&r.top<mid&&r.bottom>mid)});
+  if(y<=fim+vh)pintaCapa(hero.p);
+  {const r=rp,k=reduce?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height*.8+vh*.1)));caboP.forEach(c=>c.style.strokeDashoffset=1-k)}
+  if(!reduce){par.forEach((e,i)=>{const r=rq[i],t=e._t||0,z=r.top-t+r.height/2-vh/2;if(Math.abs(z)<vh*1.4){e._t=z*+e.dataset.par*(innerWidth>900?1:.4);e.style.translate=`0 ${e._t.toFixed(1)}px`}});
     gira.style.rotate=`${(y*.03).toFixed(1)}deg`}};
 addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
 addEventListener('resize',()=>{reMede();onScroll()});document.fonts&&document.fonts.ready.then(reMede);reMede();onScroll();
+/* ---------- prepara as imagens antes de aparecerem, para a rolagem não engasgar ---------- */
+$$('img').forEach(i=>i.decoding='async');
+addEventListener('load',()=>setTimeout(async()=>{for(const i of $$('main img')){i.loading='eager';try{await i.decode()}catch(_){}await new Promise(r=>setTimeout(r,30))}},700));
 /* ---------- players de vídeo: só baixam quando a pessoa clica ---------- */
 $$('.player').forEach(p=>{const v=p.querySelector('video'),b=p.querySelector('.pbtn');
   b.onclick=async()=>{
