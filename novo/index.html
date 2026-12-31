@@ -984,7 +984,7 @@ const curtain=$('#curtain');
 const goTo=(hash,tab)=>{const t=document.querySelector(hash);if(!t)return;
   smooth.on=false;
   top.classList.remove('open');
-  if(reduce){t.scrollIntoView();return}
+  if(reduce){if(tab)setTab(tab);t.scrollIntoView();return}
   curtain.classList.remove('go');void curtain.offsetWidth;curtain.classList.add('go');
   setTimeout(()=>{if(tab)setTab(tab);const yy=t.getBoundingClientRect().top+scrollY-(hash==='#indique'?0:70);scrollTo({top:Math.max(0,yy),behavior:'instant'});onScroll()},480);
   setTimeout(()=>curtain.classList.remove('go'),1350)};
