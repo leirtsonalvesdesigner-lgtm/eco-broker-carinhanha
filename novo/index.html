@@ -96,7 +96,7 @@ header nav a:hover,header nav a.cur{box-shadow:inset 0 -4px 0 var(--g)}
 .hero .txt{position:absolute;left:max(5vw,calc((100vw - 1200px)/2));top:0;bottom:0;width:min(43vw,560px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:70px;z-index:2}
 .tag{font-weight:700;color:var(--g);font-size:1.02rem;margin-bottom:18px}
 h1{font-size:clamp(2.6rem,min(5.5vw,10.4svh),5.6rem);line-height:.98}
-h1 b{display:block}
+h1{text-wrap:balance}h1 b{display:block}.jt{white-space:nowrap}
 .hero .lead{font-size:clamp(1.05rem,1.3vw,1.24rem);margin:24px 0 32px;color:#e4e3e8;max-width:29em}
 .lead b{color:#fff;font-weight:700}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
@@ -470,7 +470,7 @@ section{margin-top:calc(var(--deg)*-1 - 2px)}
   <img class="obj" id="plug" src="/novo/assets/plugue.webp" alt="" width="814" height="663" fetchpriority="high">
   <div class="txt" id="heroTxt">
     <span class="tag rv">Sorteio de inauguração · Carinhanha – BA</span>
-    <h1>A energia do sol chegou em <b>Carinhanha.</b></h1>
+    <h1>A energia do sol <span class="jt">chegou em</span> <b>Carinhanha.</b></h1>
     <p class="lead">A <b>E-co Broker</b> está chegando e o presente é pra cidade inteira. <b>Cadastre-se</b> e concorra a um ar-condicionado. <b>Indique um cliente</b> e concorra a uma motinha elétrica.</p>
     <div class="ctas rv" style="--d:.3s">
       <a href="#cadastro" class="btn">Fazer meu cadastro →</a>
